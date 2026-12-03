@@ -1,8 +1,7 @@
 export const DEFAULT_LANGUAGE = 'pt';
 
 import { shortDescriptionI18n } from './product-short-i18n.js';
-// product-translations.js catalog intentionally unused (HUB-64): it overrode live
-// boost.products description/short_description for non-PT locales.
+import { productTranslationsById } from './product-translations.js';
 
 /** Lang must be passed explicitly from Next locale. */
 function getCurrentLanguage() {
@@ -11,9 +10,12 @@ function getCurrentLanguage() {
 
 /**
  * Resolve a localized field from a row with optional `translations` JSONB.
- * Fallback order: live JSONB → short-description map → phrase heuristics → live column.
+ * Fallback order: live JSONB → by-id catalog → short-description map →
+ * phrase heuristics → live PT column.
  *
- * HUB-64: ship-time by-id catalog no longer masks hub edits on `/store` (often EN).
+ * HUB-124: restore ship-time catalog so EN (and other locales) show translated
+ * name/description when JSONB is empty. PT always uses the live column.
+ * Live JSONB still wins when present (hub/admin edits per language).
  */
 export function localizeField(row, field, lang = getCurrentLanguage()) {
   if (!row) return '';
@@ -22,6 +24,18 @@ export function localizeField(row, field, lang = getCurrentLanguage()) {
     const localized = row.translations[lang]?.[field];
     if (localized != null && localized !== '') {
       return localized;
+    }
+  }
+
+  if (
+    lang &&
+    lang !== DEFAULT_LANGUAGE &&
+    row.id &&
+    productTranslationsById?.[row.id]?.[lang]?.[field]
+  ) {
+    const fromCatalog = productTranslationsById[row.id][lang][field];
+    if (fromCatalog != null && fromCatalog !== '') {
+      return fromCatalog;
     }
   }
 

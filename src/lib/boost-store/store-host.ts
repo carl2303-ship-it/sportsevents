@@ -9,6 +9,10 @@ import {
 export const STORE_CANONICAL_ORIGIN = 'https://store.padel1.app'
 export const STORE_HOST = 'store.padel1.app'
 
+/** Canonical SportsEvents marketing site (camps, destinos, contacto, …). */
+export const SITE_CANONICAL_ORIGIN = 'https://sportsevents.app'
+export const SITE_HOST = 'sportsevents.app'
+
 /** Internal App Router base (unchanged until path cleanup). */
 export const STORE_INTERNAL_BASE = '/store'
 
@@ -28,7 +32,37 @@ export function isStoreHostname(host: string | null | undefined): boolean {
 
 export function isSportsEventsHostname(host: string | null | undefined): boolean {
   const h = normalizeHostname(host)
-  return h === 'sportsevents.app' || h === 'www.sportsevents.app'
+  return h === SITE_HOST || h === `www.${SITE_HOST}`
+}
+
+/**
+ * Absolute URL on the SportsEvents site.
+ * Use for shared chrome nav when the page may be served on store.padel1.app
+ * (relative `/destinos` etc. would otherwise stay on the store host).
+ * Supports query/hash (`/pt#hubs`, `/contacto?x=1`).
+ */
+export function siteCanonicalUrl(path = '/'): string {
+  const raw = String(path || '/').trim() || '/'
+  if (/^https?:\/\//i.test(raw)) return raw
+
+  let pathname = raw
+  let suffix = ''
+  const hashIdx = pathname.indexOf('#')
+  if (hashIdx >= 0) {
+    suffix = pathname.slice(hashIdx) + suffix
+    pathname = pathname.slice(0, hashIdx)
+  }
+  const queryIdx = pathname.indexOf('?')
+  if (queryIdx >= 0) {
+    suffix = pathname.slice(queryIdx) + suffix
+    pathname = pathname.slice(0, queryIdx)
+  }
+
+  if (!pathname || pathname === '/') {
+    return suffix ? `${SITE_CANONICAL_ORIGIN}/${suffix}` : SITE_CANONICAL_ORIGIN
+  }
+  const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`
+  return `${SITE_CANONICAL_ORIGIN}${normalized}${suffix}`
 }
 
 /**

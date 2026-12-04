@@ -10,7 +10,7 @@ export const pt = {
     events: 'Eventos',
     camps: 'Estágios',
     tournaments: 'Torneios & Ligas',
-    store: 'Loja',
+    store: 'Loja Pro',
     storePro: 'Loja Pro',
     blog: 'Blog',
     build: 'Construir Estágio',

@@ -12,7 +12,7 @@ export const es: typeof pt = {
     events: 'Eventos',
     camps: 'Campus / Stages',
     tournaments: 'Torneos & Ligas',
-    store: 'Tienda',
+    store: 'Tienda Pro',
     storePro: 'Tienda Pro',
     blog: 'Blog',
     build: 'Diseña tu campus',

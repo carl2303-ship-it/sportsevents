@@ -18,7 +18,7 @@ import {
   BOOST_EDGE_ANON_KEY,
   boostEdgeRootUrl,
 } from '@/lib/boost-store/config'
-import { browserStoreUrl } from '@/lib/boost-store/store-host'
+import { browserStoreUrl, siteCanonicalUrl } from '@/lib/boost-store/store-host'
 import { PADEL_IQ_ASSETS } from '@/lib/boost-store/padel-iq-assets'
 import {
   PADEL_IQ_LANGS,
@@ -413,10 +413,16 @@ export function PadelIqLandingClient({
           />
           <p className="mb-4">{t.footerCopyright}</p>
           <div className="space-x-4 text-sm">
-            <Link href="/termos" className="transition hover:text-white">
+            <Link
+              href={siteCanonicalUrl('/termos')}
+              className="transition hover:text-white"
+            >
               {t.footerTerms}
             </Link>
-            <Link href="/privacidade" className="transition hover:text-white">
+            <Link
+              href={siteCanonicalUrl('/privacidade')}
+              className="transition hover:text-white"
+            >
               {t.footerPrivacy}
             </Link>
           </div>

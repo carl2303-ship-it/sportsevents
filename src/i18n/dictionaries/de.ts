@@ -12,7 +12,7 @@ export const de: typeof pt = {
     events: 'Events',
     camps: 'Trainingscamps',
     tournaments: 'Turniere & Ligen',
-    store: 'Shop',
+    store: 'Pro Shop',
     storePro: 'Pro Shop',
     blog: 'Blog',
     build: 'Camp planen',

@@ -1,8 +1,8 @@
 export const pt = {
   meta: {
-    siteTitle: 'SportsEvents.app — Turismo e Estágios Desportivos Ibéricos',
+    siteTitle: 'SportsEvents.app — Curated Luxury Padel Camps',
     siteDescription:
-      'A Plataforma Ibérica de Turismo e Estágios Desportivos. Experiências de alto rendimento em Padel em Portugal e Espanha.',
+      'Camps de padel de luxo na Península Ibérica — Algarve, Barcelona e Marbella. Coaching em grupos pequenos, hotelaria 5★ e logística privada.',
   },
   nav: {
     destinations: 'Destinos',
@@ -25,7 +25,7 @@ export const pt = {
   },
   footer: {
     blurb:
-      'Plataforma ibérica de estágios de padel — Algarve, Barcelona e Marbella.',
+      'Curated Luxury Padel Camps na Península Ibérica — Algarve, Barcelona e Marbella.',
     contactForm: 'Formulário de contacto →',
     contacts: 'Contactos',
     whatsapp: 'WhatsApp',
@@ -65,78 +65,98 @@ export const pt = {
     exploreMarbella: 'Explorar Marbella →',
   },
   home: {
-    heroAlt: 'Estágio desportivo na Península Ibérica',
-    heroTitle: 'A Plataforma Ibérica de Turismo e Estágios Desportivos.',
+    heroAlt: 'Luxury padel camp na Península Ibérica',
+    heroEyebrow: 'CURATED LUXURY PADEL CAMPS • IBERIAN PENINSULA',
+    heroTitle: 'Padel de Classe Mundial. Hospitalidade Cinco Estrelas.',
     heroText:
-      'Experiências de alto rendimento em Padel. Combinamos treino profissional, competição com a comunidade local e alojamento premium em Portugal e Espanha.',
-    ctaBuild: 'Construir o Meu Estágio',
-    formulaEyebrow: 'A Nossa Filosofia — A Fórmula Perfeita',
-    formulaTitle: 'Não vendemos apenas viagens. Construímos atletas.',
+      'Camps de padel de luxo à medida no Algarve, Barcelona e Marbella — coaching em grupos pequenos em clubes icónicos, estadias 5★ selecionadas e logística privada porta a porta.',
+    ctaBuild: 'Explorar Luxury Camps',
+    ctaSecondary: 'Pedir Orçamento de Grupo à Medida',
+    formulaEyebrow: 'A Experiência',
+    formulaTitle: 'Precisão. Competição. Distinção.',
     formulaLead:
-      'Esqueça as "bolhas turísticas" onde a sua equipa viaja milhares de quilómetros apenas para jogar entre si. A SportsEvents.app redefiniu o Sports Travel na Europa com a nossa fórmula exclusiva de imersão:',
+      'Cada dia equilibra coaching focado, jogo por níveis e hospitalidade cinco estrelas — com logística privada da chegada à partida.',
     formula: [
       {
-        title: 'Manhãs de Evolução',
-        text: '2 horas de treino técnico intensivo com treinadores certificados (Rácio 1:4).',
+        title: 'Manhãs de Precisão (2h Coaching Diário)',
+        text: '2 horas de coaching técnico e tático à medida, em grupos pequenos (máx. rácio 1:4) em courts de campeonato, adaptado a todos os níveis — de jogadores de clube ambiciosos a equipas competitivas.',
       },
       {
-        title: 'Tardes de Competição',
-        text: '2 horas de confronto direto contra a comunidade local de jogadores ibéricos, nivelados ao seu escalão.',
+        title: 'Tardes de Competição (2h Matchplay)',
+        text: '2 horas de matchplay estruturado, round-robins por nível e jogos amigáveis selecionados contra jogadores locais do clube.',
       },
       {
-        title: 'Noites de Conexão',
-        text: 'Jantares de grupo, networking e alojamento em resorts de topo.',
+        title: 'Noites de Distinção (Estadias 5★ & Gastronomia)',
+        text: 'Descontraia em hotéis e resorts 5★ selecionados, com transfers privados do aeroporto, jantares de grupo reservados e apoio de concierge dedicado no local.',
       },
     ],
-    hubsEyebrow: 'Os Nossos Destinos',
-    hubsTitle: 'Os Melhores Hubs Desportivos do Sul da Europa',
+    hubsEyebrow: 'Destinos',
+    hubsTitle: 'Luxury Padel Camps no Sul da Europa',
     hubs: {
       algarve: {
-        title: 'Algarve (Portugal)',
-        text: 'O nosso hub em Portugal. Mais de 300 dias de sol, padel de alto nível e a autêntica hospitalidade algarvia.',
+        title: 'Algarve, Portugal — Clima Invernal Suave & Resort Padel',
+        tagline: 'Amendoeira • Estadias 5★ Selecionadas • Fácil Acesso via Faro',
+        text: 'Treine e descontraia no clima invernal suave do Sul da Europa, com sessões na Amendoeira, alojamento 5★ selecionado, transfers privados e lazer e gastronomia off-court à medida.',
+        highlights: [
+          'Sessões na Amendoeira',
+          'Estadias 5★ selecionadas',
+          'Transfers privados & concierge',
+        ],
       },
       barcelona: {
-        title: 'Barcelona (Espanha)',
-        text: 'O epicentro urbano do desporto e da inovação. Ideal para Corporate / Teambuilding, com a energia cosmopolita da capital catalã.',
+        title: 'Barcelona, Espanha — Padel de Campeonato & Lifestyle Mediterrânico',
+        tagline: 'Bela Padel Center • Estadias 5★ Selecionadas • Cidade & Gastronomia',
+        text: 'Viva o padel no seu mais alto padrão no Bela Padel Center, com opções de hotéis 5★ selecionados em Barcelona. Ideal para grupos privados, clubes e retreats executivos que procuram courts de topo, gastronomia e vida urbana.',
+        highlights: [
+          'Sessões no Bela Padel Center',
+          'Estadias 5★ selecionadas',
+          'Itinerários de grupo personalizados',
+        ],
       },
       marbella: {
-        title: 'Marbella (Espanha)',
-        text: 'A Meca do Padel Europeu. Luxo, alta competição e a energia inigualável da Costa del Sol.',
+        title: 'Marbella, Espanha — O Ápice do Luxury Padel',
+        tagline: 'NAC (Nueva Alcántara Club) • Estadias 5★ Selecionadas • Costa del Sol',
+        text: 'Num dos principais destinos de padel da Europa, os nossos camps em Marbella centram-se no NAC (Nueva Alcántara Club) — eleito Best Padel Club in the World dois anos consecutivos — com estadias 5★ selecionadas e logística de grupo sem fricção.',
+        highlights: [
+          'Jogar no NAC',
+          'Estadias 5★ selecionadas',
+          'Transfers privados & jantares de grupo',
+        ],
       },
     },
     b2bEyebrow: 'Para Quem Trabalhamos',
-    b2bTitle: 'Soluções B2B à Medida',
+    b2bTitle: 'Grupos privados, clubes e retreats executivos',
     audiences: [
       {
-        title: 'Club Trips & Academias',
-        text: 'Rentabilize o seu clube organizando a viagem anual dos seus sócios. Nós tratamos da logística, você lidera a equipa.',
+        title: 'Grupos Privados & Amigos de Padel',
+        text: 'Escapes de luxo turnkey, à medida do nível e ritmo exactos do vosso grupo.',
       },
       {
-        title: 'Corporate & Teambuilding',
-        text: 'Reforce os laços da sua empresa com pacotes VIP que combinam desporto, reuniões estratégicas e alta gastronomia.',
+        title: 'Clubes & Academias',
+        text: 'Camps de treino com blocos de courts dedicados (4–8 courts), staff de coaching opcional e pacotes de alojamento 5★ à medida.',
       },
       {
-        title: 'Grupos Privados',
-        text: 'O refúgio desportivo ideal para fechar a sua época com os amigos, com competição e diversão garantidas.',
+        title: 'Corporate & Retreats Executivos',
+        text: 'Retreats de grupo à medida que combinam coaching de padel de manhã, jogos à tarde e hospitalidade 5★.',
       },
     ],
-    proGearEyebrow: 'Loja Pro',
-    proGearTitle: 'Pro Gear & Performance',
+    proGearEyebrow: 'Curated Pro Kit',
+    proGearTitle: 'Curated Pro Kit & Welcome Pack',
     proGearLead:
-      'Equipamento pensado para o jogador exigente — o mesmo padrão de performance que leva para o estágio.',
+      'Welcome packs personalizados, protectores de fibra de carbono, overgrips e electrólitos — detalhes que complementam a experiência luxury camp.',
     proGearCta: 'Explorar a Loja Pro →',
     proGearItems: [
       {
         title: 'Protectores Custom 3K Carbon Fiber',
-        text: 'Protecção premium em fibra de carbono 3K para a tua pala — leve, rígida e feita para o ritmo ibérico.',
+        text: 'Protecção premium em fibra de carbono 3K — leve, rígida e pensada para o ritmo do camp.',
       },
       {
         title: 'Overgrips',
-        text: 'Grip seco e consistente sessão após sessão. Essencial em treinos intensivos e torneios.',
+        text: 'Grip seco e consistente sessão após sessão — essencial em coaching e matchplay diários.',
       },
       {
-        title: 'Nutrição Desportiva (Electrólitos)',
-        text: 'Hidratação e recuperação para dias longos em campo — electrólitos formulados para o padel.',
+        title: 'Electrólitos',
+        text: 'Hidratação e recuperação para dias longos em campo — incluídos no welcome pack do camp.',
       },
     ],
   },

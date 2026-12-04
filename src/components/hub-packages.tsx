@@ -1,13 +1,8 @@
 import Link from 'next/link'
 import {
-  formatEuro,
   HUB_LABELS,
-  availableMealPlans,
-  isPriceAvailable,
-  mealPlanPrices,
   type HubId,
   type HubPackageView,
-  type MealPlanKey,
 } from '@/lib/hub-packages'
 import { withLocale, type Locale } from '@/i18n/config'
 import { fillTemplate, getDictionary } from '@/i18n/dictionaries'
@@ -43,61 +38,6 @@ function Specs({
         </div>
       ))}
     </dl>
-  )
-}
-
-function PriceTable({
-  pkg,
-  locale,
-}: {
-  pkg: HubPackageView
-  locale: Locale
-}) {
-  const t = getDictionary(locale).packages
-  const plans = availableMealPlans(pkg.prices)
-  if (plans.length === 0) {
-    return <p className="text-sm text-app-white/50">{t.pricesOnRequest}</p>
-  }
-
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[420px] text-left text-sm">
-        <thead>
-          <tr className="border-b border-white/10 text-[10px] uppercase tracking-wider text-app-white/45">
-            <th className="py-2 pr-3 font-semibold">{t.lodging}</th>
-            <th className="py-2 px-3 font-semibold">{t.double}</th>
-            <th className="py-2 pl-3 font-semibold">{t.single}</th>
-          </tr>
-        </thead>
-        <tbody className="text-app-white/80">
-          {plans.map((plan: MealPlanKey) => {
-            const { double, single } = mealPlanPrices(pkg.prices, plan)
-            const meta = t.mealPlans[plan]
-            const accent = plan === 'full' ? 'text-gold' : 'text-white'
-            return (
-              <tr
-                key={plan}
-                className="border-b border-white/5 last:border-0"
-              >
-                <td className="py-3 pr-3">
-                  {meta.label}
-                  <span className="block text-[11px] text-app-white/40">
-                    {meta.blurb}
-                  </span>
-                </td>
-                <td className={`py-3 px-3 font-bold ${accent}`}>
-                  {isPriceAvailable(double) ? formatEuro(double) : '—'}
-                </td>
-                <td className={`py-3 pl-3 font-bold ${accent}`}>
-                  {isPriceAvailable(single) ? formatEuro(single) : '—'}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-      <p className="mt-2 text-[11px] text-app-white/40">{t.pricesNote}</p>
-    </div>
   )
 }
 
@@ -274,32 +214,27 @@ export function HubPackagesSection({
                 />
               </div>
 
-              <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-app-white/40 font-bold mb-3">
-                    {t.itinerary}
-                  </p>
-                  <ol className="space-y-3">
-                    {pkg.itinerary.map((step) => (
-                      <li
-                        key={`${step.day}-${step.detail.slice(0, 24)}`}
-                        className="text-sm"
-                      >
-                        <span className="font-bold text-cyan">{step.day}</span>
-                        <span className="text-app-white/60">
-                          {' '}
-                          — {step.detail}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-app-white/40 font-bold mb-3">
-                    {t.pricesPerPerson}
-                  </p>
-                  <PriceTable pkg={pkg} locale={locale} />
-                </div>
+              <div className="mt-8">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-app-white/40 font-bold mb-3">
+                  {t.itinerary}
+                </p>
+                <ol className="space-y-3 max-w-3xl">
+                  {pkg.itinerary.map((step) => (
+                    <li
+                      key={`${step.day}-${step.detail.slice(0, 24)}`}
+                      className="text-sm"
+                    >
+                      <span className="font-bold text-cyan">{step.day}</span>
+                      <span className="text-app-white/60">
+                        {' '}
+                        — {step.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-6 text-sm text-app-white/50">
+                  {t.pricesOnRequest}
+                </p>
               </div>
             </article>
           ))}

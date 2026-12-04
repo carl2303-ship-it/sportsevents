@@ -2,9 +2,9 @@ import type { pt } from '@/i18n/dictionaries/pt'
 
 export const de: typeof pt = {
   meta: {
-    siteTitle: 'SportsEvents.app — Iberischer Sporttourismus & Trainingscamps',
+    siteTitle: 'SportsEvents.app — Curated Luxury Padel Camps',
     siteDescription:
-      'Die iberische Plattform für Sporttourismus und Padel-Trainingscamps. High-Performance-Erlebnisse in Portugal und Spanien.',
+      'Luxury-Padel-Camps auf der Iberischen Halbinsel — Algarve, Barcelona und Marbella. Coaching in Kleingruppen, 5★-Gastfreundschaft und private Logistik.',
   },
   nav: {
     destinations: 'Destinationen',
@@ -27,7 +27,7 @@ export const de: typeof pt = {
   },
   footer: {
     blurb:
-      'Iberische Padel-Trainingscamps — Algarve, Barcelona und Marbella.',
+      'Curated Luxury Padel Camps auf der Iberischen Halbinsel — Algarve, Barcelona und Marbella.',
     contactForm: 'Kontaktformular →',
     contacts: 'Kontakt',
     whatsapp: 'WhatsApp',
@@ -67,78 +67,98 @@ export const de: typeof pt = {
     exploreMarbella: 'Marbella entdecken →',
   },
   home: {
-    heroAlt: 'Sport-Trainingscamp auf der Iberischen Halbinsel',
-    heroTitle: 'Die iberische Plattform für Sporttourismus & Trainingscamps.',
+    heroAlt: 'Luxury-Padel-Camp auf der Iberischen Halbinsel',
+    heroEyebrow: 'CURATED LUXURY PADEL CAMPS • IBERIAN PENINSULA',
+    heroTitle: 'Weltklasse-Padel. Fünf-Sterne-Gastfreundschaft.',
     heroText:
-      'High-Performance-Padel-Erlebnisse. Wir verbinden professionelles Coaching, Wettkampf mit der lokalen Community und Premium-Unterkünfte in Portugal und Spanien.',
-    ctaBuild: 'Mein Camp planen',
-    formulaEyebrow: 'Unsere Philosophie — Die perfekte Formel',
-    formulaTitle: 'Wir verkaufen nicht nur Reisen. Wir formen Athleten.',
+      'Maßgeschneiderte Luxury-Padel-Camps in der Algarve, Barcelona und Marbella — Kleingruppen-Coaching in ikonischen Clubs, kuratierte 5★-Aufenthalte und private Tür-zu-Tür-Logistik.',
+    ctaBuild: 'Luxury Camps entdecken',
+    ctaSecondary: 'Individuelles Gruppenangebot anfragen',
+    formulaEyebrow: 'Das Erlebnis',
+    formulaTitle: 'Präzision. Wettkampf. Distinktion.',
     formulaLead:
-      'Vergessen Sie touristische Blasen, in denen Ihr Team tausende Kilometer fährt, nur um unter sich zu spielen. SportsEvents.app hat Sportreisen in Europa mit unserer exklusiven Immersionsformel neu definiert:',
+      'Jeder Tag balanciert fokussiertes Coaching, spielstärkegerechtes Matchplay und Fünf-Sterne-Gastfreundschaft — mit privater Logistik von der Ankunft bis zur Abreise.',
     formula: [
       {
-        title: 'Vormittage der Entwicklung',
-        text: '2 Stunden intensives technisches Training mit zertifizierten Coaches (Verhältnis 1:4).',
+        title: 'Vormittage der Präzision (2h tägliches Coaching)',
+        text: '2 Stunden maßgeschneidertes technisches und taktisches Coaching in Kleingruppen (max. Ratio 1:4) auf Championship-Courts, angepasst an jedes Niveau — von ambitionierten Clubspielern bis zu Wettbewerbsteams.',
       },
       {
-        title: 'Nachmittage des Wettkampfs',
-        text: '2 Stunden direkte Matches gegen die lokale iberische Community, angepasst an Ihr Niveau.',
+        title: 'Nachmittage des Wettkampfs (2h Matchplay)',
+        text: '2 Stunden strukturiertes Matchplay, level-matched Round-Robins und kuratierte Freundschaftsspiele gegen lokale Clubspieler.',
       },
       {
-        title: 'Abende der Verbindung',
-        text: 'Gruppenabendessen, Networking und Aufenthalte in Top-Resorts.',
+        title: 'Abende der Distinktion (5★-Aufenthalte & Gastronomie)',
+        text: 'Entspannen Sie in kuratierten 5★-Hotels und Resorts, mit privaten Flughafentransfers, reservierten Gruppenessen und dediziertem Concierge vor Ort.',
       },
     ],
-    hubsEyebrow: 'Unsere Destinationen',
-    hubsTitle: 'Die besten Sport-Hubs in Südeuropa',
+    hubsEyebrow: 'Destinationen',
+    hubsTitle: 'Luxury Padel Camps in Südeuropa',
     hubs: {
       algarve: {
-        title: 'Algarve (Portugal)',
-        text: 'Unser Hub in Portugal. Über 300 Sonnentage, Padel auf hohem Niveau und authentische Gastfreundschaft der Algarve.',
+        title: 'Algarve, Portugal — Mildes Winterklima & Resort-Padel',
+        tagline: 'Amendoeira • Kuratierte 5★-Aufenthalte • Einfacher Zugang über Faro',
+        text: 'Trainieren und entspannen Sie im milden Winterklima Südeuropas mit Sessions in Amendoeira, kombiniert mit kuratierter 5★-Unterkunft, privaten Transfers und maßgeschneiderter Freizeit und Gastronomie abseits des Courts.',
+        highlights: [
+          'Sessions in Amendoeira',
+          'Kuratierte 5★-Aufenthalte',
+          'Private Transfers & Concierge',
+        ],
       },
       barcelona: {
-        title: 'Barcelona (Spanien)',
-        text: 'Das urbane Epizentrum von Sport und Innovation. Ideal für Corporate / Teambuilding, mit der kosmopoliten Energie der katalanischen Hauptstadt.',
+        title: 'Barcelona, Spanien — Championship-Padel & mediterraner Lifestyle',
+        tagline: 'Bela Padel Center • Kuratierte 5★-Aufenthalte • Stadt & Gastronomie',
+        text: 'Erleben Sie Padel auf höchstem Niveau im Bela Padel Center, gepaart mit kuratierten 5★-Hoteloptionen in Barcelona. Ideal für private Gruppen, Clubs und Executive-Retreats, die Top-Court-Standards neben Gastronomie und Stadtleben suchen.',
+        highlights: [
+          'Sessions im Bela Padel Center',
+          'Kuratierte 5★-Aufenthalte',
+          'Individuelle Gruppen-Itinerare',
+        ],
       },
       marbella: {
-        title: 'Marbella (Spanien)',
-        text: 'Die Mekka des europäischen Padels. Luxus, hohe Konkurrenz und die unvergleichliche Energie der Costa del Sol.',
+        title: 'Marbella, Spanien — Der Höhepunkt des Luxury Padel',
+        tagline: 'NAC (Nueva Alcántara Club) • Kuratierte 5★-Aufenthalte • Costa del Sol',
+        text: 'In einem der führenden Padel-Destinationen Europas drehen sich unsere Marbella-Camps um den NAC (Nueva Alcántara Club) — zwei Jahre in Folge zum Best Padel Club in the World gewählt — kombiniert mit kuratierten 5★-Aufenthalten und nahtloser Gruppenlogistik.',
+        highlights: [
+          'Spielen im NAC',
+          'Kuratierte 5★-Aufenthalte',
+          'Private Transfers & Gruppenessen',
+        ],
       },
     },
     b2bEyebrow: 'Mit wem wir arbeiten',
-    b2bTitle: 'Maßgeschneiderte B2B-Lösungen',
+    b2bTitle: 'Private Gruppen, Clubs und Executive-Retreats',
     audiences: [
       {
-        title: 'Clubreisen & Akademien',
-        text: 'Stärken Sie Ihren Club mit der jährlichen Mitgliederreise. Wir übernehmen die Logistik — Sie führen das Team.',
+        title: 'Private Gruppen & Padel-Freunde',
+        text: 'Turnkey-Luxusescapades, exakt auf Spielniveau und Tempo Ihrer Gruppe zugeschnitten.',
       },
       {
-        title: 'Corporate & Teambuilding',
-        text: 'Stärken Sie den Zusammenhalt im Unternehmen mit VIP-Paketen aus Sport, strategischen Meetings und Fine Dining.',
+        title: 'Clubs & Akademien',
+        text: 'Trainingscamps mit dedizierten Court-Blöcken (4–8 Courts), optionalem Coaching-Staff und maßgeschneiderten 5★-Unterkunftspaketen.',
       },
       {
-        title: 'Private Gruppen',
-        text: 'Der ideale Sportausflug, um die Saison mit Freunden abzuschließen — Wettkampf und Spaß garantiert.',
+        title: 'Corporate & Executive-Retreats',
+        text: 'Maßgeschneiderte Gruppen-Retreats mit Padel-Coaching am Vormittag, Matches am Nachmittag und 5★-Gastfreundschaft.',
       },
     ],
-    proGearEyebrow: 'Pro Shop',
-    proGearTitle: 'Pro Gear & Performance',
+    proGearEyebrow: 'Curated Pro Kit',
+    proGearTitle: 'Curated Pro Kit & Welcome Pack',
     proGearLead:
-      'Ausrüstung für anspruchsvolle Spieler — derselbe Performance-Standard wie im Camp.',
+      'Individuelle Welcome Packs, Carbon-Rahmenprotektoren, Overgrips und Elektrolyte — dezente Details, die das Luxury-Camp-Erlebnis abrunden.',
     proGearCta: 'Pro Shop entdecken →',
     proGearItems: [
       {
         title: 'Custom 3K Carbon Fiber Schläger-Protektoren',
-        text: 'Premium-Schutz aus 3K-Carbonfaser für deinen Schläger — leicht, steif und für das iberische Tempo gemacht.',
+        text: 'Premium-Schutz aus 3K-Carbonfaser — leicht, steif und für das Camp-Tempo gemacht.',
       },
       {
         title: 'Overgrips',
-        text: 'Trockener, konstanter Grip Session für Session. Essenziell bei intensivem Training und Turnieren.',
+        text: 'Trockener, konstanter Grip Session für Session — essenziell bei täglichem Coaching und Matchplay.',
       },
       {
-        title: 'Sportnahrung (Elektrolyte)',
-        text: 'Hydration und Recovery für lange Tage auf dem Court — Elektrolyte für Padel formuliert.',
+        title: 'Elektrolyte',
+        text: 'Hydration und Recovery für lange Tage auf dem Court — im Camp-Welcome-Pack enthalten.',
       },
     ],
   },

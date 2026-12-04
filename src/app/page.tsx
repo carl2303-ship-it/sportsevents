@@ -59,7 +59,11 @@ export default function Home() {
             className="h-52 w-auto max-w-[min(96vw,56rem)] sm:h-64 md:h-80 lg:h-[22rem] xl:h-96 mx-auto animate-fade-up drop-shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
           />
 
-          <h1 className="animate-fade-up-delay mt-8 md:mt-10 max-w-4xl font-[family-name:var(--font-display)] text-2xl sm:text-3xl md:text-5xl font-bold leading-tight text-app-white">
+          <p className="animate-fade-up mt-8 md:mt-10 font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-cyan">
+            {h.heroEyebrow}
+          </p>
+
+          <h1 className="animate-fade-up-delay mt-4 max-w-4xl font-[family-name:var(--font-display)] text-2xl sm:text-3xl md:text-5xl font-bold leading-tight text-app-white">
             {h.heroTitle}
           </h1>
 
@@ -67,13 +71,18 @@ export default function Home() {
             {h.heroText}
           </p>
 
-          <div className="animate-fade-up-delay-2 mt-8">
+          <div className="animate-fade-up-delay-2 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Link
-              id="builder"
-              href={withLocale('/construir', locale)}
+              href="#hubs"
               className="animate-cta-glow inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy hover:brightness-110 transition"
             >
               {h.ctaBuild}
+            </Link>
+            <Link
+              href={withLocale('/construir', locale)}
+              className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold text-app-white hover:border-gold/50 hover:text-gold transition"
+            >
+              {h.ctaSecondary}
             </Link>
           </div>
         </div>
@@ -123,7 +132,9 @@ export default function Home() {
             <DestinationRow
               flag="🇵🇹"
               title={h.hubs.algarve.title}
+              tagline={h.hubs.algarve.tagline}
               text={h.hubs.algarve.text}
+              highlights={h.hubs.algarve.highlights}
               href={withLocale('/destinos/algarve', locale)}
               image="/destinos/algarve-hub.jpg"
               learnMore={t.common.learnMore}
@@ -131,7 +142,9 @@ export default function Home() {
             <DestinationRow
               flag="🇪🇸"
               title={h.hubs.barcelona.title}
+              tagline={h.hubs.barcelona.tagline}
               text={h.hubs.barcelona.text}
+              highlights={h.hubs.barcelona.highlights}
               href={withLocale('/destinos/barcelona', locale)}
               image="/destinos/barcelona.jpg"
               learnMore={t.common.learnMore}
@@ -140,7 +153,9 @@ export default function Home() {
             <DestinationRow
               flag="🇪🇸"
               title={h.hubs.marbella.title}
+              tagline={h.hubs.marbella.tagline}
               text={h.hubs.marbella.text}
+              highlights={h.hubs.marbella.highlights}
               href={withLocale('/destinos/marbella', locale)}
               image="/destinos/marbella.jpg"
               learnMore={t.common.learnMore}
@@ -237,7 +252,7 @@ export default function Home() {
               href={withLocale('/construir', locale)}
               className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-bold text-navy hover:brightness-110 transition"
             >
-              {h.ctaBuild}
+              {h.ctaSecondary}
             </Link>
           </div>
         </div>
@@ -251,7 +266,9 @@ export default function Home() {
 function DestinationRow({
   flag,
   title,
+  tagline,
   text,
+  highlights,
   href,
   image,
   learnMore,
@@ -259,7 +276,9 @@ function DestinationRow({
 }: {
   flag: string
   title: string
+  tagline: string
   text: string
+  highlights: readonly string[]
   href: string
   image: string
   learnMore: string
@@ -285,7 +304,20 @@ function DestinationRow({
         <p className="text-sm font-semibold text-cyan">
           {flag} {title}
         </p>
+        <p className="mt-2 text-xs uppercase tracking-[0.14em] text-gold/90">
+          {tagline}
+        </p>
         <p className="mt-4 text-base text-app-white/75 leading-relaxed">{text}</p>
+        <ul className="mt-4 space-y-1.5">
+          {highlights.map((item) => (
+            <li
+              key={item}
+              className="text-sm text-app-white/60 before:mr-2 before:text-cyan before:content-['•']"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
         <Link
           href={href}
           className="mt-6 inline-flex w-fit text-sm font-bold text-gold hover:brightness-110 transition"

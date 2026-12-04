@@ -20,9 +20,15 @@ import {
 } from '@/i18n/config'
 import { useDictionary } from '@/i18n/use-locale'
 import {
+  siteCanonicalUrl,
   storeCanonicalUrl,
   toPublicStorePath,
 } from '@/lib/boost-store/store-host'
+
+/** SE marketing pages — absolute so store.padel1.app chrome leaves the store host. */
+function seHref(path: string): string {
+  return siteCanonicalUrl(path)
+}
 
 const activeLanguages: Locale[] = ['en', 'pt', 'es', 'fr', 'de']
 const languageLabels: Record<Locale, string> = {
@@ -96,13 +102,16 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
   const menuId = useId()
 
   const destinos = [
-    { href: withLocale('/destinos/algarve', locale), label: t.nav.algarve },
     {
-      href: withLocale('/destinos/barcelona', locale),
+      href: seHref(withLocale('/destinos/algarve', locale)),
+      label: t.nav.algarve,
+    },
+    {
+      href: seHref(withLocale('/destinos/barcelona', locale)),
       label: t.nav.barcelona,
     },
     {
-      href: withLocale('/destinos/marbella', locale),
+      href: seHref(withLocale('/destinos/marbella', locale)),
       label: t.nav.marbella,
     },
   ]
@@ -111,9 +120,14 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
   const storeHref = storeCanonicalUrl(
     toPublicStorePath(withLocale('/store', locale))
   )
-  const campsHref = `${withLocale('/', locale)}#hubs`
-  const tournamentsHref = withLocale('/eventos', locale)
-  const buildHref = withLocale('/construir', locale)
+  const homeHref = seHref(withLocale('/', locale))
+  const campsHref = seHref(`${withLocale('/', locale)}#hubs`)
+  const tournamentsHref = seHref(withLocale('/eventos', locale))
+  const buildHref = seHref(withLocale('/construir', locale))
+  const aboutHref = seHref(withLocale('/quem-somos', locale))
+  const blogHref = seHref(withLocale('/blog', locale))
+  const contactHref = seHref(withLocale('/contacto', locale))
+  const adminHref = seHref('/admin')
 
   // Close menus when the route changes (render-time sync — avoids setState-in-effect lint).
   const [menuRoute, setMenuRoute] = useState(pathname)
@@ -172,7 +186,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
           <BrandLogo
             variant="full"
-            href={withLocale('/', locale)}
+            href={homeHref}
             className="h-10 w-auto"
           />
           <button
@@ -226,19 +240,19 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             {t.nav.storePro}
           </MobileLink>
           <MobileLink
-            href={withLocale('/quem-somos', locale)}
+            href={aboutHref}
             onNavigate={() => setMobileOpen(false)}
           >
             {t.nav.about}
           </MobileLink>
           <MobileLink
-            href={withLocale('/blog', locale)}
+            href={blogHref}
             onNavigate={() => setMobileOpen(false)}
           >
             {t.nav.blog}
           </MobileLink>
           <MobileLink
-            href={withLocale('/contacto', locale)}
+            href={contactHref}
             onNavigate={() => setMobileOpen(false)}
           >
             {t.nav.contact}
@@ -254,7 +268,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             {t.nav.build}
           </Link>
           <Link
-            href="/admin"
+            href={adminHref}
             onClick={() => setMobileOpen(false)}
             className="flex w-full items-center justify-center text-xs font-semibold text-app-white/50 hover:text-cyan"
           >
@@ -277,7 +291,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
         <BrandLogo
           variant="full"
           priority
-          href={withLocale('/', locale)}
+          href={homeHref}
           className={
             transparent
               ? 'h-16 w-auto sm:h-20 md:h-24 lg:h-28 drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]'
@@ -314,25 +328,25 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             )}
           </div>
           <Link
-            href={withLocale('/quem-somos', locale)}
+            href={aboutHref}
             className="hover:text-app-white transition-colors"
           >
             {t.nav.about}
           </Link>
           <Link
-            href={withLocale('/eventos', locale)}
+            href={tournamentsHref}
             className="hover:text-app-white transition-colors"
           >
             {t.nav.events}
           </Link>
           <StoreNavLink
             href={storeHref}
-            label={t.nav.store}
+            label={t.nav.storePro}
             cartLabel={t.nav.cart}
             className="text-app-white/80"
           />
           <Link
-            href={withLocale('/blog', locale)}
+            href={blogHref}
             className="hover:text-app-white transition-colors"
           >
             {t.nav.blog}
@@ -344,7 +358,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             {t.nav.build}
           </Link>
           <Link
-            href={withLocale('/contacto', locale)}
+            href={contactHref}
             className="hover:text-app-white transition-colors"
           >
             {t.nav.contact}
@@ -354,7 +368,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
         <div className="flex items-center gap-2 md:gap-3 shrink-0">
           <StoreNavLink
             href={storeHref}
-            label={t.nav.store}
+            label={t.nav.storePro}
             cartLabel={t.nav.cart}
             showLabel={false}
             className="lg:hidden rounded-full border border-white/15 bg-black/25 p-2 text-app-white/85 hover:border-cyan/40 hover:text-cyan"
@@ -367,7 +381,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             <LocaleSwitcher />
           </Suspense>
           <Link
-            href="/admin"
+            href={adminHref}
             className="hidden sm:inline-flex text-xs font-semibold text-app-white/60 hover:text-cyan transition-colors"
           >
             {t.nav.staff}
@@ -460,6 +474,8 @@ export function SiteFooter() {
   const storeHref = storeCanonicalUrl(
     toPublicStorePath(withLocale('/store', locale))
   )
+  const homeHref = seHref(withLocale('/', locale))
+  const contactHref = seHref(withLocale('/contacto', locale))
 
   return (
     <footer className="border-t border-white/10 px-5 md:px-10 py-12 text-xs text-app-white/45 bg-navy">
@@ -467,12 +483,12 @@ export function SiteFooter() {
         <div className="space-y-4">
           <BrandLogo
             variant="full"
-            href={withLocale('/', locale)}
+            href={homeHref}
             className="h-16 w-auto sm:h-20 md:h-24 drop-shadow-md"
           />
           <p className="text-sm text-app-white/55 max-w-xs">{t.footer.blurb}</p>
           <Link
-            href={withLocale('/contacto', locale)}
+            href={contactHref}
             className="inline-flex text-sm font-semibold text-cyan hover:underline"
           >
             {t.footer.contactForm}
@@ -540,25 +556,25 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-4 justify-between text-[11px] text-app-white/40">
         <div className="flex flex-wrap gap-4">
           <Link
-            href={withLocale('/destinos/algarve', locale)}
+            href={seHref(withLocale('/destinos/algarve', locale))}
             className="hover:text-cyan"
           >
             Algarve
           </Link>
           <Link
-            href={withLocale('/destinos/barcelona', locale)}
+            href={seHref(withLocale('/destinos/barcelona', locale))}
             className="hover:text-cyan"
           >
             Barcelona
           </Link>
           <Link
-            href={withLocale('/destinos/marbella', locale)}
+            href={seHref(withLocale('/destinos/marbella', locale))}
             className="hover:text-cyan"
           >
             Marbella
           </Link>
           <Link
-            href={withLocale('/quem-somos', locale)}
+            href={seHref(withLocale('/quem-somos', locale))}
             className="hover:text-cyan"
           >
             {t.nav.about}
@@ -568,35 +584,35 @@ export function SiteFooter() {
             className="inline-flex items-center gap-1 hover:text-cyan"
           >
             <ShoppingBag className="h-3.5 w-3.5" aria-hidden />
-            {t.nav.store}
+            {t.nav.storePro}
           </Link>
           <Link
-            href={withLocale('/blog', locale)}
+            href={seHref(withLocale('/blog', locale))}
             className="hover:text-cyan"
           >
             {t.nav.blog}
           </Link>
           <Link
-            href={withLocale('/construir', locale)}
+            href={seHref(withLocale('/construir', locale))}
             className="hover:text-cyan"
           >
             {t.nav.build}
           </Link>
           <Link
-            href={withLocale('/contacto', locale)}
+            href={contactHref}
             className="hover:text-cyan"
           >
             {t.nav.contact}
           </Link>
           <Link
-            href={withLocale('/privacidade', locale)}
+            href={seHref(withLocale('/privacidade', locale))}
             className="hover:text-cyan"
           >
             {t.footer.privacy}
           </Link>
           <ConsentPreferencesLink className="hover:text-cyan" />
           <Link
-            href={withLocale('/termos', locale)}
+            href={seHref(withLocale('/termos', locale))}
             className="hover:text-cyan"
           >
             {t.footer.terms}

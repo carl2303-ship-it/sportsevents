@@ -29,9 +29,10 @@ export const PADEL1_ICON_VERSION = '20261209padel1'
 /**
  * Official logos (Carlos media). next/image src must NOT include ?v=
  * (Next 16 localPatterns rejects query strings).
- * Light = transparent red P+1. · Dark = Padel1.app wordmark on dark plate.
+ * Light = full transparent red P+1. lockup (wide — do not max-width-clip).
+ * Dark = Padel1.app wordmark on dark plate.
  */
-export const PADEL1_LOGO_LIGHT_SRC = '/brand/padel1/logo-header.png'
+export const PADEL1_LOGO_LIGHT_SRC = '/brand/padel1/logo-on-light.png'
 export const PADEL1_LOGO_DARK_SRC = '/brand/padel1/logo-header-dark.jpg'
 /** @deprecated alias — light lockup for light chrome */
 export const PADEL1_LOGO_SRC = PADEL1_LOGO_LIGHT_SRC

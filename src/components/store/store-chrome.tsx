@@ -75,19 +75,20 @@ function StoreWordmark({
   const padel1Href = padel1CanonicalUrl('/')
   return (
     <div
-      className={`inline-flex items-center gap-2.5 leading-none ${className}`}
+      className={`inline-flex shrink-0 items-center gap-2.5 leading-none ${className}`}
       aria-label={t.store.brandName}
     >
       <Link
         href={padel1Href}
         className="inline-flex shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]/50"
       >
+        {/* Intrinsic ~2076×757 — keep w-auto + roomy max so P+1. lockup is never clipped */}
         <Image
           src={PADEL1_LOGO_LIGHT_SRC}
           alt="Padel1"
-          width={160}
-          height={79}
-          className="h-9 w-auto max-w-[11rem] sm:h-10 sm:max-w-[12.5rem]"
+          width={276}
+          height={100}
+          className="h-10 w-auto max-w-[min(100%,18rem)] object-contain object-left sm:h-11 sm:max-w-[20rem]"
           priority
         />
       </Link>
@@ -247,7 +248,7 @@ export function StoreHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 px-5 py-3 backdrop-blur-lg md:px-10">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-x-clip">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
         <StoreWordmark storeHref={storeHomeHref} />
 
         <nav

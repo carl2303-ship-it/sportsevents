@@ -75,9 +75,9 @@ export function StoreHomeClient({
           <Image
             src={PADEL1_LOGO_LIGHT_SRC}
             alt="Padel1"
-            width={220}
-            height={108}
-            className="animate-fade-up h-12 w-auto max-w-[11rem] sm:h-14 sm:max-w-[13rem]"
+            width={320}
+            height={116}
+            className="animate-fade-up h-12 w-auto max-w-[min(100%,20rem)] object-contain object-left sm:h-14 sm:max-w-[24rem]"
             priority
           />
           <p className="animate-fade-up mt-5 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-white sm:text-3xl">

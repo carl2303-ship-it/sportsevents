@@ -30,10 +30,17 @@ function youtubeId(url: string): string | null {
   return m && m[2].length === 11 ? m[2] : null
 }
 
-export function StoreProductClient({ raw }: { raw: BoostProduct }) {
+export function StoreProductClient({
+  raw,
+  ssrStoreHost = false,
+}: {
+  raw: BoostProduct
+  /** From `isStoreHostRequest()` — SSR public paths on store.padel1.app. */
+  ssrStoreHost?: boolean
+}) {
   const { locale, t } = useDictionary()
   const s = t.store
-  const storeHomeHref = useStoreHref('/store', locale)
+  const storeHomeHref = useStoreHref('/store', locale, { ssrStoreHost })
   const product = useMemo(() => localizeStoreProduct(raw, locale), [raw, locale])
   const learnMore = useMemo(
     () => resolveProductLearnMore(product, locale),
@@ -41,7 +48,8 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
   )
   const learnMoreStoreHref = useStoreHref(
     learnMore && !learnMore.external ? learnMore.href : '/store',
-    locale
+    locale,
+    { ssrStoreHost }
   )
   const learnMoreHref = learnMore
     ? learnMore.external

@@ -13,6 +13,10 @@ export const STORE_HOST = 'store.padel1.app'
 export const SITE_CANONICAL_ORIGIN = 'https://sportsevents.app'
 export const SITE_HOST = 'sportsevents.app'
 
+/** Padel1 player / tournaments app (store chrome links home here). */
+export const PADEL1_CANONICAL_ORIGIN = 'https://padel1.app'
+export const PADEL1_HOST = 'padel1.app'
+
 /** Internal App Router base (unchanged until path cleanup). */
 export const STORE_INTERNAL_BASE = '/store'
 
@@ -33,6 +37,15 @@ export function isStoreHostname(host: string | null | undefined): boolean {
 export function isSportsEventsHostname(host: string | null | undefined): boolean {
   const h = normalizeHostname(host)
   return h === SITE_HOST || h === `www.${SITE_HOST}`
+}
+
+/** Absolute URL on padel1.app (Home, tournaments, players). */
+export function padel1CanonicalUrl(path = '/'): string {
+  const raw = String(path || '/').trim() || '/'
+  if (/^https?:\/\//i.test(raw)) return raw
+  if (!raw || raw === '/') return PADEL1_CANONICAL_ORIGIN
+  const normalized = raw.startsWith('/') ? raw : `/${raw}`
+  return `${PADEL1_CANONICAL_ORIGIN}${normalized}`
 }
 
 /**

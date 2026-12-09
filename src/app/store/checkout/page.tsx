@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SiteFooter, SiteHeader } from '@/components/site-chrome'
+import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { CheckoutClient } from '@/components/store/checkout-client'
 import { CheckoutHeading } from '@/components/store/checkout-heading'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -16,12 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function LojaCheckoutPage() {
   return (
     <div className="min-h-screen bg-navy text-app-white">
-      <SiteHeader />
+      <StoreHeader />
       <main className="mx-auto max-w-6xl px-5 py-10 md:px-10 md:py-14 space-y-8">
         <CheckoutHeading />
         <CheckoutClient />
       </main>
-      <SiteFooter />
+      <StoreFooter />
     </div>
   )
 }

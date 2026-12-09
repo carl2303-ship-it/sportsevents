@@ -59,10 +59,13 @@ export const BOOST_STRIPE_PUBLISHABLE_KEY =
 export const STORE_BASE_PATH = '/store'
 
 export {
+  PADEL1_CANONICAL_ORIGIN,
+  PADEL1_HOST,
   SITE_CANONICAL_ORIGIN,
   SITE_HOST,
   STORE_CANONICAL_ORIGIN,
   STORE_HOST,
+  padel1CanonicalUrl,
   siteCanonicalUrl,
   storePath,
   storeCanonicalUrl,

@@ -119,7 +119,7 @@ export function FunnelLandingClient({
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(6,182,212,0.22),_transparent_45%),radial-gradient(ellipse_at_top_right,_rgba(245,158,11,0.18),_transparent_40%)]" />
         <div className="relative mx-auto max-w-3xl text-center space-y-5">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan">
-            SportsEvents
+            Padel1
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold md:text-5xl">
             {funnel.headline || funnel.title}

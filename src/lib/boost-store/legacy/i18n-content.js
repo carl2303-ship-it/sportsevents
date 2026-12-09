@@ -268,11 +268,11 @@ const CATEGORY_I18N = {
     fr: { name: 'Vêtements Portugal', short: 'Vêtements', description: 'Vêtements de sport Made in Portugal' }
   },
   protetor: {
-    pt: { name: 'Protetores Boost Padel 3K', short: 'Protetores', description: 'Protetores de raquete de Padel em carbono 3K' },
-    en: { name: 'Boost Padel 3K Protectors', short: 'Protectors', description: 'Carbon 3K padel racket protectors' },
-    es: { name: 'Protectores Boost Padel 3K', short: 'Protectores', description: 'Protectores de pala de pádel en carbono 3K' },
-    it: { name: 'Protezioni Boost Padel 3K', short: 'Protezioni', description: 'Protezioni racchetta padel in carbonio 3K' },
-    fr: { name: 'Protections Boost Padel 3K', short: 'Protections', description: 'Protections de raquette padel en carbone 3K' }
+    pt: { name: 'Protetores carbono 3K', short: 'Protetores', description: 'Protetores de frame de padel em carbono 3K' },
+    en: { name: 'Carbon 3K frame protectors', short: 'Protectors', description: 'Carbon 3K padel racket frame protectors' },
+    es: { name: 'Protectores carbono 3K', short: 'Protectores', description: 'Protectores de frame de pádel en carbono 3K' },
+    it: { name: 'Protezioni carbonio 3K', short: 'Protezioni', description: 'Protezioni telaio racchetta padel in carbonio 3K' },
+    fr: { name: 'Protections carbone 3K', short: 'Protections', description: 'Protections de cadre raquette padel en carbone 3K' }
   },
   digital: {
     pt: { name: 'Produtos Digitais', short: 'Digital', description: 'Ebooks e conteúdo digital' },

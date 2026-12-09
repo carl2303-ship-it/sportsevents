@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { FormEvent, useState } from 'react'
-import { SiteFooter, SiteHeader } from '@/components/site-chrome'
+import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { getBoostStoreBrowserClient } from '@/lib/boost-store/client'
 import {
   getEbookLandingCopy,
@@ -31,7 +31,7 @@ function BookIcon() {
 function triggerEbookDownload() {
   const link = document.createElement('a')
   link.href = EBOOK_PDF_URL
-  link.download = 'Guia-Completo-Equipamento-Padel-SportsEvents.pdf'
+  link.download = 'Guia-Completo-Equipamento-Padel-Padel1.pdf'
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
   document.body.appendChild(link)
@@ -109,7 +109,7 @@ export function EbookLandingClient() {
 
   return (
     <div className="min-h-screen bg-navy text-app-white">
-      <SiteHeader />
+      <StoreHeader />
 
       <main className="ebook-landing-root px-5 md:px-10 py-12 md:py-16">
         <div className="mx-auto max-w-6xl">
@@ -300,7 +300,7 @@ export function EbookLandingClient() {
         </div>
       </main>
 
-      <SiteFooter />
+      <StoreFooter />
     </div>
   )
 }

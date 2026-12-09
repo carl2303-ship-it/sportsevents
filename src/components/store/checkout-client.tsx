@@ -42,6 +42,8 @@ type CheckoutCopy = {
   backToStore: string
   shipDigital: string
   shipDigitalDays: string
+  shipPickup: string
+  shipPickupDays: string
   shipFree: string
   shipStandard: string
   shipExpress: string
@@ -67,32 +69,48 @@ function shippingOptionsFor(
   if (digitalOnly) {
     return [{ name: c.shipDigital, cost: 0, days: c.shipDigitalDays }]
   }
+  const pickup: ShippingOption = {
+    name: c.shipPickup,
+    cost: 0,
+    days: c.shipPickupDays,
+  }
   switch (country) {
     case 'PT_CONTINENTAL':
       if (subtotal >= 100) {
-        return [{ name: c.shipFree, cost: 0, days: c.days35 }]
+        return [pickup, { name: c.shipFree, cost: 0, days: c.days35 }]
       }
       return [
+        pickup,
         { name: c.shipStandard, cost: 4.95, days: c.days35 },
         { name: c.shipExpress, cost: 9.95, days: c.days12 },
       ]
     case 'PT_ISLANDS':
       if (subtotal >= 100) {
-        return [{ name: c.shipFree, cost: 0, days: c.days57 }]
-      }
-      return [{ name: c.shipStandard, cost: 9.95, days: c.days57 }]
-    case 'ES':
-      if (subtotal >= 100) {
-        return [{ name: c.shipFree, cost: 0, days: c.days47 }]
+        return [pickup, { name: c.shipFree, cost: 0, days: c.days57 }]
       }
       return [
+        pickup,
+        { name: c.shipStandard, cost: 9.95, days: c.days57 },
+      ]
+    case 'ES':
+      if (subtotal >= 100) {
+        return [pickup, { name: c.shipFree, cost: 0, days: c.days47 }]
+      }
+      return [
+        pickup,
         { name: c.shipStandard, cost: 7.95, days: c.days47 },
         { name: c.shipExpress, cost: 14.95, days: c.days12 },
       ]
     case 'EU':
-      return [{ name: c.shipStandard, cost: 14.95, days: c.days710 }]
+      return [
+        pickup,
+        { name: c.shipStandard, cost: 14.95, days: c.days710 },
+      ]
     default:
-      return [{ name: c.shipStandard, cost: 24.95, days: c.days710 }]
+      return [
+        pickup,
+        { name: c.shipStandard, cost: 24.95, days: c.days710 },
+      ]
   }
 }
 
@@ -129,6 +147,8 @@ export function CheckoutClient() {
       backToStore: s.backToStore,
       shipDigital: s.shipDigital,
       shipDigitalDays: s.shipDigitalDays,
+      shipPickup: s.shipPickup,
+      shipPickupDays: s.shipPickupDays,
       shipFree: s.shipFree,
       shipStandard: s.shipStandard,
       shipExpress: s.shipExpress,

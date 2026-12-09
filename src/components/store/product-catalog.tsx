@@ -29,6 +29,7 @@ type CatalogCopy = {
   featured: string
   digital: string
   soldOut: string
+  inStock: string
   addToCart: string
   added: string
   learnMore: string
@@ -330,6 +331,11 @@ export function ProductCatalog({
                             '{n}',
                             String(product.stock)
                           )}
+                        </p>
+                      ) : null}
+                      {!product.is_digital && product.stock > 5 ? (
+                        <p className="text-sm font-semibold text-emerald-400">
+                          {copy.inStock}
                         </p>
                       ) : null}
                     </div>

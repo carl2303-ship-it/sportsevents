@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo } from 'react'
-import { SiteFooter, SiteHeader } from '@/components/site-chrome'
+import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { AddToCartButton } from '@/components/store/add-to-cart-button'
 import { ProductGallery } from '@/components/store/product-gallery'
 import { StoreCartLink } from '@/components/store/store-cart-link'
@@ -52,7 +52,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
 
   return (
     <div className="min-h-screen bg-navy text-app-white">
-      <SiteHeader />
+      <StoreHeader />
       <main className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-14">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -222,7 +222,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <StoreFooter />
     </div>
   )
 }

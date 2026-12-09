@@ -118,7 +118,7 @@ export function FunnelThankYouClient({
     <div className="min-h-screen bg-navy px-5 py-16 text-app-white md:px-10">
       <div className="mx-auto max-w-2xl space-y-6">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan">
-          SportsEvents
+          Padel1
         </p>
         <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold">
           Obrigado pela compra

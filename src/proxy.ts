@@ -18,6 +18,7 @@ import {
   toInternalStorePath,
   toPublicStorePath,
 } from '@/lib/boost-store/store-host'
+import { TOUR_STORE_PRODUCT_ID } from '@/lib/boost-store/tour-product'
 
 function applyLocaleHeaders(
   request: NextRequest,
@@ -93,11 +94,38 @@ function shouldBypassStoreRewrite(pathname: string): boolean {
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
     pathname.startsWith('/admin') ||
-    pathname === '/favicon.ico' ||
     pathname === '/robots.txt' ||
     pathname === '/sitemap.xml' ||
     pathname.startsWith('/brand/')
   )
+}
+
+/** Browsers hit /favicon.ico by default; public/app favicon is SE — rewrite on store host. */
+const STORE_BRAND_ICON_REWRITES: Record<string, string> = {
+  '/favicon.ico': '/brand/padel1/favicon.png',
+  '/favicon.png': '/brand/padel1/favicon.png',
+  '/icon.png': '/brand/padel1/icon.png',
+  '/apple-icon.png': '/brand/padel1/apple-touch-icon.png',
+  '/apple-touch-icon.png': '/brand/padel1/apple-touch-icon.png',
+  '/apple-touch-icon-precomposed.png': '/brand/padel1/apple-touch-icon.png',
+}
+
+function rewriteStoreBrandIcon(
+  request: NextRequest,
+  assetPath: string
+): NextResponse {
+  const url = request.nextUrl.clone()
+  url.pathname = assetPath
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set(STORE_HOST_HEADER, '1')
+  const response = NextResponse.rewrite(url, {
+    request: { headers: requestHeaders },
+  })
+  response.headers.set(
+    'Cache-Control',
+    'public, max-age=0, must-revalidate'
+  )
+  return response
 }
 
 /**
@@ -139,10 +167,30 @@ function redirectToPadel1Organizers(request: NextRequest): NextResponse {
  */
 function handleStoreHost(request: NextRequest): NextResponse {
   const pathname = request.nextUrl.pathname
+  const strippedEarly = stripLocalePrefix(pathname)
+
+  // HUB-152/153: default /favicon.ico (and App Router icon routes) → Padel1 mark
+  const brandIcon = STORE_BRAND_ICON_REWRITES[strippedEarly]
+  if (brandIcon) {
+    return rewriteStoreBrandIcon(request, brandIcon)
+  }
 
   // HUB-150: organizers → padel1.app (before /en strip or /store rewrite)
-  if (isOrganizersPath(stripLocalePrefix(pathname))) {
+  if (isOrganizersPath(strippedEarly)) {
     return redirectToPadel1Organizers(request)
+  }
+
+  // HUB-153: legacy /tour → Tour product (public path; avoid double /store)
+  if (
+    strippedEarly === '/tour' ||
+    strippedEarly === '/tour.html' ||
+    strippedEarly === '/store/tour' ||
+    strippedEarly === '/store/tour.html'
+  ) {
+    const locale = localeFromPathname(pathname)
+    const dest = request.nextUrl.clone()
+    dest.pathname = withLocale(`/${TOUR_STORE_PRODUCT_ID}`, locale)
+    return NextResponse.redirect(dest, 301)
   }
 
   if (pathname === '/en' || pathname.startsWith('/en/')) {
@@ -312,6 +360,13 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Explicit: default matcher used to skip favicon/ico/png — store host needs them.
+    '/favicon.ico',
+    '/favicon.png',
+    '/icon.png',
+    '/apple-icon.png',
+    '/apple-touch-icon.png',
+    '/apple-touch-icon-precomposed.png',
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 }

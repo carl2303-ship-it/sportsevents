@@ -195,26 +195,37 @@ const nextConfig: NextConfig = {
         permanent: true,
         ...notStoreHost,
       },
+      // HUB-153: legacy Tour marketing → store product (plans checkout on page)
+      {
+        source: "/store/tour",
+        destination: "/store/e854bc16-1ea7-4306-9dac-b53145b3999d",
+        permanent: true,
+      },
       {
         source: "/store/tour.html",
-        destination: "/store/tour",
+        destination: "/store/e854bc16-1ea7-4306-9dac-b53145b3999d",
+        permanent: true,
+      },
+      {
+        source: "/:locale(pt|es|fr|de)/store/tour",
+        destination: "/:locale/store/e854bc16-1ea7-4306-9dac-b53145b3999d",
         permanent: true,
       },
       {
         source: "/tour",
-        destination: "/store/tour",
+        destination: "/store/e854bc16-1ea7-4306-9dac-b53145b3999d",
         permanent: true,
         ...notStoreHost,
       },
       {
         source: "/tour.html",
-        destination: "/store/tour",
+        destination: "/store/e854bc16-1ea7-4306-9dac-b53145b3999d",
         permanent: true,
         ...notStoreHost,
       },
       {
         source: "/loja/tour",
-        destination: "/store/tour",
+        destination: "/store/e854bc16-1ea7-4306-9dac-b53145b3999d",
         permanent: true,
         ...notStoreHost,
       },

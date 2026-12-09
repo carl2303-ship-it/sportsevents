@@ -1,6 +1,13 @@
 import { withLocale, type Locale } from '@/i18n/config'
 import type { BoostProduct } from '@/lib/boost-store/types'
-import { STORE_CANONICAL_ORIGIN } from '@/lib/boost-store/store-host'
+import {
+  PADEL1_CANONICAL_ORIGIN,
+  STORE_CANONICAL_ORIGIN,
+} from '@/lib/boost-store/store-host'
+import {
+  isTourStoreProduct,
+  TOUR_STORE_PRODUCT_ID,
+} from '@/lib/boost-store/tour-product'
 
 export type ProductLanding = {
   href: string
@@ -57,7 +64,7 @@ export function remapBoostStoreUrl(
         learnMore: true,
       }
     }
-    // App runtime (login / org slug) stays on padel1 — marketing landing is /store/tour
+    // App / organizers marketing stays on padel1.app
     if (
       abs.hostname === 'padel1.app' ||
       abs.hostname === 'www.padel1.app'
@@ -65,9 +72,9 @@ export function remapBoostStoreUrl(
       return { href: abs.toString(), external: true, learnMore: true }
     }
     if (abs.hostname === 'tour.padel1.app') {
-      // Bare host without org path → marketing landing on SE
+      // Bare host without org path → Tour product page (merged with legacy /tour)
       if (abs.pathname === '/' || abs.pathname === '') {
-        const href = '/store/tour'
+        const href = `/store/${TOUR_STORE_PRODUCT_ID}`
         return {
           href: locale ? withLocale(href, locale) : href,
           external: false,
@@ -157,7 +164,7 @@ export function remapBoostStoreUrl(
   }
 
   if (pathLower === '/tour.html' || pathLower === '/tour') {
-    const href = '/store/tour'
+    const href = `/store/${TOUR_STORE_PRODUCT_ID}`
     return {
       href: locale ? withLocale(href, locale) : href,
       external: false,
@@ -226,15 +233,6 @@ function funnelLanding(slug: string, locale?: Locale): ProductLanding {
   }
 }
 
-/**
- * Known digital SKU → dedicated marketing landing (parity with Boost HTML).
- * Catalog cards must NOT deep-link here — they go to the store product page first.
- */
-const PRODUCT_LANDING_BY_ID: Record<string, string> = {
-  // App Gestão Torneios — was boostpadel.store/tour.html
-  'e854bc16-1ea7-4306-9dac-b53145b3999d': '/store/tour',
-}
-
 function productDetailHref(productId: string, locale?: Locale): string {
   const href = `/store/${productId}`
   return locale ? withLocale(href, locale) : href
@@ -253,20 +251,47 @@ function isProductDetailHref(
   )
 }
 
+/** Legacy Tour marketing paths that now live on the product page (not Learn more). */
+function isLegacyTourMarketingHref(href: string): boolean {
+  const path = href.split('?')[0].replace(/\/+$/, '') || '/'
+  return (
+    path === '/store/tour' ||
+    path.endsWith('/store/tour') ||
+    path === '/tour' ||
+    /\/tour\.html$/i.test(path)
+  )
+}
+
+/**
+ * Canonical Learn more for Tour: padel1.app/{locale}/organizers.
+ * Prefer admin `learn_more_url` when set to a real external/marketing URL.
+ */
+export function organizersLearnMore(locale?: Locale): ProductLanding {
+  const code = locale || 'pt'
+  return {
+    href: `${PADEL1_CANONICAL_ORIGIN}/${code}/organizers`,
+    external: true,
+    learnMore: true,
+  }
+}
+
 /**
  * Marketing / funnel destination for the product-page «Saber mais» CTA.
+ * Prefer admin/DB `learn_more_url` (no hardcoded override that ignores admin).
  * Returns null when there is no dedicated landing beyond the store product page.
  */
 export function resolveProductLearnMore(
   product: BoostProduct,
   locale?: Locale
 ): ProductLanding | null {
-  const byId = PRODUCT_LANDING_BY_ID[product.id]
-  if (byId) {
-    return {
-      href: locale ? withLocale(byId, locale) : byId,
-      external: false,
-      learnMore: true,
+  if (product.learn_more_url) {
+    const remapped = remapBoostStoreUrl(product.learn_more_url, locale)
+    if (
+      remapped &&
+      !isProductDetailHref(remapped.href, product.id, locale) &&
+      !isLegacyTourMarketingHref(remapped.href)
+    ) {
+      return remapped
     }
   }
 
@@ -274,11 +299,8 @@ export function resolveProductLearnMore(
     return funnelLanding(product.funnel_slug, locale)
   }
 
-  if (product.learn_more_url) {
-    const remapped = remapBoostStoreUrl(product.learn_more_url, locale)
-    if (remapped && !isProductDetailHref(remapped.href, product.id, locale)) {
-      return remapped
-    }
+  if (isTourStoreProduct(product.id)) {
+    return organizersLearnMore(locale)
   }
 
   return null
@@ -333,7 +355,7 @@ export function rewriteBoostUrlsInHtml(html: string): string {
       )
       .replace(
         /https?:\/\/(?:www\.)?boostpadel\.store\/tour\.html/gi,
-        `${SE_STORE}/tour`
+        `${SE_STORE}/${TOUR_STORE_PRODUCT_ID}`
       )
       .replace(
         /https?:\/\/(?:www\.)?boostpadel\.store\/funnel\.html\?slug=([^"'&\s<#]+)/gi,

@@ -52,6 +52,44 @@
 #
 # SE host → canonical store (domain-level 301s; safe — different host).
 
+# HUB-152/153: store host default favicon/icon routes → Padel1 (not SE cyan/gold).
+# status 200 = rewrite; complements proxy (matcher used to skip .ico/.png).
+[[redirects]]
+  from = "https://store.padel1.app/favicon.ico"
+  to = "/brand/padel1/favicon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/favicon.png"
+  to = "/brand/padel1/favicon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/icon.png"
+  to = "/brand/padel1/icon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/apple-icon.png"
+  to = "/brand/padel1/apple-touch-icon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/apple-touch-icon.png"
+  to = "/brand/padel1/apple-touch-icon.png"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/apple-touch-icon-precomposed.png"
+  to = "/brand/padel1/apple-touch-icon.png"
+  status = 200
+  force = true
+
 # HUB-150: organizers moved to padel1.app (Player). Host-level 301s only —
 # safe (different host). Proxy + next.config cover path/locale variants too.
 [[redirects]]

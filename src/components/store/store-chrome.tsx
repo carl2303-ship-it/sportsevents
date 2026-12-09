@@ -19,7 +19,7 @@ import {
 import { useDictionary } from '@/i18n/use-locale'
 import {
   PADEL1_INFO_EMAIL,
-  PADEL1_LOGO_LIGHT_SRC,
+  PADEL1_LOGO_DARK_SRC,
   STORE_SUPPORT_EMAIL,
   padel1CanonicalUrl,
 } from '@/lib/boost-store/store-host'
@@ -63,7 +63,7 @@ function LocaleSwitcher() {
   )
 }
 
-/** Official light lockup (transparent red P+1.) → padel1.app; Store badge → store home. */
+/** Wordmark for dark plate (logo-on-dark) → padel1.app; Store badge → store home. */
 function StoreWordmark({
   storeHref,
   className = '',
@@ -80,11 +80,11 @@ function StoreWordmark({
     >
       <Link
         href={padel1Href}
-        className="inline-flex shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]/50"
+        className="inline-flex shrink-0 overflow-hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]/50"
       >
-        {/* Intrinsic ~2076×757 — keep w-auto + roomy max so P+1. lockup is never clipped */}
+        {/* Intrinsic ~1664×606 dark-plate wordmark — keep w-auto so lockup is never clipped */}
         <Image
-          src={PADEL1_LOGO_LIGHT_SRC}
+          src={PADEL1_LOGO_DARK_SRC}
           alt="Padel1"
           width={276}
           height={100}

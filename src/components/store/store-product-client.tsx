@@ -6,9 +6,12 @@ import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { AddToCartButton } from '@/components/store/add-to-cart-button'
 import { ProductGallery } from '@/components/store/product-gallery'
 import { StoreCartLink } from '@/components/store/store-cart-link'
+import { TourPlansCheckout } from '@/components/store/tour-plans-checkout'
 import { resolveProductLearnMore } from '@/lib/boost-store/landing-urls'
 import { localizeStoreProduct } from '@/lib/boost-store/localize'
 import { formatEuro } from '@/lib/boost-store/products'
+import { getTourLandingCopy } from '@/lib/boost-store/tour-landing-i18n'
+import { isTourStoreProduct } from '@/lib/boost-store/tour-product'
 import {
   productColors,
   productFeatures,
@@ -53,6 +56,8 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
   const descriptionHtml =
     product.description || product.short_description || ''
   const yt = product.video_url ? youtubeId(product.video_url) : null
+  const isTour = isTourStoreProduct(product.id)
+  const tourCopy = isTour ? getTourLandingCopy(locale) : null
   const showLearnMore = Boolean(learnMoreHref)
 
   return (
@@ -87,25 +92,32 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
               ) : null}
             </div>
 
-            <div className="flex items-baseline gap-3">
-              {product.compare_at_price &&
-              Number(product.compare_at_price) > Number(product.price) ? (
-                <span className="text-lg text-p1-ink/35 line-through">
-                  {formatEuro(Number(product.compare_at_price), numberLocale)}
+            {!isTour ? (
+              <div className="flex items-baseline gap-3">
+                {product.compare_at_price &&
+                Number(product.compare_at_price) > Number(product.price) ? (
+                  <span className="text-lg text-p1-ink/35 line-through">
+                    {formatEuro(Number(product.compare_at_price), numberLocale)}
+                  </span>
+                ) : null}
+                <span className="text-3xl font-extrabold text-p1-red">
+                  {formatEuro(Number(product.price), numberLocale)}
                 </span>
-              ) : null}
-              <span className="text-3xl font-extrabold text-p1-red">
-                {formatEuro(Number(product.price), numberLocale)}
-              </span>
-            </div>
+              </div>
+            ) : tourCopy ? (
+              <p className="text-sm font-semibold text-p1-red">{tourCopy.heroBadge}</p>
+            ) : null}
 
-            {!product.is_digital && product.stock === 0 ? (
+            {!isTour && !product.is_digital && product.stock === 0 ? (
               <p className="font-semibold text-red-400">{s.soldOut}</p>
-            ) : !product.is_digital && product.stock > 0 && product.stock <= 5 ? (
+            ) : !isTour &&
+              !product.is_digital &&
+              product.stock > 0 &&
+              product.stock <= 5 ? (
               <p className="text-sm font-semibold text-p1-red-deep">
                 {s.onlyLeft.replace('{n}', String(product.stock))}
               </p>
-            ) : !product.is_digital ? (
+            ) : !isTour && !product.is_digital ? (
               <p className="text-sm font-semibold text-emerald-400">
                 {s.inStock}
               </p>
@@ -190,7 +202,27 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
               </div>
             ) : null}
 
-            {showLearnMore && learnMoreHref && learnMore ? (
+            {isTour && tourCopy ? (
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="#precos"
+                  className="inline-flex rounded-xl bg-p1-red px-6 py-3 text-sm font-bold text-white hover:bg-p1-red-deep"
+                >
+                  {tourCopy.ctaPlans}
+                </a>
+                {showLearnMore && learnMoreHref && learnMore ? (
+                  <Link
+                    href={learnMoreHref}
+                    {...(learnMore.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                    className="inline-flex rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-p1-ink hover:border-p1-red/40"
+                  >
+                    {s.learnMore}
+                  </Link>
+                ) : null}
+              </div>
+            ) : showLearnMore && learnMoreHref && learnMore ? (
               <Link
                 href={learnMoreHref}
                 {...(learnMore.external
@@ -216,6 +248,12 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
             </p>
           </div>
         </div>
+
+        {isTour ? (
+          <div className="mt-14 max-w-7xl">
+            <TourPlansCheckout />
+          </div>
+        ) : null}
       </main>
       <StoreFooter />
     </div>

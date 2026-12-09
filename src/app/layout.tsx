@@ -58,8 +58,13 @@ export async function generateMetadata(): Promise<Metadata> {
         telephone: false,
       },
       icons: {
-        // Same Padel1 mark as padel1.app (/icon.png) — not the SE cyan/gold favicon.
+        // Prefer brand paths; /favicon.ico on this host is rewritten to Padel1.
         icon: [
+          {
+            url: `/favicon.ico?v=${iconV}`,
+            type: "image/x-icon",
+            sizes: "any",
+          },
           {
             url: `/brand/padel1/favicon.png?v=${iconV}`,
             type: "image/png",

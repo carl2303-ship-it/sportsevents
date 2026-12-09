@@ -86,13 +86,20 @@ export async function generateMetadata(): Promise<Metadata> {
         description: s.metaDescription,
         url: STORE_CANONICAL_ORIGIN,
         siteName: "Padel1 Store",
-        images: [{ url: `/brand/padel1/icon-512.png?v=${iconV}` }],
+        images: [
+          {
+            url: `/brand/padel1/og-brand.png?v=${iconV}`,
+            width: 1200,
+            height: 630,
+            alt: "Padel1",
+          },
+        ],
       },
       twitter: {
-        card: "summary",
+        card: "summary_large_image",
         title: s.metaTitle,
         description: s.metaDescription,
-        images: [`/brand/padel1/icon-512.png?v=${iconV}`],
+        images: [`/brand/padel1/og-brand.png?v=${iconV}`],
       },
       other: {
         "mobile-web-app-capable": "yes",

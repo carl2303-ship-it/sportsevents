@@ -18,10 +18,14 @@ export type OrganizersLandingCopy = {
   metaTitle: string
   metaDescription: string
   heroEyebrow: string
+  /** First line of hero (ink / white). */
   heroTitle: string
+  /** Second line of hero (red accent) — Player landing pattern. */
+  heroTitleAccent: string
   heroLead: string
   ctaWhatsApp: string
   ctaEmail: string
+  mockupCaption: string
   mockupAlt: string
   valueEyebrow: string
   valueTitle: string
@@ -41,12 +45,14 @@ const pt: OrganizersLandingCopy = {
   metaTitle: 'Organizadores — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
     'Planos Tour SaaS para organizadores: Platinum, Gold, Silver e Bronze. Desde 9,90€/mês. WhatsApp ou info@padel1.app.',
-  heroEyebrow: 'Para organizadores',
-  heroTitle: 'Torneios sem caos. Controlo total no dia.',
+  heroEyebrow: 'Organizadores · Tour SaaS',
+  heroTitle: 'Torneios sem caos.',
+  heroTitleAccent: 'Controlo total no dia.',
   heroLead:
     'Inscrições online, grupos, live e finalização no Tour — em qualquer local, sem precisares de um clube físico.',
   ctaWhatsApp: 'Falar no WhatsApp',
   ctaEmail: 'Escrever para info@padel1.app',
+  mockupCaption: 'PADEL ONE Tour · Desktop',
   mockupAlt:
     'Mockup desktop do PADEL ONE Tour — gestão de equipas, fases e live de um torneio',
   valueEyebrow: 'Porquê Padel1 Tour',
@@ -141,12 +147,14 @@ const en: OrganizersLandingCopy = {
     'Organizers — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
     'Tour SaaS plans for organizers: Platinum, Gold, Silver and Bronze. From €9.90/mo. WhatsApp or info@padel1.app.',
-  heroEyebrow: 'For organizers',
-  heroTitle: 'Tournaments without the chaos. Full control on match day.',
+  heroEyebrow: 'Organizers · Tour SaaS',
+  heroTitle: 'Tournaments without the chaos.',
+  heroTitleAccent: 'Full control on match day.',
   heroLead:
     'Online entries, groups, live and wrap-up in Tour — anywhere, no physical club required.',
   ctaWhatsApp: 'Chat on WhatsApp',
   ctaEmail: 'Email info@padel1.app',
+  mockupCaption: 'PADEL ONE Tour · Desktop',
   mockupAlt:
     'Desktop mockup of PADEL ONE Tour — teams, phases and live tournament ops',
   valueEyebrow: 'Why Padel1 Tour',
@@ -242,12 +250,14 @@ const es: OrganizersLandingCopy = {
     'Organizadores — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
     'Planes Tour SaaS: Platinum, Gold, Silver y Bronze. Desde 9,90€/mes. WhatsApp o info@padel1.app.',
-  heroEyebrow: 'Para organizadores',
-  heroTitle: 'Torneos sin caos. Control total el día del evento.',
+  heroEyebrow: 'Organizadores · Tour SaaS',
+  heroTitle: 'Torneos sin caos.',
+  heroTitleAccent: 'Control total el día del evento.',
   heroLead:
     'Inscripciones online, grupos, live y cierre en Tour — en cualquier lugar, sin club físico.',
   ctaWhatsApp: 'Hablar por WhatsApp',
   ctaEmail: 'Escribir a info@padel1.app',
+  mockupCaption: 'PADEL ONE Tour · Desktop',
   valueEyebrow: 'Por qué Padel1 Tour',
   valueTitle: 'Hecho para quien organiza en serio',
   plansEyebrow: 'Tour SaaS',
@@ -264,12 +274,14 @@ const fr: OrganizersLandingCopy = {
     'Organisateurs — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
     'Offres Tour SaaS : Platinum, Gold, Silver et Bronze. Dès 9,90€/mois. WhatsApp ou info@padel1.app.',
-  heroEyebrow: 'Pour organisateurs',
-  heroTitle: 'Des tournois sans chaos. Le contrôle le jour J.',
+  heroEyebrow: 'Organisateurs · Tour SaaS',
+  heroTitle: 'Des tournois sans chaos.',
+  heroTitleAccent: 'Le contrôle le jour J.',
   heroLead:
     'Inscriptions en ligne, groupes, live et clôture dans Tour — partout, sans club physique.',
   ctaWhatsApp: 'Parler sur WhatsApp',
   ctaEmail: 'Écrire à info@padel1.app',
+  mockupCaption: 'PADEL ONE Tour · Desktop',
   valueEyebrow: 'Pourquoi Padel1 Tour',
   valueTitle: 'Conçu pour les organisateurs sérieux',
   plansEyebrow: 'Tour SaaS',
@@ -286,12 +298,14 @@ const de: OrganizersLandingCopy = {
     'Organisatoren — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
     'Tour-SaaS-Pläne: Platinum, Gold, Silver und Bronze. Ab 9,90€/Monat. WhatsApp oder info@padel1.app.',
-  heroEyebrow: 'Für Organisatoren',
-  heroTitle: 'Turniere ohne Chaos. Volle Kontrolle am Spieltag.',
+  heroEyebrow: 'Organisatoren · Tour SaaS',
+  heroTitle: 'Turniere ohne Chaos.',
+  heroTitleAccent: 'Volle Kontrolle am Spieltag.',
   heroLead:
     'Online-Anmeldungen, Gruppen, Live und Abschluss in Tour — überall, ohne physischen Club.',
   ctaWhatsApp: 'Per WhatsApp sprechen',
   ctaEmail: 'An info@padel1.app schreiben',
+  mockupCaption: 'PADEL ONE Tour · Desktop',
   valueEyebrow: 'Warum Padel1 Tour',
   valueTitle: 'Für ernsthafte Organisatoren gebaut',
   plansEyebrow: 'Tour SaaS',

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import {
@@ -18,6 +19,8 @@ import {
 import { useDictionary } from '@/i18n/use-locale'
 import {
   PADEL1_INFO_EMAIL,
+  PADEL1_ICON_VERSION,
+  PADEL1_LOGO_SRC,
   STORE_SUPPORT_EMAIL,
   padel1CanonicalUrl,
 } from '@/lib/boost-store/store-host'
@@ -42,7 +45,7 @@ function LocaleSwitcher() {
     : ''
 
   return (
-    <div className="flex rounded-full border border-slate-200 bg-white p-0.5 text-[11px] font-semibold tracking-wide shadow-sm">
+    <div className="flex rounded-full border border-white/15 bg-black/40 p-0.5 text-[11px] font-semibold tracking-wide">
       {activeLanguages.map((l) => (
         <Link
           key={l}
@@ -51,7 +54,7 @@ function LocaleSwitcher() {
           className={`px-2 py-1 rounded-full transition-colors ${
             locale === l
               ? 'bg-p1-red text-white'
-              : 'text-p1-ink/55 hover:text-p1-ink'
+              : 'text-white/55 hover:text-white'
           }`}
         >
           {languageLabels[l]}
@@ -61,7 +64,7 @@ function LocaleSwitcher() {
   )
 }
 
-/** Padel1 wordmark → padel1.app; Store mark → store home. */
+/** New Padel1 mark (P + 1.) → padel1.app; Store label → store home. */
 function StoreWordmark({
   storeHref,
   className = '',
@@ -71,20 +74,28 @@ function StoreWordmark({
 }) {
   const { t } = useDictionary()
   const padel1Href = padel1CanonicalUrl('/')
+  const logoSrc = `${PADEL1_LOGO_SRC}?v=${PADEL1_ICON_VERSION}`
   return (
     <div
-      className={`inline-flex flex-col leading-none ${className}`}
+      className={`inline-flex items-center gap-3 leading-none ${className}`}
       aria-label={t.store.brandName}
     >
       <Link
         href={padel1Href}
-        className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-tight text-p1-ink sm:text-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-p1-red/50 rounded-md"
+        className="inline-flex shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-p1-red/60 rounded-md"
       >
-        Padel<span className="text-p1-red">1</span>
+        <Image
+          src={logoSrc}
+          alt="Padel1"
+          width={160}
+          height={82}
+          className="h-9 w-auto sm:h-10"
+          priority
+        />
       </Link>
       <Link
         href={storeHref}
-        className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.22em] text-p1-red-deep hover:text-p1-red"
+        className="hidden sm:inline-flex rounded-full border border-p1-red/40 bg-p1-red/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-p1-red hover:bg-p1-red/25"
       >
         {t.store.brandMark}
       </Link>
@@ -116,6 +127,11 @@ function CartIconLink({
     </Link>
   )
 }
+
+const chromeLink =
+  'text-white/70 hover:text-white transition-colors'
+const chromeIconBtn =
+  'inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 p-2 text-white/85 hover:border-p1-red/50 hover:text-p1-red transition-colors'
 
 export function StoreHeader() {
   const { locale, t } = useDictionary()
@@ -172,7 +188,7 @@ export function StoreHeader() {
     >
       <button
         type="button"
-        className={`absolute inset-0 bg-p1-ink/40 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300 ${
           mobileOpen ? 'opacity-100' : 'opacity-0'
         }`}
         aria-label={t.nav.closeMenu}
@@ -183,15 +199,15 @@ export function StoreHeader() {
         role="dialog"
         aria-modal="true"
         aria-label={t.nav.openMenu}
-        className={`absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20.5rem)] max-w-full flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ease-out ${
+        className={`absolute inset-y-0 right-0 flex h-dvh w-[min(100%,20.5rem)] max-w-full flex-col border-l border-white/10 bg-black shadow-2xl transition-transform duration-300 ease-out ${
           mobileOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
           <StoreWordmark storeHref={storeHomeHref} />
           <button
             type="button"
-            className="inline-flex rounded-full border border-slate-200 p-2 text-p1-ink/70 hover:text-p1-red"
+            className={chromeIconBtn}
             aria-label={t.nav.closeMenu}
             onClick={() => setMobileOpen(false)}
           >
@@ -208,7 +224,7 @@ export function StoreHeader() {
               key={`${link.href}-${link.label}`}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-3 text-p1-ink/85 hover:bg-p1-bg hover:text-p1-red"
+              className="flex items-center gap-2 rounded-lg px-3 py-3 text-white/85 hover:bg-white/5 hover:text-p1-red"
             >
               {link.label}
             </Link>
@@ -216,14 +232,14 @@ export function StoreHeader() {
           <Link
             href={checkoutHref}
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-2 rounded-lg px-3 py-3 text-p1-ink/85 hover:bg-p1-bg hover:text-p1-red"
+            className="flex items-center gap-2 rounded-lg px-3 py-3 text-white/85 hover:bg-white/5 hover:text-p1-red"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden />
             {s.cart}
           </Link>
         </nav>
 
-        <div className="border-t border-slate-200 p-4 space-y-2 text-xs text-p1-ink/50">
+        <div className="border-t border-white/10 p-4 space-y-2 text-xs text-white/45">
           <p>{s.poweredBy}</p>
           <a
             href={`mailto:${STORE_SUPPORT_EMAIL}`}
@@ -237,19 +253,19 @@ export function StoreHeader() {
   )
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md px-5 md:px-10 py-3">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-black/95 backdrop-blur-md px-5 md:px-10 py-3">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 overflow-x-clip">
         <StoreWordmark storeHref={storeHomeHref} />
 
         <nav
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-p1-ink/70"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium"
           aria-label="Primary"
         >
           {navLinks.map((link) => (
             <Link
               key={`${link.href}-${link.label}`}
               href={link.href}
-              className="hover:text-p1-red transition-colors"
+              className={chromeLink}
             >
               {link.label}
             </Link>
@@ -259,7 +275,7 @@ export function StoreHeader() {
             label={s.cart}
             cartLabel={t.nav.cart}
             showLabel
-            className="text-p1-ink/70"
+            className={chromeLink}
           />
         </nav>
 
@@ -269,18 +285,18 @@ export function StoreHeader() {
             label={s.cart}
             cartLabel={t.nav.cart}
             showLabel={false}
-            className="lg:hidden rounded-full border border-slate-200 bg-white p-2 text-p1-ink/80 hover:border-p1-red/40 hover:text-p1-red"
+            className={`lg:hidden ${chromeIconBtn}`}
           />
           <Suspense
             fallback={
-              <div className="h-7 w-16 rounded-full border border-slate-200 bg-white" />
+              <div className="h-7 w-16 rounded-full border border-white/15 bg-black/40" />
             }
           >
             <LocaleSwitcher />
           </Suspense>
           <button
             type="button"
-            className="lg:hidden inline-flex items-center justify-center rounded-full border border-slate-200 bg-white p-2 text-p1-ink hover:border-p1-red/40 hover:text-p1-red transition-colors"
+            className={`lg:hidden ${chromeIconBtn}`}
             aria-expanded={mobileOpen}
             aria-controls={menuId}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
@@ -308,7 +324,7 @@ function FooterLink({
   children: ReactNode
 }) {
   return (
-    <Link href={href} className="hover:text-p1-red">
+    <Link href={href} className="text-white/55 hover:text-p1-red">
       {children}
     </Link>
   )
@@ -324,20 +340,20 @@ export function StoreFooter() {
   const signInHref = padel1CanonicalUrl('/login')
 
   return (
-    <footer className="border-t border-slate-200 px-5 md:px-10 py-12 text-xs text-p1-ink/45 bg-white">
+    <footer className="border-t border-white/10 px-5 md:px-10 py-12 text-xs text-white/45 bg-black">
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="space-y-8">
           <div className="space-y-4">
             <StoreWordmark storeHref={storeHomeHref} />
-            <p className="text-sm text-p1-ink/60 max-w-xs">{s.footerBlurb}</p>
+            <p className="text-sm text-white/60 max-w-xs">{s.footerBlurb}</p>
             <p className="text-sm font-semibold text-p1-red">{s.poweredBy}</p>
             <a
               href={homeHref}
-              className="inline-flex text-sm font-semibold text-p1-ink/70 hover:text-p1-red"
+              className="inline-flex text-sm font-semibold text-white/70 hover:text-p1-red"
             >
               padel1.app →
             </a>
-            <p className="text-sm text-p1-ink/55">
+            <p className="text-sm text-white/55">
               <a
                 href={`mailto:${PADEL1_INFO_EMAIL}`}
                 className="hover:text-p1-red"
@@ -348,18 +364,18 @@ export function StoreFooter() {
           </div>
 
           <div className="space-y-3 text-sm">
-            <p className="text-[10px] uppercase tracking-wider text-p1-ink/40 font-bold">
+            <p className="text-[10px] uppercase tracking-wider text-white/40 font-bold">
               {s.footerContacts}
             </p>
             <p>
               <a
                 href={`mailto:${STORE_SUPPORT_EMAIL}`}
-                className="text-p1-ink/75 hover:text-p1-red"
+                className="text-white/75 hover:text-p1-red"
               >
                 {STORE_SUPPORT_EMAIL}
               </a>
             </p>
-            <p className="text-p1-ink/75">
+            <p className="text-white/75">
               <a
                 href="https://wa.me/351969365059"
                 target="_blank"
@@ -372,13 +388,13 @@ export function StoreFooter() {
           </div>
 
           <div className="space-y-2 text-sm">
-            <p className="text-[10px] uppercase tracking-wider text-p1-ink/40 font-bold">
+            <p className="text-[10px] uppercase tracking-wider text-white/40 font-bold">
               {s.pickupTitle}
             </p>
-            <p className="whitespace-pre-line text-p1-ink/75 leading-relaxed">
+            <p className="whitespace-pre-line text-white/75 leading-relaxed">
               {s.pickupAddress}
             </p>
-            <p className="text-p1-ink/55 leading-relaxed">
+            <p className="text-white/55 leading-relaxed">
               {s.fulfillmentBanner}
             </p>
           </div>
@@ -387,7 +403,7 @@ export function StoreFooter() {
         <StoreSupportForm />
       </div>
 
-      <div className="mx-auto max-w-7xl mt-10 pt-6 border-t border-slate-200 flex flex-wrap gap-4 justify-between text-[11px] text-p1-ink/40">
+      <div className="mx-auto max-w-7xl mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-4 justify-between text-[11px] text-white/40">
         <div className="flex flex-wrap gap-4">
           <FooterLink href={homeHref}>{s.navHome}</FooterLink>
           <FooterLink href={tournamentsHref}>{s.navTournaments}</FooterLink>

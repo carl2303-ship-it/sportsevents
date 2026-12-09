@@ -6,6 +6,8 @@ import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/get-locale";
 import { LocaleProvider } from "@/i18n/use-locale";
+import { STORE_CANONICAL_ORIGIN } from "@/lib/boost-store/store-host";
+import { isStoreHostRequest } from "@/lib/boost-store/store-host-server";
 /* Self-hosted fonts — avoid next/font/google (Netlify CI egress breaks Google Fonts fetch). */
 import "@fontsource/syne/latin-600.css";
 import "@fontsource/syne/latin-700.css";
@@ -20,7 +22,76 @@ import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const t = getDictionary(locale).meta;
+  const isStore = await isStoreHostRequest();
+  const dict = getDictionary(locale);
+
+  if (isStore) {
+    const s = dict.store;
+    return {
+      metadataBase: new URL(STORE_CANONICAL_ORIGIN),
+      title: s.metaTitle,
+      description: s.metaDescription,
+      applicationName: "Padel1 Store",
+      appleWebApp: {
+        capable: true,
+        statusBarStyle: "black-translucent",
+        title: "Padel1 Store",
+      },
+      formatDetection: {
+        telephone: false,
+      },
+      icons: {
+        icon: [
+          {
+            url: "/favicon.ico?v=20261105carlos",
+            type: "image/x-icon",
+            sizes: "any",
+          },
+          {
+            url: "/brand/icon-192.png?v=20261105carlos",
+            type: "image/png",
+            sizes: "192x192",
+          },
+          {
+            url: "/brand/icon-512.png?v=20261105carlos",
+            type: "image/png",
+            sizes: "512x512",
+          },
+          {
+            url: "/brand/icon.png?v=20261105carlos",
+            type: "image/png",
+            sizes: "512x512",
+          },
+        ],
+        apple: [
+          {
+            url: "/brand/apple-touch-icon.png?v=20261105carlos",
+            type: "image/png",
+            sizes: "180x180",
+          },
+        ],
+        shortcut: "/brand/icon-192.png?v=20261105carlos",
+      },
+      openGraph: {
+        title: s.metaTitle,
+        description: s.metaDescription,
+        url: STORE_CANONICAL_ORIGIN,
+        siteName: "Padel1 Store",
+        images: [{ url: "/brand/logo.png" }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: s.metaTitle,
+        description: s.metaDescription,
+        images: ["/brand/logo.png"],
+      },
+      other: {
+        "mobile-web-app-capable": "yes",
+      },
+    };
+  }
+
+  const t = dict.meta;
   return {
     metadataBase: new URL(
       process.env.NEXT_PUBLIC_SITE_URL ?? "https://sportsevents.app"

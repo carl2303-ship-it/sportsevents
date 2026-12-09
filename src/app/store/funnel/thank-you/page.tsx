@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: funnel
       ? `Obrigado — ${funnel.title}`
-      : 'Obrigado — SportsEvents.app',
+      : 'Obrigado — Padel1 Store',
   }
 }
 

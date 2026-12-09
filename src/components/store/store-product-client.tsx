@@ -9,7 +9,6 @@ import { StoreCartLink } from '@/components/store/store-cart-link'
 import { resolveProductLanding } from '@/lib/boost-store/landing-urls'
 import { localizeStoreProduct } from '@/lib/boost-store/localize'
 import { formatEuro } from '@/lib/boost-store/products'
-import { siteCanonicalUrl } from '@/lib/boost-store/store-host'
 import {
   productColors,
   productFeatures,
@@ -204,20 +203,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
             )}
 
             <p className="text-xs text-app-white/40">
-              {s.legalNote}{' '}
-              <Link
-                href={siteCanonicalUrl(withLocale('/privacidade', locale))}
-                className="text-cyan hover:underline"
-              >
-                {s.privacy}
-              </Link>
-              {' · '}
-              <Link
-                href={siteCanonicalUrl(withLocale('/termos', locale))}
-                className="text-cyan hover:underline"
-              >
-                {s.terms}
-              </Link>
+              {s.legalNote}
             </p>
           </div>
         </div>

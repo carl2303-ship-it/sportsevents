@@ -17,11 +17,11 @@ import {
 } from '@/i18n/config'
 import { useDictionary } from '@/i18n/use-locale'
 import {
+  STORE_SUPPORT_EMAIL,
   padel1CanonicalUrl,
-  siteCanonicalUrl,
 } from '@/lib/boost-store/store-host'
-import { withLocale } from '@/i18n/config'
 import { useStoreHref } from '@/lib/boost-store/use-store-path'
+import { StoreSupportForm } from '@/components/store/store-support-form'
 
 const activeLanguages: Locale[] = ['en', 'pt', 'es', 'fr', 'de']
 const languageLabels: Record<Locale, string> = {
@@ -119,12 +119,10 @@ export function StoreHeader() {
 
   const storeHomeHref = useStoreHref('/store', locale)
   const checkoutHref = useStoreHref('/store/checkout', locale)
-  // Player app roots — padel1.app hosts home, tournaments & Elo rankings.
   const homeHref = padel1CanonicalUrl('/')
-  const tournamentsHref = padel1CanonicalUrl('/')
-  const playersHref = padel1CanonicalUrl('/')
-  const privacyHref = siteCanonicalUrl(withLocale('/privacidade', locale))
-  const termsHref = siteCanonicalUrl(withLocale('/termos', locale))
+  const tournamentsHref = padel1CanonicalUrl('/tournaments')
+  const clubsHref = padel1CanonicalUrl('/clubs')
+  const signInHref = padel1CanonicalUrl('/login')
 
   const [menuRoute, setMenuRoute] = useState(pathname)
   if (pathname !== menuRoute) {
@@ -153,8 +151,8 @@ export function StoreHeader() {
   const navLinks = [
     { href: homeHref, label: s.navHome },
     { href: tournamentsHref, label: s.navTournaments },
-    { href: playersHref, label: s.navPlayers },
-    { href: storeHomeHref, label: s.brandName },
+    { href: clubsHref, label: s.navClubs },
+    { href: signInHref, label: s.navSignIn },
   ]
 
   const mobileDrawer = (
@@ -219,14 +217,12 @@ export function StoreHeader() {
 
         <div className="border-t border-white/10 p-4 space-y-2 text-xs text-app-white/50">
           <p>{s.poweredBy}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href={privacyHref} className="hover:text-cyan">
-              {s.privacy}
-            </Link>
-            <Link href={termsHref} className="hover:text-cyan">
-              {s.terms}
-            </Link>
-          </div>
+          <a
+            href={`mailto:${STORE_SUPPORT_EMAIL}`}
+            className="hover:text-cyan"
+          >
+            {STORE_SUPPORT_EMAIL}
+          </a>
         </div>
       </aside>
     </div>
@@ -315,75 +311,73 @@ export function StoreFooter() {
   const s = t.store
   const storeHomeHref = useStoreHref('/store', locale)
   const homeHref = padel1CanonicalUrl('/')
-  const tournamentsHref = padel1CanonicalUrl('/')
-  const playersHref = padel1CanonicalUrl('/')
+  const tournamentsHref = padel1CanonicalUrl('/tournaments')
+  const clubsHref = padel1CanonicalUrl('/clubs')
+  const signInHref = padel1CanonicalUrl('/login')
 
   return (
     <footer className="border-t border-white/10 px-5 md:px-10 py-12 text-xs text-app-white/45 bg-navy">
-      <div className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-10">
-        <div className="space-y-4">
-          <StoreWordmark href={storeHomeHref} />
-          <p className="text-sm text-app-white/55 max-w-xs">{s.footerBlurb}</p>
-          <p className="text-sm font-semibold text-cyan">{s.poweredBy}</p>
-          <a
-            href={homeHref}
-            className="inline-flex text-sm font-semibold text-app-white/70 hover:text-cyan"
-          >
-            padel1.app →
-          </a>
-        </div>
-
-        <div className="space-y-3 text-sm">
-          <p className="text-[10px] uppercase tracking-wider text-app-white/40 font-bold">
-            {s.footerContacts}
-          </p>
-          <p>
+      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div className="space-y-8">
+          <div className="space-y-4">
+            <StoreWordmark href={storeHomeHref} />
+            <p className="text-sm text-app-white/55 max-w-xs">{s.footerBlurb}</p>
+            <p className="text-sm font-semibold text-cyan">{s.poweredBy}</p>
             <a
-              href="mailto:store@padel1.app"
-              className="text-app-white/75 hover:text-cyan"
+              href={homeHref}
+              className="inline-flex text-sm font-semibold text-app-white/70 hover:text-cyan"
             >
-              store@padel1.app
+              padel1.app →
             </a>
-          </p>
-          <p className="text-app-white/75">
-            <a
-              href="https://wa.me/351969365059"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cyan"
-            >
-              WhatsApp · +351 969 365 059
-            </a>
-          </p>
-        </div>
+          </div>
 
-        <div className="space-y-4 text-sm">
-          <div>
+          <div className="space-y-3 text-sm">
+            <p className="text-[10px] uppercase tracking-wider text-app-white/40 font-bold">
+              {s.footerContacts}
+            </p>
+            <p>
+              <a
+                href={`mailto:${STORE_SUPPORT_EMAIL}`}
+                className="text-app-white/75 hover:text-cyan"
+              >
+                {STORE_SUPPORT_EMAIL}
+              </a>
+            </p>
+            <p className="text-app-white/75">
+              <a
+                href="https://wa.me/351969365059"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-cyan"
+              >
+                {s.supportWhatsApp} · +351 969 365 059
+              </a>
+            </p>
+          </div>
+
+          <div className="space-y-2 text-sm">
             <p className="text-[10px] uppercase tracking-wider text-app-white/40 font-bold">
               {s.pickupTitle}
             </p>
-            <p className="mt-1 whitespace-pre-line text-app-white/75 leading-relaxed">
+            <p className="whitespace-pre-line text-app-white/75 leading-relaxed">
               {s.pickupAddress}
             </p>
+            <p className="text-app-white/55 leading-relaxed">
+              {s.fulfillmentBanner}
+            </p>
           </div>
-          <p className="text-app-white/55 leading-relaxed">{s.fulfillmentBanner}</p>
         </div>
+
+        <StoreSupportForm />
       </div>
 
       <div className="mx-auto max-w-7xl mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-4 justify-between text-[11px] text-app-white/40">
         <div className="flex flex-wrap gap-4">
           <FooterLink href={homeHref}>{s.navHome}</FooterLink>
           <FooterLink href={tournamentsHref}>{s.navTournaments}</FooterLink>
-          <FooterLink href={playersHref}>{s.navPlayers}</FooterLink>
+          <FooterLink href={clubsHref}>{s.navClubs}</FooterLink>
+          <FooterLink href={signInHref}>{s.navSignIn}</FooterLink>
           <FooterLink href={storeHomeHref}>{s.brandName}</FooterLink>
-          <FooterLink
-            href={siteCanonicalUrl(withLocale('/privacidade', locale))}
-          >
-            {s.privacy}
-          </FooterLink>
-          <FooterLink href={siteCanonicalUrl(withLocale('/termos', locale))}>
-            {s.terms}
-          </FooterLink>
         </div>
         <span>© {new Date().getFullYear()} Padel1.app · store.padel1.app</span>
       </div>

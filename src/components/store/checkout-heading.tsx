@@ -19,6 +19,9 @@ export function CheckoutHeading() {
       <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-extrabold md:text-4xl">
         {s.checkoutTitle}
       </h1>
+      <p className="mt-3 inline-flex max-w-xl rounded-xl border border-cyan/30 bg-cyan/10 px-3 py-2 text-sm font-semibold text-cyan">
+        {s.shipPickup}
+      </p>
       <p className="mt-2 max-w-xl text-sm text-app-white/55">{s.checkoutLead}</p>
     </div>
   )

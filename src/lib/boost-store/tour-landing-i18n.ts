@@ -248,7 +248,7 @@ const pt: TourLandingCopy = {
   errRequired: 'Preenche todos os campos obrigatórios.',
   errSlug: 'O slug só pode ter letras minúsculas, números e hífens.',
   errCheckout:
-    'Não foi possível iniciar o checkout. Tenta novamente ou contacta info@sportsevents.app',
+    'Não foi possível iniciar o checkout. Tenta novamente ou contacta store@padel1.app',
   plans: [
     {
       id: 'bronze',
@@ -468,7 +468,7 @@ const en: TourLandingCopy = {
   errRequired: 'Please fill in all required fields.',
   errSlug: 'Slug may only contain lowercase letters, numbers and hyphens.',
   errCheckout:
-    'Could not start checkout. Try again or email info@sportsevents.app',
+    'Could not start checkout. Try again or email store@padel1.app',
   plans: [
     {
       id: 'bronze',

@@ -16,10 +16,10 @@ export async function generateMetadata({
   const { id } = await params
   const locale = await getLocale()
   const raw = await getProductById(id)
-  if (!raw) return { title: 'Loja — SportsEvents.app' }
+  if (!raw) return { title: 'Padel1 Store' }
   const product = localizeStoreProduct(raw, locale)
   return {
-    title: `${product.name} — SportsEvents.app`,
+    title: `${product.name} — Padel1 Store`,
     description:
       stripHtml(product.short_description || product.description || '') ||
       undefined,

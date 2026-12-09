@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Download, Share, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useDictionary } from '@/i18n/use-locale'
+import { useIsStoreHost } from '@/lib/boost-store/use-store-path'
 
 const STORAGE_KEY = 'se-install-dismissed'
 const DISMISS_DAYS = 14
@@ -58,6 +59,7 @@ function isIosSafari(): boolean {
 
 export function InstallPrompt() {
   const pathname = usePathname() || '/'
+  const isStoreHost = useIsStoreHost()
   const { t } = useDictionary()
   const i = t.install
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(
@@ -69,6 +71,8 @@ export function InstallPrompt() {
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (pathname.startsWith('/admin')) return
+    // Store host is Padel1 Store — do not show SportsEvents install chrome.
+    if (isStoreHost || pathname.startsWith('/store')) return
     if (isStandalone() || wasDismissedRecently() || !isMobileViewport()) return
 
     let cancelled = false
@@ -102,9 +106,9 @@ export function InstallPrompt() {
       if (showTimer) clearTimeout(showTimer)
       window.removeEventListener('beforeinstallprompt', onBip)
     }
-  }, [pathname])
+  }, [pathname, isStoreHost])
 
-  if (!open || !mode) return null
+  if (isStoreHost || !open || !mode) return null
 
   async function onInstall() {
     if (deferred) {

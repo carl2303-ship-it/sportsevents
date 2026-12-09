@@ -17,6 +17,9 @@ export const SITE_HOST = 'sportsevents.app'
 export const PADEL1_CANONICAL_ORIGIN = 'https://padel1.app'
 export const PADEL1_HOST = 'padel1.app'
 
+/** Official store support inbox (store.padel1.app only — never SportsEvents emails). */
+export const STORE_SUPPORT_EMAIL = 'store@padel1.app'
+
 /** Internal App Router base (unchanged until path cleanup). */
 export const STORE_INTERNAL_BASE = '/store'
 

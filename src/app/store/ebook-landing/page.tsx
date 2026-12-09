@@ -8,11 +8,11 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
   const titles: Record<Locale, string> = {
-    pt: 'Guia Completo de Equipamento de Padel - Ebook Gratuito | SportsEvents',
-    en: 'Complete Padel Equipment Guide - Free Ebook | SportsEvents',
-    es: 'Guía Completa de Equipamiento de Padel - Ebook Gratuito | SportsEvents',
-    fr: "Guide Complet de l'Équipement Padel - Ebook Gratuit | SportsEvents",
-    de: 'Kompletter Padel-Ausrüstungsguide - Kostenloses Ebook | SportsEvents',
+    pt: 'Guia Completo de Equipamento de Padel - Ebook Gratuito | Padel1 Store',
+    en: 'Complete Padel Equipment Guide - Free Ebook | Padel1 Store',
+    es: 'Guía Completa de Equipamiento de Padel - Ebook Gratuito | Padel1 Store',
+    fr: "Guide Complet de l'Équipement Padel - Ebook Gratuit | Padel1 Store",
+    de: 'Kompletter Padel-Ausrüstungsguide - Kostenloses Ebook | Padel1 Store',
   }
   return {
     title: titles[locale] || titles.pt,

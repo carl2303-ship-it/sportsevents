@@ -70,7 +70,7 @@ export function PadelIqLandingClient({
     void supabase.from('ebook_leads').insert([
       {
         name: 'Visitante',
-        email: `visitor+${slug}-${Date.now()}@sportsevents.app`,
+        email: `visitor+${slug}-${Date.now()}@padel1.app`,
         source: `funnel:${slug}`,
         newsletter_opt_in: false,
       },

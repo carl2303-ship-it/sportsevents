@@ -16,10 +16,10 @@ export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
   const { slug } = await searchParams
-  if (!slug) return { title: 'Funil — SportsEvents.app' }
+  if (!slug) return { title: 'Funnel — Padel1 Store' }
   const funnel = await getActiveFunnelBySlug(slug)
   return {
-    title: funnel ? `${funnel.title} — SportsEvents.app` : 'Funil — SportsEvents.app',
+    title: funnel ? `${funnel.title} — Padel1 Store` : 'Funnel — Padel1 Store',
   }
 }
 

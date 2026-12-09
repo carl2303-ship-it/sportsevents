@@ -18,7 +18,7 @@ export async function generateMetadata({
   return {
     title: funnel
       ? `Oferta — ${funnel.title}`
-      : 'Oferta especial — SportsEvents.app',
+      : 'Oferta especial — Padel1 Store',
   }
 }
 

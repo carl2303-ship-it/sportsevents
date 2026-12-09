@@ -71,11 +71,11 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     phoneLabel: 'Telemóvel (opcional)',
     phonePlaceholder: '+351 912 345 678',
     newsletterText:
-      'Quero receber dicas exclusivas de padel e ofertas especiais da SportsEvents',
+      'Quero receber dicas exclusivas de padel e ofertas especiais da Padel1 Store',
     submitButton: '🚀 Descarregar Ebook Grátis',
     processing: '⏳ A processar...',
     gdprText:
-      'Ao descarregar, concordas em receber emails da SportsEvents. Podes cancelar a subscrição a qualquer momento.',
+      'Ao descarregar, concordas em receber emails da Padel1 Store. Podes cancelar a subscrição a qualquer momento.',
     successTitle: 'Ebook Enviado!',
     successText:
       'O Ebook chegou numa nova Tab do teu navegador, podes baixar-lo à vontade.',
@@ -100,7 +100,7 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     ],
     errorGeneric: 'Erro ao processar o pedido. Por favor, tenta novamente.',
     storeNav: 'Visitar Loja →',
-    footerCopyright: '© 2026 SportsEvents. Todos os direitos reservados.',
+    footerCopyright: '© 2026 Padel1 Store. Todos os direitos reservados.',
   },
   en: {
     ebookLabel: '📚 Free Ebook',
@@ -140,11 +140,11 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     phoneLabel: 'Phone (optional)',
     phonePlaceholder: '+44 7700 900000',
     newsletterText:
-      'I want to receive exclusive padel tips and special offers from SportsEvents',
+      'I want to receive exclusive padel tips and special offers from Padel1 Store',
     submitButton: '🚀 Download Free Ebook',
     processing: '⏳ Processing...',
     gdprText:
-      'By downloading, you agree to receive emails from SportsEvents. You can unsubscribe at any time.',
+      'By downloading, you agree to receive emails from Padel1 Store. You can unsubscribe at any time.',
     successTitle: 'Ebook Sent!',
     successText:
       'The Ebook opened in a new tab in your browser, feel free to download it.',
@@ -169,7 +169,7 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     ],
     errorGeneric: 'Something went wrong. Please try again.',
     storeNav: 'Visit Store →',
-    footerCopyright: '© 2026 SportsEvents. All rights reserved.',
+    footerCopyright: '© 2026 Padel1 Store. All rights reserved.',
   },
   es: {
     ebookLabel: '📚 Ebook Gratuito',
@@ -209,11 +209,11 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     phoneLabel: 'Teléfono (opcional)',
     phonePlaceholder: '+34 612 345 678',
     newsletterText:
-      'Quiero recibir consejos exclusivos de pádel y ofertas especiales de SportsEvents',
+      'Quiero recibir consejos exclusivos de pádel y ofertas especiales de Padel1 Store',
     submitButton: '🚀 Descargar Ebook Gratis',
     processing: '⏳ Procesando...',
     gdprText:
-      'Al descargar, aceptas recibir emails de SportsEvents. Puedes cancelar la suscripción en cualquier momento.',
+      'Al descargar, aceptas recibir emails de Padel1 Store. Puedes cancelar la suscripción en cualquier momento.',
     successTitle: '¡Ebook Enviado!',
     successText:
       'El Ebook se abrió en una nueva pestaña de tu navegador, puedes descargarlo cuando quieras.',
@@ -238,7 +238,7 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     ],
     errorGeneric: 'Error al procesar. Inténtalo de nuevo.',
     storeNav: 'Visitar Tienda →',
-    footerCopyright: '© 2026 SportsEvents. Todos los derechos reservados.',
+    footerCopyright: '© 2026 Padel1 Store. Todos los derechos reservados.',
   },
   fr: {
     ebookLabel: '📚 Ebook Gratuit',
@@ -278,11 +278,11 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     phoneLabel: 'Téléphone (optionnel)',
     phonePlaceholder: '+33 6 12 34 56 78',
     newsletterText:
-      'Je souhaite recevoir des conseils exclusifs de padel et des offres SportsEvents',
+      'Je souhaite recevoir des conseils exclusifs de padel et des offres Padel1 Store',
     submitButton: "🚀 Télécharger l'Ebook Gratuit",
     processing: '⏳ Traitement...',
     gdprText:
-      'En téléchargeant, vous acceptez de recevoir des emails de SportsEvents. Désabonnement possible à tout moment.',
+      'En téléchargeant, vous acceptez de recevoir des emails de Padel1 Store. Désabonnement possible à tout moment.',
     successTitle: 'Ebook Envoyé!',
     successText:
       "L'Ebook s'est ouvert dans un nouvel onglet — téléchargez-le librement.",
@@ -307,7 +307,7 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     ],
     errorGeneric: 'Erreur. Veuillez réessayer.',
     storeNav: 'Visiter la Boutique →',
-    footerCopyright: '© 2026 SportsEvents. Tous droits réservés.',
+    footerCopyright: '© 2026 Padel1 Store. Tous droits réservés.',
   },
   de: {
     ebookLabel: '📚 Kostenloses Ebook',
@@ -347,11 +347,11 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     phoneLabel: 'Telefon (optional)',
     phonePlaceholder: '+49 170 1234567',
     newsletterText:
-      'Ich möchte exklusive Padel-Tipps und Angebote von SportsEvents erhalten',
+      'Ich möchte exklusive Padel-Tipps und Angebote von Padel1 Store erhalten',
     submitButton: '🚀 Kostenloses Ebook herunterladen',
     processing: '⏳ Wird verarbeitet...',
     gdprText:
-      'Mit dem Download stimmst du E-Mails von SportsEvents zu. Abmeldung jederzeit möglich.',
+      'Mit dem Download stimmst du E-Mails von Padel1 Store zu. Abmeldung jederzeit möglich.',
     successTitle: 'Ebook gesendet!',
     successText:
       'Das Ebook wurde in einem neuen Tab geöffnet — lade es gerne herunter.',
@@ -376,7 +376,7 @@ export const EBOOK_LANDING_COPY: Record<Locale, EbookLandingCopy> = {
     ],
     errorGeneric: 'Fehler. Bitte erneut versuchen.',
     storeNav: 'Zum Shop →',
-    footerCopyright: '© 2026 SportsEvents. Alle Rechte vorbehalten.',
+    footerCopyright: '© 2026 Padel1 Store. Alle Rechte vorbehalten.',
   },
 }
 

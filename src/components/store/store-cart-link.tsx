@@ -19,13 +19,13 @@ export function StoreCartLink({
   return (
     <Link
       href={checkoutHref}
-      className="relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-xs font-semibold text-app-white/85 transition hover:border-cyan/40 hover:text-cyan"
+      className="relative inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-p1-ink/80 transition hover:border-p1-red/40 hover:text-p1-red"
       aria-label={label}
     >
       <ShoppingBag className="h-4 w-4" />
       <span className="hidden sm:inline">{label}</span>
       {ready && count > 0 ? (
-        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-navy">
+        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-p1-red-deep px-1 text-[10px] font-bold text-white">
           {count}
         </span>
       ) : null}

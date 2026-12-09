@@ -204,16 +204,16 @@ export function CheckoutClient() {
   }, [clear, copy.paymentCanceled])
 
   if (!ready) {
-    return <p className="text-sm text-app-white/50">…</p>
+    return <p className="text-sm text-p1-ink/50">…</p>
   }
 
   if (successFlash) {
     return (
-      <div className="rounded-2xl border border-cyan/30 bg-cyan/10 p-8 text-center space-y-4">
-        <p className="text-lg font-bold text-white">{copy.paymentSuccess}</p>
+      <div className="rounded-2xl border border-p1-red/30 bg-p1-red/10 p-8 text-center space-y-4">
+        <p className="text-lg font-bold text-p1-ink">{copy.paymentSuccess}</p>
         <Link
           href={storeHomeHref}
-          className="inline-flex text-cyan hover:underline"
+          className="inline-flex text-p1-red hover:underline"
         >
           {copy.backToStore}
         </Link>
@@ -223,11 +223,11 @@ export function CheckoutClient() {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-black/20 p-10 text-center space-y-4">
-        <p className="text-app-white/60">{copy.empty}</p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center space-y-4">
+        <p className="text-p1-ink/60">{copy.empty}</p>
         <Link
           href={storeHomeHref}
-          className="inline-flex rounded-xl bg-cyan px-5 py-2.5 text-sm font-bold text-navy"
+          className="inline-flex rounded-xl bg-p1-red px-5 py-2.5 text-sm font-bold text-white"
         >
           {copy.continueShopping}
         </Link>
@@ -341,14 +341,14 @@ export function CheckoutClient() {
         </div>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="text-app-white/60">{copy.country}</span>
+          <span className="text-p1-ink/60">{copy.country}</span>
           <select
             value={country}
             onChange={(e) => {
               setCountry(e.target.value)
               setShippingIdx(0)
             }}
-            className="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2.5 text-app-white outline-none focus:border-cyan"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-p1-ink outline-none focus:border-p1-red"
           >
             <option value="PT_CONTINENTAL">{copy.countryPt}</option>
             <option value="PT_ISLANDS">{copy.countryPtIslands}</option>
@@ -359,11 +359,11 @@ export function CheckoutClient() {
         </label>
 
         <fieldset className="space-y-2">
-          <legend className="text-sm text-app-white/60">{copy.shipping}</legend>
+          <legend className="text-sm text-p1-ink/60">{copy.shipping}</legend>
           {options.map((opt, idx) => (
             <label
               key={`${opt.name}-${idx}`}
-              className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm has-[:checked]:border-cyan/50"
+              className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm has-[:checked]:border-p1-red/50"
             >
               <span className="flex items-center gap-3">
                 <input
@@ -374,10 +374,10 @@ export function CheckoutClient() {
                 />
                 <span>
                   {opt.name}
-                  <span className="ml-2 text-app-white/40">({opt.days})</span>
+                  <span className="ml-2 text-p1-ink/40">({opt.days})</span>
                 </span>
               </span>
-              <span className="font-semibold text-cyan">
+              <span className="font-semibold text-p1-red">
                 {formatEuro(opt.cost, numberLocale)}
               </span>
             </label>
@@ -385,11 +385,11 @@ export function CheckoutClient() {
         </fieldset>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="text-app-white/60">{copy.notes}</span>
+          <span className="text-p1-ink/60">{copy.notes}</span>
           <textarea
             name="notes"
             rows={3}
-            className="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2.5 text-app-white outline-none focus:border-cyan"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-p1-ink outline-none focus:border-p1-red"
           />
         </label>
 
@@ -398,13 +398,13 @@ export function CheckoutClient() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-xl bg-gold px-6 py-3.5 text-sm font-extrabold text-navy transition hover:bg-gold/90 disabled:opacity-50"
+          className="w-full rounded-xl bg-p1-red-deep px-6 py-3.5 text-sm font-extrabold text-p1-ink transition hover:bg-p1-red-deep/90 disabled:opacity-50"
         >
           {busy ? copy.processing : copy.placeOrder}
         </button>
       </form>
 
-      <aside className="h-fit space-y-4 rounded-2xl border border-white/10 bg-black/25 p-6">
+      <aside className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
         <h2 className="font-[family-name:var(--font-display)] text-lg font-bold">
           {copy.orderSummary}
         </h2>
@@ -415,13 +415,13 @@ export function CheckoutClient() {
               className="flex items-start justify-between gap-3 border-b border-white/5 pb-3"
             >
               <div>
-                <p className="font-medium text-white">
+                <p className="font-medium text-p1-ink">
                   {item.name} ×{item.quantity}
                 </p>
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="mt-1 text-xs text-app-white/40 hover:text-red-400"
+                  className="mt-1 text-xs text-p1-ink/40 hover:text-red-400"
                 >
                   {copy.remove}
                 </button>
@@ -464,12 +464,12 @@ function Field({
 }) {
   return (
     <label className={`block space-y-1.5 text-sm ${className}`}>
-      <span className="text-app-white/60">{label}</span>
+      <span className="text-p1-ink/60">{label}</span>
       <input
         name={name}
         type={type}
         required={required}
-        className="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2.5 text-app-white outline-none focus:border-cyan"
+        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-p1-ink outline-none focus:border-p1-red"
       />
     </label>
   )
@@ -486,7 +486,7 @@ function Row({
 }) {
   return (
     <div
-      className={`flex justify-between gap-3 ${strong ? 'pt-2 text-base font-bold text-cyan' : 'text-app-white/70'}`}
+      className={`flex justify-between gap-3 ${strong ? 'pt-2 text-base font-bold text-p1-red' : 'text-p1-ink/70'}`}
     >
       <span>{label}</span>
       <span>{value}</span>

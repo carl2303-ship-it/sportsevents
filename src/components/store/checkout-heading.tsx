@@ -12,17 +12,17 @@ export function CheckoutHeading() {
     <div>
       <Link
         href={storeHomeHref}
-        className="text-sm text-app-white/55 hover:text-cyan"
+        className="text-sm text-p1-ink/55 hover:text-p1-red"
       >
         ← {s.backToStore}
       </Link>
       <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-extrabold md:text-4xl">
         {s.checkoutTitle}
       </h1>
-      <p className="mt-3 inline-flex max-w-xl rounded-xl border border-cyan/30 bg-cyan/10 px-3 py-2 text-sm font-semibold text-cyan">
+      <p className="mt-3 inline-flex max-w-xl rounded-xl border border-p1-red/30 bg-p1-red/10 px-3 py-2 text-sm font-semibold text-p1-red">
         {s.shipPickup}
       </p>
-      <p className="mt-2 max-w-xl text-sm text-app-white/55">{s.checkoutLead}</p>
+      <p className="mt-2 max-w-xl text-sm text-p1-ink/55">{s.checkoutLead}</p>
     </div>
   )
 }

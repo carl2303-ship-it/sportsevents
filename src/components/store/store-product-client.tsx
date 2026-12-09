@@ -50,13 +50,13 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
     landing.href !== withLocale(`/store/${product.id}`, locale)
 
   return (
-    <div className="min-h-screen bg-navy text-app-white">
+    <div className="min-h-screen bg-p1-bg text-p1-ink">
       <StoreHeader />
       <main className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-14">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
             href={storeHomeHref}
-            className="text-sm text-app-white/55 hover:text-cyan"
+            className="text-sm text-p1-ink/55 hover:text-p1-red"
           >
             ← {s.backToStore}
           </Link>
@@ -68,14 +68,14 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
 
           <div className="space-y-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-gold">
+              <p className="text-xs uppercase tracking-[0.2em] text-p1-red-deep">
                 {product.category?.name || s.eyebrow}
               </p>
-              <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold text-white md:text-4xl">
+              <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold text-p1-ink md:text-4xl">
                 {product.name}
               </h1>
               {product.brand?.name ? (
-                <p className="mt-2 text-sm text-app-white/45">
+                <p className="mt-2 text-sm text-p1-ink/45">
                   {product.brand.name}
                 </p>
               ) : null}
@@ -84,11 +84,11 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
             <div className="flex items-baseline gap-3">
               {product.compare_at_price &&
               Number(product.compare_at_price) > Number(product.price) ? (
-                <span className="text-lg text-app-white/35 line-through">
+                <span className="text-lg text-p1-ink/35 line-through">
                   {formatEuro(Number(product.compare_at_price), numberLocale)}
                 </span>
               ) : null}
-              <span className="text-3xl font-extrabold text-cyan">
+              <span className="text-3xl font-extrabold text-p1-red">
                 {formatEuro(Number(product.price), numberLocale)}
               </span>
             </div>
@@ -96,7 +96,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
             {!product.is_digital && product.stock === 0 ? (
               <p className="font-semibold text-red-400">{s.soldOut}</p>
             ) : !product.is_digital && product.stock > 0 && product.stock <= 5 ? (
-              <p className="text-sm font-semibold text-gold">
+              <p className="text-sm font-semibold text-p1-red-deep">
                 {s.onlyLeft.replace('{n}', String(product.stock))}
               </p>
             ) : !product.is_digital ? (
@@ -107,14 +107,14 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
 
             {colors.length > 0 ? (
               <div>
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-app-white/55">
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
                   {s.colorsTitle}
                 </h2>
                 <ul className="flex flex-wrap gap-3">
                   {colors.map((c) => (
                     <li
                       key={`${c.name}-${c.hex}`}
-                      className="inline-flex items-center gap-2 text-sm text-app-white/80"
+                      className="inline-flex items-center gap-2 text-sm text-p1-ink/80"
                     >
                       <span
                         className="h-5 w-5 shrink-0 rounded-full border border-white/25"
@@ -131,14 +131,14 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
 
             {sizes.length > 0 ? (
               <div>
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-app-white/55">
+                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
                   {s.sizesTitle}
                 </h2>
                 <ul className="flex flex-wrap gap-2">
                   {sizes.map((size) => (
                     <li
                       key={size}
-                      className="rounded-lg border border-white/15 bg-black/25 px-3 py-1.5 text-sm text-app-white/80"
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-p1-ink/80"
                     >
                       {size}
                     </li>
@@ -149,16 +149,16 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
 
             {features.length > 0 ? (
               <div>
-                <h2 className="mb-3 text-lg font-bold text-white">
+                <h2 className="mb-3 text-lg font-bold text-p1-ink">
                   {s.featuresTitle}
                 </h2>
                 <ul className="space-y-2">
                   {features.map((f) => (
                     <li
                       key={f}
-                      className="flex items-start gap-2 text-sm text-app-white/75"
+                      className="flex items-start gap-2 text-sm text-p1-ink/75"
                     >
-                      <span className="mt-0.5 text-cyan">✓</span>
+                      <span className="mt-0.5 text-p1-red">✓</span>
                       <span>{f}</span>
                     </li>
                   ))}
@@ -168,13 +168,13 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
 
             {descriptionHtml ? (
               <div
-                className="store-prose text-sm leading-relaxed text-app-white/75 md:text-base"
+                className="store-prose text-sm leading-relaxed text-p1-ink/75 md:text-base"
                 dangerouslySetInnerHTML={{ __html: descriptionHtml }}
               />
             ) : null}
 
             {yt ? (
-              <div className="overflow-hidden rounded-2xl border border-white/10 aspect-video">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 aspect-video">
                 <iframe
                   title={product.name}
                   src={`https://www.youtube.com/embed/${yt}`}
@@ -190,7 +190,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
                 {...(landing.external
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
-                className="inline-flex rounded-xl bg-cyan px-6 py-3 text-sm font-bold text-navy hover:bg-cyan/90"
+                className="inline-flex rounded-xl bg-p1-red px-6 py-3 text-sm font-bold text-white hover:bg-p1-red-deep"
               >
                 {s.learnMore}
               </Link>
@@ -202,7 +202,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
               />
             )}
 
-            <p className="text-xs text-app-white/40">
+            <p className="text-xs text-p1-ink/40">
               {s.legalNote}
             </p>
           </div>

@@ -16,13 +16,13 @@ export function ProductGallery({
 
   if (!current) {
     return (
-      <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cyan/25 via-navy to-gold/15" />
+      <div className="relative aspect-square overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-p1-red/15 via-p1-bg to-p1-red-deep/10" />
     )
   }
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-square overflow-hidden rounded-3xl border border-white/10 bg-black/30">
+      <div className="relative aspect-square overflow-hidden rounded-3xl border border-slate-200 bg-white">
         <Image
           src={current}
           alt={alt}
@@ -41,8 +41,8 @@ export function ProductGallery({
               onClick={() => setActive(index)}
               className={`relative aspect-square overflow-hidden rounded-xl border-2 transition ${
                 index === active
-                  ? 'border-cyan'
-                  : 'border-white/10 hover:border-white/30'
+                  ? 'border-p1-red'
+                  : 'border-slate-200 hover:border-white/30'
               }`}
             >
               <Image

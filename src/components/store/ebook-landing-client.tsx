@@ -22,7 +22,7 @@ const EBOOK_PDF_URL =
 
 function BookIcon() {
   return (
-    <svg className="h-12 w-12 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
+    <svg className="h-12 w-12 text-p1-ink" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
       <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z" />
     </svg>
   )
@@ -108,48 +108,48 @@ export function EbookLandingClient() {
   }
 
   return (
-    <div className="min-h-screen bg-navy text-app-white">
+    <div className="min-h-screen bg-p1-bg text-p1-ink">
       <StoreHeader />
 
       <main className="ebook-landing-root px-5 md:px-10 py-12 md:py-16">
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="space-y-6">
-              <div className="inline-block rounded-full bg-gold px-4 py-2 text-sm font-bold uppercase tracking-wider text-navy">
+              <div className="inline-block rounded-full bg-p1-red-deep px-4 py-2 text-sm font-bold uppercase tracking-wider text-p1-ink">
                 {copy.ebookLabel}
               </div>
 
-              <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight text-white md:text-5xl">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight text-p1-ink md:text-5xl">
                 {copy.heroTitle}
               </h1>
 
               <p
-                className="text-xl leading-relaxed text-app-white/75 [&_span]:text-cyan [&_span]:font-bold"
+                className="text-xl leading-relaxed text-p1-ink/75 [&_span]:text-p1-red [&_span]:font-bold"
                 dangerouslySetInnerHTML={{ __html: copy.heroSubtitleHtml }}
               />
 
               <div className="space-y-4 pt-2">
                 {copy.benefits.map((b) => (
                   <div key={b.title} className="flex items-start gap-3">
-                    <span className="mt-1 text-cyan" aria-hidden>
+                    <span className="mt-1 text-p1-red" aria-hidden>
                       ✓
                     </span>
-                    <p className="flex-1 text-app-white/70">
-                      <strong className="text-white">{b.title}</strong> {b.text}
+                    <p className="flex-1 text-p1-ink/70">
+                      <strong className="text-p1-ink">{b.title}</strong> {b.text}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl border-l-4 border-cyan bg-cyan/10 p-4">
-                <p className="text-sm text-app-white/75">
-                  <span className="font-bold text-gold">{copy.bonusLabel}</span>{' '}
+              <div className="rounded-xl border-l-4 border-p1-red bg-p1-red/10 p-4">
+                <p className="text-sm text-p1-ink/75">
+                  <span className="font-bold text-p1-red-deep">{copy.bonusLabel}</span>{' '}
                   {copy.bonusText}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white p-8 text-gray-900 shadow-xl md:p-10">
+            <div className="rounded-3xl border border-slate-200 bg-white p-8 text-gray-900 shadow-xl md:p-10">
               {done ? (
                 <div className="space-y-4 text-center">
                   <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100">
@@ -166,13 +166,13 @@ export function EbookLandingClient() {
                       />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-black text-navy">
+                  <h3 className="text-2xl font-black text-p1-ink">
                     {copy.successTitle}
                   </h3>
                   <p className="text-gray-600">{copy.successText}</p>
                   <Link
                     href={storeHref}
-                    className="inline-block rounded-xl bg-cyan px-8 py-3 font-bold text-navy transition hover:brightness-110"
+                    className="inline-block rounded-xl bg-p1-red px-8 py-3 font-bold text-white transition hover:brightness-110"
                   >
                     {copy.visitStoreButton}
                   </Link>
@@ -180,10 +180,10 @@ export function EbookLandingClient() {
               ) : (
                 <>
                   <div className="mb-8 text-center">
-                    <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-cyan to-navy">
+                    <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-p1-red to-p1-bg">
                       <BookIcon />
                     </div>
-                    <h2 className="mb-2 text-2xl font-black text-navy">
+                    <h2 className="mb-2 text-2xl font-black text-p1-ink">
                       {copy.formTitle}
                     </h2>
                     <p className="text-gray-600">{copy.formSubtitle}</p>
@@ -202,7 +202,7 @@ export function EbookLandingClient() {
                         name="name"
                         required
                         placeholder={copy.namePlaceholder}
-                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/30"
+                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-p1-red focus:outline-none focus:ring-2 focus:ring-p1-red/30"
                       />
                     </div>
                     <div>
@@ -218,7 +218,7 @@ export function EbookLandingClient() {
                         type="email"
                         required
                         placeholder={copy.emailPlaceholder}
-                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/30"
+                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-p1-red focus:outline-none focus:ring-2 focus:ring-p1-red/30"
                       />
                     </div>
                     <div>
@@ -233,7 +233,7 @@ export function EbookLandingClient() {
                         name="phone"
                         type="tel"
                         placeholder={copy.phonePlaceholder}
-                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/30"
+                        className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-p1-red focus:outline-none focus:ring-2 focus:ring-p1-red/30"
                       />
                     </div>
                     <div className="flex items-start">
@@ -242,7 +242,7 @@ export function EbookLandingClient() {
                         name="newsletter"
                         id="newsletter"
                         defaultChecked
-                        className="mt-0.5 h-5 w-5 rounded border-gray-300 text-cyan focus:ring-cyan"
+                        className="mt-0.5 h-5 w-5 rounded border-gray-300 text-p1-red focus:ring-p1-red"
                       />
                       <label
                         htmlFor="newsletter"
@@ -255,7 +255,7 @@ export function EbookLandingClient() {
                       type="submit"
                       id="submit-btn"
                       disabled={busy}
-                      className="w-full rounded-xl bg-gold px-4 py-3.5 text-sm font-bold text-navy transition hover:brightness-110 disabled:opacity-60"
+                      className="w-full rounded-xl bg-p1-red-deep px-4 py-3.5 text-sm font-bold text-p1-ink transition hover:brightness-110 disabled:opacity-60"
                     >
                       {busy ? copy.processing : copy.submitButton}
                     </button>
@@ -272,10 +272,10 @@ export function EbookLandingClient() {
           </div>
 
           <div className="mt-20 text-center">
-            <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-app-white/45">
+            <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-p1-ink/45">
               {copy.trustedBy}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-8 text-app-white/55">
+            <div className="flex flex-wrap items-center justify-center gap-8 text-p1-ink/55">
               <div className="text-lg font-bold">{copy.players}</div>
               <div>|</div>
               <div className="text-lg font-bold">{copy.premiumProducts}</div>
@@ -288,12 +288,12 @@ export function EbookLandingClient() {
             {copy.icons.map((icon) => (
               <div
                 key={icon.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center"
+                className="rounded-2xl border border-slate-200 bg-p1-bg p-6 text-center"
               >
-                <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-bold text-gold">
+                <h3 className="mb-2 font-[family-name:var(--font-display)] text-lg font-bold text-p1-red-deep">
                   {icon.title}
                 </h3>
-                <p className="text-sm text-app-white/65">{icon.text}</p>
+                <p className="text-sm text-p1-ink/65">{icon.text}</p>
               </div>
             ))}
           </div>

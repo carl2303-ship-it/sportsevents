@@ -107,8 +107,8 @@ export function ProductCatalog({
       <div className="flex gap-8">
         {/* Sidebar filters */}
         <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-24 space-y-6 rounded-2xl border border-white/10 bg-black/25 p-6">
-            <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
+          <div className="sticky top-24 space-y-6 rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-p1-ink">
               {copy.filtersTitle}
             </h3>
 
@@ -171,10 +171,10 @@ export function ProductCatalog({
 
         <div className="min-w-0 flex-1 space-y-6">
           <div>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-p1-ink">
               {activeCategory?.name || copy.categoryTitle}
             </h2>
-            <p className="mt-1 text-sm text-app-white/50">
+            <p className="mt-1 text-sm text-p1-ink/50">
               {activeCategory?.description || copy.categoryDescription}
             </p>
           </div>
@@ -184,7 +184,7 @@ export function ProductCatalog({
             <select
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              className="rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-xs text-app-white"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-p1-ink"
             >
               <option value="all">{copy.allBrands}</option>
               {brands.map((b) => (
@@ -196,7 +196,7 @@ export function ProductCatalog({
             <select
               value={priceRange}
               onChange={(e) => setPriceRange(e.target.value)}
-              className="rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-xs text-app-white"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-p1-ink"
             >
               <option value="all">{copy.priceAll}</option>
               <option value="0-20">{copy.price0to20}</option>
@@ -206,7 +206,7 @@ export function ProductCatalog({
           </div>
 
           {filtered.length === 0 ? (
-            <p className="py-16 text-center text-sm text-app-white/50">
+            <p className="py-16 text-center text-sm text-p1-ink/50">
               {copy.empty}
             </p>
           ) : (
@@ -220,7 +220,7 @@ export function ProductCatalog({
                 return (
                   <article
                     key={product.id}
-                    className="group overflow-hidden rounded-2xl border border-white/10 bg-black/20 transition hover:border-cyan/35"
+                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-p1-red/35"
                   >
                     <Link
                       href={landing.href}
@@ -229,7 +229,7 @@ export function ProductCatalog({
                         : {})}
                       className="block"
                     >
-                      <div className="relative aspect-[4/3] bg-navy">
+                      <div className="relative aspect-[4/3] bg-p1-bg">
                         {product.image_url ? (
                           <Image
                             src={product.image_url}
@@ -239,12 +239,12 @@ export function ProductCatalog({
                             sizes="(max-width: 768px) 100vw, 33vw"
                           />
                         ) : (
-                          <div className="absolute inset-0 bg-gradient-to-br from-cyan/20 via-navy to-gold/10" />
+                          <div className="absolute inset-0 bg-gradient-to-br from-p1-red/12 via-p1-bg to-p1-red-deep/8" />
                         )}
                         {product.compare_at_price &&
                         Number(product.compare_at_price) >
                           Number(product.price) ? (
-                          <span className="absolute right-3 top-3 rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold text-navy">
+                          <span className="absolute right-3 top-3 rounded-full bg-p1-red-deep px-2.5 py-1 text-[10px] font-bold text-white">
                             -
                             {Math.round(
                               (1 -
@@ -256,22 +256,22 @@ export function ProductCatalog({
                           </span>
                         ) : null}
                         {product.is_featured ? (
-                          <span className="absolute left-3 top-3 rounded-full bg-cyan px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-navy">
+                          <span className="absolute left-3 top-3 rounded-full bg-p1-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
                             {copy.featured}
                           </span>
                         ) : null}
                         {product.is_digital ? (
-                          <span className="absolute bottom-3 left-3 rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-navy">
+                          <span className="absolute bottom-3 left-3 rounded-full bg-p1-red-deep px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
                             {copy.digital}
                           </span>
                         ) : null}
                       </div>
                     </Link>
                     <div className="space-y-3 p-5">
-                      <p className="text-xs uppercase tracking-wider text-app-white/40">
+                      <p className="text-xs uppercase tracking-wider text-p1-ink/40">
                         {product.category?.name || '—'}
                       </p>
-                      <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
+                      <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-p1-ink">
                         <Link
                           href={landing.href}
                           {...(landing.external
@@ -282,21 +282,21 @@ export function ProductCatalog({
                         </Link>
                       </h3>
                       {blurb ? (
-                        <p className="line-clamp-2 text-sm text-app-white/55">
+                        <p className="line-clamp-2 text-sm text-p1-ink/55">
                           {blurb}
                         </p>
                       ) : null}
                       <div className="flex items-end justify-between gap-3 pt-1">
                         <div>
                           {product.compare_at_price ? (
-                            <p className="text-xs text-app-white/35 line-through">
+                            <p className="text-xs text-p1-ink/35 line-through">
                               {formatEuro(
                                 Number(product.compare_at_price),
                                 numberLocale
                               )}
                             </p>
                           ) : null}
-                          <p className="text-xl font-extrabold text-cyan">
+                          <p className="text-xl font-extrabold text-p1-red">
                             {formatEuro(Number(product.price), numberLocale)}
                           </p>
                         </div>
@@ -306,7 +306,7 @@ export function ProductCatalog({
                             {...(landing.external
                               ? { target: '_blank', rel: 'noopener noreferrer' }
                               : {})}
-                            className="inline-flex rounded-xl border border-cyan/40 px-4 py-2.5 text-sm font-bold text-cyan hover:bg-cyan/10"
+                            className="inline-flex rounded-xl border border-p1-red/40 px-4 py-2.5 text-sm font-bold text-p1-red hover:bg-p1-red/10"
                           >
                             {copy.learnMore}
                           </Link>
@@ -326,7 +326,7 @@ export function ProductCatalog({
                       {!product.is_digital &&
                       product.stock > 0 &&
                       product.stock <= 5 ? (
-                        <p className="text-sm text-gold">
+                        <p className="text-sm text-p1-red-deep">
                           {copy.onlyLeft.replace(
                             '{n}',
                             String(product.stock)
@@ -365,8 +365,8 @@ function FilterChip({
       onClick={onClick}
       className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide transition ${
         active
-          ? 'bg-cyan text-navy'
-          : 'border border-white/15 bg-black/20 text-app-white/70 hover:border-cyan/40 hover:text-app-white'
+          ? 'bg-p1-red text-white'
+          : 'border border-slate-200 bg-white text-p1-ink/70 hover:border-p1-red/40 hover:text-p1-ink'
       }`}
     >
       {label}
@@ -384,8 +384,8 @@ function FilterGroup({
   children: React.ReactNode
 }) {
   return (
-    <div className={bordered ? 'border-t border-white/10 pt-6' : ''}>
-      <h4 className="mb-3 text-sm font-bold text-app-white/90">{title}</h4>
+    <div className={bordered ? 'border-t border-slate-200 pt-6' : ''}>
+      <h4 className="mb-3 text-sm font-bold text-p1-ink/90">{title}</h4>
       <ul className="space-y-1 text-sm">{children}</ul>
     </div>
   )
@@ -407,8 +407,8 @@ function SidebarBtn({
         onClick={onClick}
         className={`w-full rounded-lg px-3 py-2 text-left transition ${
           active
-            ? 'bg-cyan font-semibold text-navy'
-            : 'text-app-white/70 hover:bg-white/5 hover:text-app-white'
+            ? 'bg-p1-red font-semibold text-white'
+            : 'text-p1-ink/70 hover:bg-p1-bg hover:text-p1-ink'
         }`}
       >
         {label}

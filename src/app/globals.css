@@ -7,6 +7,11 @@
   --app-white: #f8fafc;
   --background: var(--navy);
   --foreground: var(--app-white);
+  /* Padel1 Store Red & White (store.padel1.app only — SE keeps navy/cyan/gold). */
+  --p1-red: #e11d48;
+  --p1-red-deep: #dc2626;
+  --p1-bg: #f8fafc;
+  --p1-ink: #0f172a;
   /* Match former next/font/google CSS variables (self-hosted via @fontsource). */
   --font-display: "Syne", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
@@ -20,6 +25,10 @@
   --color-cyan: var(--cyan);
   --color-gold: var(--gold);
   --color-app-white: var(--app-white);
+  --color-p1-red: var(--p1-red);
+  --color-p1-red-deep: var(--p1-red-deep);
+  --color-p1-bg: var(--p1-bg);
+  --color-p1-ink: var(--p1-ink);
   --font-sans: var(--font-body);
   --font-display: "Syne", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

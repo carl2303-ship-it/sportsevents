@@ -20,6 +20,12 @@ export const PADEL1_HOST = 'padel1.app'
 /** Official store support inbox (store.padel1.app only — never SportsEvents emails). */
 export const STORE_SUPPORT_EMAIL = 'store@padel1.app'
 
+/** General Padel1 contact (app / powered-by — not the store retail inbox). */
+export const PADEL1_INFO_EMAIL = 'info@padel1.app'
+
+/** Cache-bust for Padel1 favicon assets under /brand/padel1/ (same mark as padel1.app). */
+export const PADEL1_ICON_VERSION = '20261209padel1'
+
 /** Internal App Router base (unchanged until path cleanup). */
 export const STORE_INTERNAL_BASE = '/store'
 

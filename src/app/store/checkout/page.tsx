@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function LojaCheckoutPage() {
   return (
-    <div className="min-h-screen bg-navy text-app-white">
+    <div className="min-h-screen bg-p1-bg text-p1-ink">
       <StoreHeader />
       <main className="mx-auto max-w-6xl px-5 py-10 md:px-10 md:py-14 space-y-8">
         <CheckoutHeading />

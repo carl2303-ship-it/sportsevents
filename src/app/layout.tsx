@@ -6,7 +6,10 @@ import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale } from "@/i18n/get-locale";
 import { LocaleProvider } from "@/i18n/use-locale";
-import { STORE_CANONICAL_ORIGIN } from "@/lib/boost-store/store-host";
+import {
+  PADEL1_ICON_VERSION,
+  STORE_CANONICAL_ORIGIN,
+} from "@/lib/boost-store/store-host";
 import { isStoreHostRequest } from "@/lib/boost-store/store-host-server";
 /* Self-hosted fonts — avoid next/font/google (Netlify CI egress breaks Google Fonts fetch). */
 import "@fontsource/syne/latin-600.css";
@@ -27,63 +30,69 @@ export async function generateMetadata(): Promise<Metadata> {
 
   if (isStore) {
     const s = dict.store;
+    const iconV = PADEL1_ICON_VERSION;
     return {
       metadataBase: new URL(STORE_CANONICAL_ORIGIN),
       title: s.metaTitle,
       description: s.metaDescription,
       applicationName: "Padel1 Store",
+      themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#DC2626" },
+        { media: "(prefers-color-scheme: dark)", color: "#DC2626" },
+      ],
       appleWebApp: {
         capable: true,
-        statusBarStyle: "black-translucent",
+        statusBarStyle: "default",
         title: "Padel1 Store",
       },
       formatDetection: {
         telephone: false,
       },
       icons: {
+        // Same Padel1 mark as padel1.app (/icon.png) — not the SE cyan/gold favicon.
         icon: [
           {
-            url: "/favicon.ico?v=20261105carlos",
-            type: "image/x-icon",
-            sizes: "any",
-          },
-          {
-            url: "/brand/icon-192.png?v=20261105carlos",
+            url: `/brand/padel1/favicon.png?v=${iconV}`,
             type: "image/png",
             sizes: "192x192",
           },
           {
-            url: "/brand/icon-512.png?v=20261105carlos",
+            url: `/brand/padel1/icon-192.png?v=${iconV}`,
+            type: "image/png",
+            sizes: "192x192",
+          },
+          {
+            url: `/brand/padel1/icon-512.png?v=${iconV}`,
             type: "image/png",
             sizes: "512x512",
           },
           {
-            url: "/brand/icon.png?v=20261105carlos",
+            url: `/brand/padel1/icon.png?v=${iconV}`,
             type: "image/png",
-            sizes: "512x512",
+            sizes: "500x500",
           },
         ],
         apple: [
           {
-            url: "/brand/apple-touch-icon.png?v=20261105carlos",
+            url: `/brand/padel1/apple-touch-icon.png?v=${iconV}`,
             type: "image/png",
             sizes: "180x180",
           },
         ],
-        shortcut: "/brand/icon-192.png?v=20261105carlos",
+        shortcut: `/brand/padel1/icon-192.png?v=${iconV}`,
       },
       openGraph: {
         title: s.metaTitle,
         description: s.metaDescription,
         url: STORE_CANONICAL_ORIGIN,
         siteName: "Padel1 Store",
-        images: [{ url: "/brand/logo.png" }],
+        images: [{ url: `/brand/padel1/icon-512.png?v=${iconV}` }],
       },
       twitter: {
-        card: "summary_large_image",
+        card: "summary",
         title: s.metaTitle,
         description: s.metaDescription,
-        images: ["/brand/logo.png"],
+        images: [`/brand/padel1/icon-512.png?v=${iconV}`],
       },
       other: {
         "mobile-web-app-capable": "yes",

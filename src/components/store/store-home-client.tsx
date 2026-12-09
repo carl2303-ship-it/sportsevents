@@ -47,21 +47,21 @@ export function StoreHomeClient({
   }, [rawProducts, rawCategories, locale])
 
   return (
-    <div className="min-h-screen bg-navy text-app-white">
+    <div className="min-h-screen bg-p1-bg text-p1-ink">
       <StoreHeader />
       <main className="px-5 md:px-10 pb-20">
-        <section className="relative mx-auto mt-6 max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cyan/15 via-navy to-gold/10 px-6 py-14 md:px-12 md:py-16">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(6,182,212,0.18),_transparent_50%)]" />
+        <section className="relative mx-auto mt-6 max-w-7xl overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-p1-red/10 via-p1-bg to-p1-red-deep/8 px-6 py-14 md:px-12 md:py-16">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(225,29,72,0.14),_transparent_50%)]" />
           <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-gold">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-p1-red-deep">
                 {s.eyebrow}
               </p>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-white md:text-5xl">
+              <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-p1-ink md:text-5xl">
                 {s.title}
               </h1>
-              <p className="text-base text-app-white/65 md:text-lg">{s.lead}</p>
-              <p className="inline-flex max-w-xl rounded-xl border border-cyan/25 bg-cyan/10 px-3 py-2 text-sm font-medium text-cyan">
+              <p className="text-base text-p1-ink/65 md:text-lg">{s.lead}</p>
+              <p className="inline-flex max-w-xl rounded-xl border border-p1-red/25 bg-p1-red/10 px-3 py-2 text-sm font-medium text-p1-red">
                 {s.fulfillmentBanner}
               </p>
             </div>

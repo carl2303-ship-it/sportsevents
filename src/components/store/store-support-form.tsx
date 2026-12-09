@@ -6,7 +6,7 @@ import { STORE_SUPPORT_EMAIL } from '@/lib/boost-store/store-host'
 import { useDictionary } from '@/i18n/use-locale'
 
 const inputCls =
-  'w-full bg-navy/80 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-app-white/35 focus:outline-none focus:border-cyan/50'
+  'w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-p1-ink placeholder:text-p1-ink/35 focus:outline-none focus:border-p1-red/50'
 
 /**
  * Store support via Netlify Forms (`store-contact`) + WhatsApp.
@@ -49,21 +49,21 @@ export function StoreSupportForm() {
   return (
     <section
       id="store-support"
-      className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 md:p-6"
+      className="rounded-2xl border border-slate-200 bg-p1-bg p-5 md:p-6"
       aria-labelledby="store-support-heading"
     >
       <h2
         id="store-support-heading"
-        className="font-[family-name:var(--font-display)] text-lg font-bold text-white"
+        className="font-[family-name:var(--font-display)] text-lg font-bold text-p1-ink"
       >
         {s.supportTitle}
       </h2>
-      <p className="mt-1 text-sm text-app-white/60">{s.supportLead}</p>
+      <p className="mt-1 text-sm text-p1-ink/60">{s.supportLead}</p>
 
       <div className="mt-4 flex flex-wrap gap-3 text-sm">
         <a
           href={`mailto:${STORE_SUPPORT_EMAIL}`}
-          className="inline-flex items-center gap-1.5 font-semibold text-cyan hover:underline"
+          className="inline-flex items-center gap-1.5 font-semibold text-p1-red hover:underline"
         >
           {STORE_SUPPORT_EMAIL}
         </a>
@@ -71,7 +71,7 @@ export function StoreSupportForm() {
           href="https://wa.me/351969365059"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-app-white/75 hover:text-cyan"
+          className="inline-flex items-center gap-1.5 font-semibold text-p1-ink/75 hover:text-p1-red"
         >
           <MessageCircle className="h-4 w-4" aria-hidden />
           {s.supportWhatsApp}
@@ -81,11 +81,11 @@ export function StoreSupportForm() {
       {done ? (
         <div className="mt-5 space-y-3 py-2">
           <CheckCircle2 className="h-8 w-8 text-emerald-400" aria-hidden />
-          <p className="text-sm font-semibold text-app-white">{s.supportSuccess}</p>
+          <p className="text-sm font-semibold text-p1-ink">{s.supportSuccess}</p>
           <button
             type="button"
             onClick={() => setDone(false)}
-            className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold hover:border-cyan/40 hover:text-cyan"
+            className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold hover:border-p1-red/40 hover:text-p1-red"
           >
             {s.supportSend}
           </button>
@@ -106,19 +106,19 @@ export function StoreSupportForm() {
             </label>
           </p>
           <label className="block space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-app-white/45">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-p1-ink/45">
               {s.supportName} *
             </span>
             <input required name="name" className={inputCls} />
           </label>
           <label className="block space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-app-white/45">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-p1-ink/45">
               {s.supportEmail} *
             </span>
             <input required type="email" name="email" className={inputCls} />
           </label>
           <label className="block space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-app-white/45">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-p1-ink/45">
               {s.supportMessage} *
             </span>
             <textarea
@@ -134,7 +134,7 @@ export function StoreSupportForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-xl bg-cyan px-5 py-2.5 text-sm font-bold text-navy hover:bg-cyan/90 disabled:opacity-60"
+            className="rounded-xl bg-p1-red px-5 py-2.5 text-sm font-bold text-white hover:bg-p1-red-deep disabled:opacity-60"
           >
             {submitting ? s.processing : s.supportSend}
           </button>

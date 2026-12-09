@@ -33,7 +33,7 @@ export function AddToCartButton({
         setFlash(true)
         window.setTimeout(() => setFlash(false), 1600)
       }}
-      className="inline-flex items-center justify-center rounded-xl bg-cyan px-6 py-3 text-sm font-bold text-navy transition hover:bg-cyan/90 disabled:cursor-not-allowed disabled:opacity-40"
+      className="inline-flex items-center justify-center rounded-xl bg-p1-red px-6 py-3 text-sm font-bold text-white transition hover:bg-p1-red-deep disabled:cursor-not-allowed disabled:opacity-40"
     >
       {flash ? addedLabel : label}
     </button>

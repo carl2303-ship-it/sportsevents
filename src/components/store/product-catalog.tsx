@@ -38,6 +38,9 @@ type CatalogCopy = {
   onlyLeft: string
   categoryTitle: string
   categoryDescription: string
+  quantity: string
+  decreaseQty: string
+  increaseQty: string
 }
 
 export function ProductCatalog({
@@ -312,7 +315,7 @@ function CatalogProductCard({
         {blurb ? (
           <p className="line-clamp-2 text-sm text-p1-ink/55">{blurb}</p>
         ) : null}
-        <div className="flex items-end justify-between gap-3 pt-1">
+        <div className="space-y-3 pt-1">
           <div>
             {product.compare_at_price ? (
               <p className="text-xs text-p1-ink/35 line-through">
@@ -336,6 +339,10 @@ function CatalogProductCard({
               product={product}
               label={copy.addToCart}
               addedLabel={copy.added}
+              quantityLabel={copy.quantity}
+              decreaseLabel={copy.decreaseQty}
+              increaseLabel={copy.increaseQty}
+              compact
             />
           )}
         </div>

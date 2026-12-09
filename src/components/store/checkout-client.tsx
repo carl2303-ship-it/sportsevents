@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { useStoreCart } from '@/components/store/cart-context'
+import { QuantityStepper } from '@/components/store/quantity-stepper'
 import {
   BOOST_EDGE_ANON_KEY,
   boostEdgeCheckoutUrl,
@@ -24,6 +25,9 @@ type CheckoutCopy = {
   shipping: string
   total: string
   remove: string
+  quantity: string
+  decreaseQty: string
+  increaseQty: string
   customer: string
   name: string
   email: string
@@ -129,6 +133,9 @@ export function CheckoutClient() {
       shipping: s.shipping,
       total: s.total,
       remove: s.remove,
+      quantity: s.quantity,
+      decreaseQty: s.decreaseQty,
+      increaseQty: s.increaseQty,
       customer: s.customer,
       name: s.name,
       email: s.email,
@@ -166,7 +173,8 @@ export function CheckoutClient() {
     }),
     [s]
   )
-  const { items, subtotal, removeItem, clear, ready } = useStoreCart()
+  const { items, subtotal, removeItem, setQuantity, clear, ready } =
+    useStoreCart()
   const [country, setCountry] = useState('PT_CONTINENTAL')
   const [shippingIdx, setShippingIdx] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -408,27 +416,36 @@ export function CheckoutClient() {
         <h2 className="font-[family-name:var(--font-display)] text-lg font-bold">
           {copy.orderSummary}
         </h2>
-        <ul className="space-y-3 text-sm">
+        <ul className="space-y-4 text-sm">
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex items-start justify-between gap-3 border-b border-white/5 pb-3"
+              className="space-y-2 border-b border-slate-100 pb-4"
             >
-              <div>
-                <p className="font-medium text-p1-ink">
-                  {item.name} ×{item.quantity}
-                </p>
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-medium text-p1-ink">{item.name}</p>
+                <span className="shrink-0 font-semibold text-p1-red">
+                  {formatEuro(item.price * item.quantity, numberLocale)}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <QuantityStepper
+                  value={item.quantity}
+                  onChange={(qty) => setQuantity(item.id, qty)}
+                  min={0}
+                  max={99}
+                  decreaseLabel={copy.decreaseQty}
+                  increaseLabel={copy.increaseQty}
+                  size="sm"
+                />
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="mt-1 text-xs text-p1-ink/40 hover:text-red-400"
+                  className="text-xs font-semibold text-p1-ink/45 transition hover:text-red-500"
                 >
                   {copy.remove}
                 </button>
               </div>
-              <span className="shrink-0 font-semibold">
-                {formatEuro(item.price * item.quantity, numberLocale)}
-              </span>
             </li>
           ))}
         </ul>

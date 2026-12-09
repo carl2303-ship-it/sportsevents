@@ -6,7 +6,7 @@ import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { AddToCartButton } from '@/components/store/add-to-cart-button'
 import { ProductGallery } from '@/components/store/product-gallery'
 import { StoreCartLink } from '@/components/store/store-cart-link'
-import { resolveProductLanding } from '@/lib/boost-store/landing-urls'
+import { resolveProductLearnMore } from '@/lib/boost-store/landing-urls'
 import { localizeStoreProduct } from '@/lib/boost-store/localize'
 import { formatEuro } from '@/lib/boost-store/products'
 import {
@@ -16,7 +16,7 @@ import {
   productSizes,
   type BoostProduct,
 } from '@/lib/boost-store/types'
-import { numberLocaleFor, withLocale } from '@/i18n/config'
+import { numberLocaleFor } from '@/i18n/config'
 import { useDictionary } from '@/i18n/use-locale'
 import { useStoreHref } from '@/lib/boost-store/use-store-path'
 
@@ -32,15 +32,19 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
   const s = t.store
   const storeHomeHref = useStoreHref('/store', locale)
   const product = useMemo(() => localizeStoreProduct(raw, locale), [raw, locale])
-  const landing = useMemo(
-    () => resolveProductLanding(product, locale),
+  const learnMore = useMemo(
+    () => resolveProductLearnMore(product, locale),
     [product, locale]
   )
-  const landingStoreHref = useStoreHref(
-    landing.external ? '/store' : landing.href,
+  const learnMoreStoreHref = useStoreHref(
+    learnMore && !learnMore.external ? learnMore.href : '/store',
     locale
   )
-  const landingHref = landing.external ? landing.href : landingStoreHref
+  const learnMoreHref = learnMore
+    ? learnMore.external
+      ? learnMore.href
+      : learnMoreStoreHref
+    : null
   const numberLocale = numberLocaleFor(locale)
   const images = productImageList(product)
   const features = productFeatures(product)
@@ -49,10 +53,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
   const descriptionHtml =
     product.description || product.short_description || ''
   const yt = product.video_url ? youtubeId(product.video_url) : null
-  const showLearnMore =
-    landing.learnMore &&
-    !landing.href.includes(`/store/${product.id}`) &&
-    landing.href !== withLocale(`/store/${product.id}`, locale)
+  const showLearnMore = Boolean(learnMoreHref)
 
   return (
     <div className="min-h-screen bg-p1-bg text-p1-ink">
@@ -189,10 +190,10 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
               </div>
             ) : null}
 
-            {showLearnMore ? (
+            {showLearnMore && learnMoreHref && learnMore ? (
               <Link
-                href={landingHref}
-                {...(landing.external
+                href={learnMoreHref}
+                {...(learnMore.external
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
                 className="inline-flex rounded-xl bg-p1-red px-6 py-3 text-sm font-bold text-white hover:bg-p1-red-deep"
@@ -204,6 +205,9 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
                 product={product}
                 label={s.addToCart}
                 addedLabel={s.added}
+                quantityLabel={s.quantity}
+                decreaseLabel={s.decreaseQty}
+                increaseLabel={s.increaseQty}
               />
             )}
 

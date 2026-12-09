@@ -227,19 +227,40 @@ function funnelLanding(slug: string, locale?: Locale): ProductLanding {
 }
 
 /**
- * Canonical landing for a store product (digital funnels / lead magnets / tour).
- * Mirrors Boost «Saber mais» when a landing existed; otherwise product detail.
+ * Known digital SKU → dedicated marketing landing (parity with Boost HTML).
+ * Catalog cards must NOT deep-link here — they go to the store product page first.
  */
-/** Known digital SKU → dedicated SE landing (parity with Boost HTML). */
 const PRODUCT_LANDING_BY_ID: Record<string, string> = {
   // App Gestão Torneios — was boostpadel.store/tour.html
   'e854bc16-1ea7-4306-9dac-b53145b3999d': '/store/tour',
 }
 
-export function resolveProductLanding(
+function productDetailHref(productId: string, locale?: Locale): string {
+  const href = `/store/${productId}`
+  return locale ? withLocale(href, locale) : href
+}
+
+function isProductDetailHref(
+  href: string,
+  productId: string,
+  locale?: Locale
+): boolean {
+  const detail = productDetailHref(productId, locale)
+  return (
+    href === detail ||
+    href.includes(`/store/${productId}`) ||
+    href.endsWith(`/${productId}`)
+  )
+}
+
+/**
+ * Marketing / funnel destination for the product-page «Saber mais» CTA.
+ * Returns null when there is no dedicated landing beyond the store product page.
+ */
+export function resolveProductLearnMore(
   product: BoostProduct,
   locale?: Locale
-): ProductLanding {
+): ProductLanding | null {
   const byId = PRODUCT_LANDING_BY_ID[product.id]
   if (byId) {
     return {
@@ -255,14 +276,28 @@ export function resolveProductLanding(
 
   if (product.learn_more_url) {
     const remapped = remapBoostStoreUrl(product.learn_more_url, locale)
-    if (remapped) return remapped
+    if (remapped && !isProductDetailHref(remapped.href, product.id, locale)) {
+      return remapped
+    }
   }
 
-  const href = `/store/${product.id}`
+  return null
+}
+
+/**
+ * In-store destination for catalog cards / product links.
+ * Digitals with a marketing landing still resolve to `/{id}` on the store host
+ * (internal `/store/{id}`); the product page owns the «Saber mais» → landing CTA.
+ */
+export function resolveProductLanding(
+  product: BoostProduct,
+  locale?: Locale
+): ProductLanding {
+  const learnMore = resolveProductLearnMore(product, locale)
   return {
-    href: locale ? withLocale(href, locale) : href,
+    href: productDetailHref(product.id, locale),
     external: false,
-    learnMore: false,
+    learnMore: Boolean(learnMore),
   }
 }
 

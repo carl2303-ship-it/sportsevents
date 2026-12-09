@@ -1,9 +1,10 @@
 'use client'
 
+import Image from 'next/image'
+import Link from 'next/link'
 import { useMemo } from 'react'
 import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { ProductCatalog } from '@/components/store/product-catalog'
-import { StoreCartLink } from '@/components/store/store-cart-link'
 import {
   filterStoreCategories,
   filterStoreProducts,
@@ -12,6 +13,9 @@ import {
   localizeStoreCategories,
   localizeStoreProducts,
 } from '@/lib/boost-store/localize'
+import {
+  PADEL1_LOGO_LIGHT_SRC,
+} from '@/lib/boost-store/store-host'
 import type {
   BoostBrand,
   BoostCategory,
@@ -19,6 +23,7 @@ import type {
 } from '@/lib/boost-store/types'
 import { numberLocaleFor } from '@/i18n/config'
 import { useDictionary } from '@/i18n/use-locale'
+import { useStoreHref } from '@/lib/boost-store/use-store-path'
 
 /**
  * Client store home so locale soft-nav (rewrite i18n) re-localizes copy + products
@@ -37,6 +42,7 @@ export function StoreHomeClient({
 }) {
   const { locale, t } = useDictionary()
   const s = t.store
+  const checkoutHref = useStoreHref('/store/checkout', locale)
 
   const categories = useMemo(() => {
     const localized = localizeStoreCategories(rawCategories, locale)
@@ -51,27 +57,61 @@ export function StoreHomeClient({
   return (
     <div className="min-h-screen bg-p1-bg text-p1-ink">
       <StoreHeader />
-      <main className="px-5 md:px-10 pb-20">
-        <section className="relative mx-auto mt-6 max-w-7xl overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-p1-red/10 via-p1-bg to-p1-red-deep/8 px-6 py-14 md:px-12 md:py-16">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(225,29,72,0.14),_transparent_50%)]" />
-          <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-p1-red-deep">
-                {s.eyebrow}
-              </p>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-p1-ink md:text-5xl">
-                {s.title}
-              </h1>
-              <p className="text-base text-p1-ink/65 md:text-lg">{s.lead}</p>
-              <p className="inline-flex max-w-xl rounded-xl border border-p1-red/25 bg-p1-red/10 px-3 py-2 text-sm font-medium text-p1-red">
-                {s.fulfillmentBanner}
-              </p>
-            </div>
-            <StoreCartLink locale={locale} label={s.cart} />
-          </div>
-        </section>
 
-        <section className="mx-auto mt-12 max-w-7xl">
+      {/* Full-bleed brand-first hero — first viewport: logo, headline, lead, CTAs */}
+      <section className="relative isolate min-h-[min(92vh,40rem)] overflow-hidden border-b border-slate-200 md:min-h-[min(88vh,44rem)]">
+        <Image
+          src="/store/hero-gear.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="animate-hero-pan object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/88 via-[#0F172A]/72 to-[#E11D48]/45" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_80%,_rgba(225,29,72,0.35),_transparent_55%)]" />
+
+        <div className="relative mx-auto flex min-h-[min(92vh,40rem)] max-w-7xl flex-col justify-center px-5 py-16 md:min-h-[min(88vh,44rem)] md:px-10 md:py-20">
+          <Image
+            src={PADEL1_LOGO_LIGHT_SRC}
+            alt="Padel1"
+            width={220}
+            height={108}
+            className="animate-fade-up h-12 w-auto max-w-[11rem] sm:h-14 sm:max-w-[13rem]"
+            priority
+          />
+          <p className="animate-fade-up mt-5 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            {s.brandName}
+          </p>
+          <h1 className="animate-fade-up-delay mt-3 max-w-2xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-6xl">
+            {s.title}
+          </h1>
+          <p className="animate-fade-up-delay-2 mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+            {s.lead}
+          </p>
+          <div className="animate-fade-up-delay-2 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#catalog"
+              className="inline-flex items-center justify-center rounded-xl bg-p1-red px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-900/30 transition hover:-translate-y-0.5 hover:bg-p1-red-deep"
+            >
+              {s.heroCtaProducts}
+            </a>
+            <Link
+              href={checkoutHref}
+              className="inline-flex items-center justify-center rounded-xl border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20"
+            >
+              {s.heroCtaCart}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <p className="border-b border-slate-200 bg-white px-5 py-3 text-center text-sm text-p1-ink/65 md:px-10">
+        {s.fulfillmentBanner}
+      </p>
+
+      <main className="px-5 pb-20 md:px-10">
+        <section id="catalog" className="mx-auto mt-12 max-w-7xl scroll-mt-24">
           <ProductCatalog
             products={products}
             categories={categories}
@@ -102,6 +142,9 @@ export function StoreHomeClient({
               onlyLeft: s.onlyLeft,
               categoryTitle: s.categoryTitle,
               categoryDescription: s.categoryDescription,
+              quantity: s.quantity,
+              decreaseQty: s.decreaseQty,
+              increaseQty: s.increaseQty,
             }}
           />
         </section>

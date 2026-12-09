@@ -10,12 +10,17 @@ function getCurrentLanguage() {
 
 /**
  * Resolve a localized field from a row with optional `translations` JSONB.
- * Fallback order: live JSONB → by-id catalog → short-description map →
- * phrase heuristics → live PT column.
+ * Fallback order:
+ * 1. live JSONB `translations[lang][field]` (admin per-language)
+ * 2. live column for PT
+ * 3. live column + short/phrase maps for other locales (admin edits visible)
+ * 4. by-id ship-time catalog only when the live column is empty
  *
- * HUB-124: restore ship-time catalog so EN (and other locales) show translated
- * name/description when JSONB is empty. PT always uses the live column.
- * Live JSONB still wins when present (hub/admin edits per language).
+ * HUB-157 / HUB-64: hub `saveProduct` writes `description` / `short_description`
+ * / `name` on boost.products and does not refresh `productTranslationsById`.
+ * Preferring the ship-time catalog before the live column (HUB-124) hid admin
+ * edits on the default EN store. Live admin text must win; catalog is only a
+ * gap-fill when the column is empty.
  */
 export function localizeField(row, field, lang = getCurrentLanguage()) {
   if (!row) return '';
@@ -27,9 +32,30 @@ export function localizeField(row, field, lang = getCurrentLanguage()) {
     }
   }
 
+  const base = row[field] ?? '';
+  if (lang === DEFAULT_LANGUAGE) return base;
+
+  if (base) {
+    if (field === 'short_description') {
+      const mapped = shortDescriptionI18n[String(base).trim()]?.[lang];
+      if (mapped) return mapped;
+    }
+
+    if (
+      field === 'name' ||
+      field === 'short_description' ||
+      field === 'description' ||
+      field === 'title' ||
+      field === 'excerpt'
+    ) {
+      return applyPhraseMap(String(base), lang);
+    }
+
+    return base;
+  }
+
   if (
     lang &&
-    lang !== DEFAULT_LANGUAGE &&
     row.id &&
     productTranslationsById?.[row.id]?.[lang]?.[field]
   ) {
@@ -37,24 +63,6 @@ export function localizeField(row, field, lang = getCurrentLanguage()) {
     if (fromCatalog != null && fromCatalog !== '') {
       return fromCatalog;
     }
-  }
-
-  const base = row[field] ?? '';
-  if (!base || lang === DEFAULT_LANGUAGE) return base;
-
-  if (field === 'short_description') {
-    const mapped = shortDescriptionI18n[String(base).trim()]?.[lang];
-    if (mapped) return mapped;
-  }
-
-  if (
-    field === 'name' ||
-    field === 'short_description' ||
-    field === 'description' ||
-    field === 'title' ||
-    field === 'excerpt'
-  ) {
-    return applyPhraseMap(String(base), lang);
   }
 
   return base;

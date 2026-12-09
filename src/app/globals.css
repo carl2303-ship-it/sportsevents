@@ -218,14 +218,29 @@ body {
   border-bottom: none;
 }
 
-/* Product descriptions from Boost/Quill (HTML) — light store surface */
+/* Product descriptions from Boost/Quill (HTML) — light store surface.
+   Quill titles often ship inline color:white / near-white; force ink. */
+.store-prose {
+  color: #0f172a;
+}
+.store-prose h1,
 .store-prose h2,
-.store-prose h3 {
+.store-prose h3,
+.store-prose h4,
+.store-prose h5,
+.store-prose h6 {
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
   font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 700;
-  color: var(--p1-ink);
+  color: #0f172a !important;
+}
+.store-prose p,
+.store-prose li,
+.store-prose span,
+.store-prose em,
+.store-prose u {
+  color: #0f172a !important;
 }
 .store-prose p {
   margin-bottom: 0.85rem;
@@ -243,13 +258,12 @@ body {
   list-style: decimal;
 }
 .store-prose a {
-  color: var(--p1-red);
+  color: var(--p1-red) !important;
   text-decoration: underline;
 }
-/* Quill often wraps keywords in <strong>; never force white on light PDP */
 .store-prose strong,
 .store-prose b {
-  color: inherit;
+  color: #0f172a !important;
   font-weight: 700;
 }
 .store-prose img {

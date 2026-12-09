@@ -39,12 +39,16 @@ function youtubeId(url: string): string | null {
   return m && m[2].length === 11 ? m[2] : null
 }
 
-/** Drop Quill inline colors that clash with the light PDP (esp. near-white). */
+/**
+ * Quill (admin) often paints headings/strong with white / near-white for dark
+ * editors. On the light PDP those styles are invisible — strip light colors
+ * and any bare `color:white` from inline styles.
+ */
 function sanitizeStoreProseHtml(html: string): string {
   if (!html) return html
   return html.replace(
     /\s*style=(["'])([^"']*)\1/gi,
-    (full, quote: string, style: string) => {
+    (_full, quote: string, style: string) => {
       const cleaned = style
         .split(';')
         .map((part) => part.trim())
@@ -52,22 +56,31 @@ function sanitizeStoreProseHtml(html: string): string {
         .filter((decl) => {
           const m = decl.match(/^color\s*:\s*(.+)$/i)
           if (!m) return true
-          const value = m[1].trim().toLowerCase()
+          const value = m[1].trim().toLowerCase().replace(/\s+/g, '')
           if (
             value === '#fff' ||
             value === '#ffffff' ||
+            value === '#f8fafc' ||
+            value === '#f8f8f8' ||
+            value === '#fafafa' ||
             value === 'white' ||
-            value === 'transparent'
+            value === 'transparent' ||
+            value === 'inherit' ||
+            value.startsWith('var(--app-white') ||
+            value.startsWith('hsl(0,0%,100') ||
+            value.startsWith('hsl(0 0% 100')
           ) {
             return false
           }
           const rgb = value.match(
-            /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/
+            /^rgba?\((\d+),(\d+),(\d+)(?:,([\d.]+))?\)$/
           )
           if (rgb) {
-            const [r, g, b] = rgb.slice(1).map(Number)
-            // Near-white on light background → invisible
-            if (r >= 240 && g >= 240 && b >= 240) return false
+            const [r, g, b] = rgb.slice(1, 4).map(Number)
+            const a = rgb[4] != null ? Number(rgb[4]) : 1
+            // Near-white or fully transparent → drop (PDP forces #0F172A via CSS)
+            if (a < 0.15) return false
+            if (r >= 230 && g >= 230 && b >= 230) return false
           }
           return true
         })

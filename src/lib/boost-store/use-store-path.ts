@@ -6,13 +6,18 @@ import type { Locale } from '@/i18n/config'
 
 /**
  * Store href that omits `/store` when the browser is on store.padel1.app.
- * SSR / first paint uses internal `/store…` (store host middleware 301s duplicates).
+ * Pass `ssrStoreHost` from `isStoreHostRequest()` so SSR HTML already uses
+ * public paths (`/{id}`); without it, first paint keeps internal `/store…`
+ * until mount (proxy rewrites those; it does not 301 — HUB-91).
  */
 export function useStoreHref(
   internalOrSuffix: string,
-  locale: Locale
+  locale: Locale,
+  opts?: { ssrStoreHost?: boolean }
 ): string {
-  const [host, setHost] = useState<string | undefined>(undefined)
+  const [host, setHost] = useState<string | undefined>(() =>
+    opts?.ssrStoreHost ? STORE_HOST : undefined
+  )
   useEffect(() => {
     setHost(window.location.hostname)
   }, [])

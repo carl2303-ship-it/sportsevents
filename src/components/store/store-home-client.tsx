@@ -28,10 +28,12 @@ export function StoreHomeClient({
   rawProducts,
   rawCategories,
   brands,
+  ssrStoreHost = false,
 }: {
   rawProducts: BoostProduct[]
   rawCategories: BoostCategory[]
   brands: BoostBrand[]
+  ssrStoreHost?: boolean
 }) {
   const { locale, t } = useDictionary()
   const s = t.store
@@ -76,6 +78,7 @@ export function StoreHomeClient({
             brands={brands}
             locale={locale}
             numberLocale={numberLocaleFor(locale)}
+            ssrStoreHost={ssrStoreHost}
             copy={{
               filterAll: s.filterAll,
               filtersTitle: s.filtersTitle,

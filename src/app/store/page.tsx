@@ -5,6 +5,7 @@ import {
   listActiveCategories,
   listActiveProducts,
 } from '@/lib/boost-store/products'
+import { isStoreHostRequest } from '@/lib/boost-store/store-host-server'
 import { getDictionary } from '@/i18n/dictionaries'
 import { getLocale } from '@/i18n/get-locale'
 
@@ -17,10 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StorePage() {
-  const [rawProducts, rawCategories, brands] = await Promise.all([
+  const [rawProducts, rawCategories, brands, ssrStoreHost] = await Promise.all([
     listActiveProducts(),
     listActiveCategories(),
     listActiveBrands(),
+    isStoreHostRequest(),
   ])
 
   return (
@@ -28,6 +30,7 @@ export default async function StorePage() {
       rawProducts={rawProducts}
       rawCategories={rawCategories}
       brands={brands}
+      ssrStoreHost={ssrStoreHost}
     />
   )
 }

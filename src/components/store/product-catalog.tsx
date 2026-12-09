@@ -47,6 +47,7 @@ export function ProductCatalog({
   locale,
   numberLocale,
   copy,
+  ssrStoreHost = false,
 }: {
   products: BoostProduct[]
   categories: BoostCategory[]
@@ -54,6 +55,8 @@ export function ProductCatalog({
   locale: Locale
   numberLocale: string
   copy: CatalogCopy
+  /** From `isStoreHostRequest()` — SSR-correct public paths on store host. */
+  ssrStoreHost?: boolean
 }) {
   const [category, setCategory] = useState('all')
   const [brand, setBrand] = useState('all')
@@ -219,6 +222,7 @@ export function ProductCatalog({
                   locale={locale}
                   numberLocale={numberLocale}
                   copy={copy}
+                  ssrStoreHost={ssrStoreHost}
                 />
               ))}
             </div>
@@ -234,17 +238,20 @@ function CatalogProductCard({
   locale,
   numberLocale,
   copy,
+  ssrStoreHost = false,
 }: {
   product: BoostProduct
   locale: Locale
   numberLocale: string
   copy: CatalogCopy
+  ssrStoreHost?: boolean
 }) {
   const landing = resolveProductLanding(product, locale)
   // External absolute URLs must not go through storePath (would prefix /store).
   const storeHref = useStoreHref(
     landing.external ? '/store' : landing.href,
-    locale
+    locale,
+    { ssrStoreHost }
   )
   const href = landing.external ? landing.href : storeHref
   const linkProps = landing.external

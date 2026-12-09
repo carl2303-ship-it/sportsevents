@@ -24,6 +24,12 @@ export type StoreFilterState = {
   priceRange: string
 }
 
+export const EMPTY_STORE_FILTERS: StoreFilterState = {
+  category: 'all',
+  brand: 'all',
+  priceRange: 'all',
+}
+
 /** Build catalog query (`?category=&brand=&price=#catalog`). */
 export function catalogFilterHref(
   storeHomeHref: string,
@@ -37,11 +43,23 @@ export function catalogFilterHref(
     params.set('brand', next.brand)
   }
   if (next.priceRange && next.priceRange !== 'all') {
+    // URLSearchParams encodes `+` as %2B — required: raw `+` means space in query strings.
     params.set('price', next.priceRange)
   }
   const q = params.toString()
   const base = storeHomeHref.split('#')[0].split('?')[0] || storeHomeHref
   return q ? `${base}?${q}#catalog` : `${base}#catalog`
+}
+
+/** `+` in query strings is a space; accept `40 `, `40+`, and `40%2B`. */
+export function normalizeCatalogPriceParam(
+  raw: string | null | undefined
+): string {
+  if (!raw) return 'all'
+  const trimmed = raw.trim()
+  if (!trimmed || trimmed === 'all') return 'all'
+  if (trimmed === '40' || trimmed === '40+') return '40+'
+  return trimmed
 }
 
 export function parseCatalogFilterParams(
@@ -50,7 +68,7 @@ export function parseCatalogFilterParams(
   return {
     category: search.get('category') || 'all',
     brand: search.get('brand') || 'all',
-    priceRange: search.get('price') || 'all',
+    priceRange: normalizeCatalogPriceParam(search.get('price')),
   }
 }
 
@@ -98,7 +116,13 @@ export function StoreFilters({
     active: boolean,
     variant: 'chip' | 'sidebar'
   ) {
-    const next = applyPatch(value, patch)
+    // Catalog (`onChange`): patch on top of current multi-dim state.
+    // PDP (`hrefFor` only): start from cleared filters — do NOT carry the
+    // product's category/brand into sibling dims (that produced empty grids
+    // like `?category=nutricao&brand=4on` or `?category=4on&brand=padel1`).
+    const next = hrefFor && !onChange
+      ? applyPatch(EMPTY_STORE_FILTERS, patch)
+      : applyPatch(value, patch)
     const className =
       variant === 'chip'
         ? `rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide transition ${
@@ -112,7 +136,7 @@ export function StoreFilters({
               : 'text-p1-ink/70 hover:bg-p1-bg hover:text-p1-ink'
           }`
 
-    if (hrefFor) {
+    if (hrefFor && !onChange) {
       return (
         <Link href={hrefFor(next)} className={className}>
           {label}
@@ -148,7 +172,7 @@ export function StoreFilters({
 
   const mobileSelects = (
     <div className="flex flex-wrap gap-2 lg:hidden">
-      {hrefFor ? (
+      {hrefFor && !onChange ? (
         <>
           <label className="sr-only" htmlFor="store-filter-brand">
             {copy.brandsTitle}
@@ -158,7 +182,7 @@ export function StoreFilters({
             value={brand}
             onChange={(e) => {
               window.location.href = hrefFor(
-                applyPatch(value, { brand: e.target.value })
+                applyPatch(EMPTY_STORE_FILTERS, { brand: e.target.value })
               )
             }}
             className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-p1-ink"
@@ -178,7 +202,9 @@ export function StoreFilters({
             value={priceRange}
             onChange={(e) => {
               window.location.href = hrefFor(
-                applyPatch(value, { priceRange: e.target.value })
+                applyPatch(EMPTY_STORE_FILTERS, {
+                  priceRange: e.target.value,
+                })
               )
             }}
             className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-p1-ink"

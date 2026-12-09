@@ -3,9 +3,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { AddToCartButton } from '@/components/store/add-to-cart-button'
 import {
+  catalogFilterHref,
   parseCatalogFilterParams,
   StoreFiltersLayout,
   type StoreFilterCopy,
@@ -57,16 +58,27 @@ export function ProductCatalog({
   /** From `isStoreHostRequest()` — SSR-correct public paths on store host. */
   ssrStoreHost?: boolean
 }) {
+  const router = useRouter()
   const searchParams = useSearchParams()
+  const storeHomeHref = useStoreHref('/store', locale, { ssrStoreHost })
   const initial = parseCatalogFilterParams(searchParams)
   const [filters, setFilters] = useState<StoreFilterState>(initial)
 
-  // Keep in sync when arriving via product-page filter links (soft nav).
+  // Keep in sync when arriving via product-page filter links (soft nav)
+  // or browser back/forward on query-string filters.
   const urlKey = `${initial.category}|${initial.brand}|${initial.priceRange}`
   const [syncedKey, setSyncedKey] = useState(urlKey)
   if (urlKey !== syncedKey) {
     setSyncedKey(urlKey)
     setFilters(initial)
+  }
+
+  function onFiltersChange(next: StoreFilterState) {
+    setFilters(next)
+    // Sync chips/sidebar → public query on store host (`/` not `/store`)
+    // and locale-prefixed homes (`/pt`, …). Drop #hash for App Router replace.
+    const href = catalogFilterHref(storeHomeHref, next).split('#')[0]
+    router.replace(href || '/', { scroll: false })
   }
 
   const { category, brand, priceRange } = filters
@@ -118,7 +130,7 @@ export function ProductCatalog({
       brands={brands}
       copy={filterCopy}
       value={filters}
-      onChange={setFilters}
+      onChange={onFiltersChange}
     >
       <div className="space-y-6">
         <div>

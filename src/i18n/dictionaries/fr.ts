@@ -642,7 +642,7 @@ export const fr: typeof pt = {
     navClubs: 'Clubs',
     navSignIn: 'Connexion',
     footerBlurb:
-      'Padel1 Store — Official Gear & Nutrition for Padel1 Players.',
+      'Padel1 Store — équipement et nutrition officiels pour les joueurs Padel1.',
     footerContacts: 'Contacts',
     fulfillmentBanner:
       'Free Local Pickup at Padel1 Tournaments / Algarve — ou livraison PT, ES et UE. Numérique : livraison immédiate.',

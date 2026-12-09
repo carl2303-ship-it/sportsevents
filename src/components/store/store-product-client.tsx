@@ -39,6 +39,44 @@ function youtubeId(url: string): string | null {
   return m && m[2].length === 11 ? m[2] : null
 }
 
+/** Drop Quill inline colors that clash with the light PDP (esp. near-white). */
+function sanitizeStoreProseHtml(html: string): string {
+  if (!html) return html
+  return html.replace(
+    /\s*style=(["'])([^"']*)\1/gi,
+    (full, quote: string, style: string) => {
+      const cleaned = style
+        .split(';')
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .filter((decl) => {
+          const m = decl.match(/^color\s*:\s*(.+)$/i)
+          if (!m) return true
+          const value = m[1].trim().toLowerCase()
+          if (
+            value === '#fff' ||
+            value === '#ffffff' ||
+            value === 'white' ||
+            value === 'transparent'
+          ) {
+            return false
+          }
+          const rgb = value.match(
+            /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/
+          )
+          if (rgb) {
+            const [r, g, b] = rgb.slice(1).map(Number)
+            // Near-white on light background → invisible
+            if (r >= 240 && g >= 240 && b >= 240) return false
+          }
+          return true
+        })
+        .join('; ')
+      return cleaned ? ` style=${quote}${cleaned}${quote}` : ''
+    }
+  )
+}
+
 export function StoreProductClient({
   raw,
   related = [],
@@ -76,8 +114,9 @@ export function StoreProductClient({
   const features = productFeatures(product)
   const colors = productColors(product)
   const sizes = productSizes(product)
-  const descriptionHtml =
+  const descriptionHtml = sanitizeStoreProseHtml(
     product.description || product.short_description || ''
+  )
   const yt = product.video_url ? youtubeId(product.video_url) : null
   const isTour = isTourStoreProduct(product.id)
   const tourCopy = isTour ? getTourLandingCopy(locale) : null

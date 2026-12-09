@@ -628,9 +628,604 @@ const EN: LegalBundle = {
   },
 }
 
+
+const ES: LegalBundle = {
+  seller: {
+    slug: 'seller',
+    metaTitle: 'Entidad vendedora — Padel1 Store',
+    metaDescription:
+      'Identificación del vendedor de Padel1 Store: contactos, dirección e información comercial.',
+    eyebrow: 'Confianza',
+    title: 'Entidad vendedora',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: 'Quién vende',
+        paragraphs: [
+          'Padel1 Store (store.padel1.app) es la tienda oficial de equipamiento, nutrición y contenido digital para jugadores Padel1, operada en el ámbito de la actividad comercial Padel1 / SportsEvents.',
+          'Nombre comercial: Padel1 Store · Powered by padel1.app.',
+        ],
+      },
+      {
+        title: 'Contactos',
+        bullets: [
+          'Email tienda: store@padel1.app',
+          'Email general Padel1: info@padel1.app',
+          'Teléfono / WhatsApp: +351 969 365 059',
+          'Web tienda: https://store.padel1.app',
+          'App / plataforma: https://padel1.app',
+        ],
+      },
+      {
+        title: 'Dirección operativa',
+        paragraphs: [
+          'Rua Leonardo Coimbra 1, 8200-112 Albufeira, Portugal.',
+          'Free Local Pickup disponible en torneos Padel1 / Algarve, previa coordinación tras el pago.',
+        ],
+      },
+      {
+        title: 'Identificación fiscal',
+        paragraphs: [
+          'Para facturación y solicitudes de identificación fiscal del vendedor, escribe a store@padel1.app. Los datos fiscales necesarios para la factura se confirman en el checkout y en el recibo Stripe.',
+        ],
+      },
+    ],
+  },
+  shipping: {
+    slug: 'shipping',
+    metaTitle: 'Envíos y costes — Padel1 Store',
+    metaDescription:
+      'Opciones de envío, plazos y costes de Padel1 Store en Portugal, España y la UE.',
+    eyebrow: 'Envíos',
+    title: 'Envíos y costes',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: 'Productos digitales',
+        paragraphs: [
+          'Guías, ebooks y contenidos digitales se entregan de inmediato tras la confirmación del pago (enlace / acceso por email).',
+        ],
+      },
+      {
+        title: 'Recogida local',
+        paragraphs: [
+          'Free Local Pickup at Padel1 Tournaments / Algarve — sin coste de envío. Coordinamos la recogida contigo tras el pago.',
+        ],
+      },
+      {
+        title: 'Envío físico — plazos y precios orientativos',
+        bullets: [
+          'Portugal continental: estándar 3–5 días laborables (4,95 €); express 1–2 días (9,95 €); gratis desde 100 €.',
+          'Portugal — islas: estándar 5–7 días laborables (9,95 €); gratis desde 100 €.',
+          'España: estándar 4–7 días laborables (7,95 €); express 1–2 días (14,95 €); gratis desde 100 €.',
+          'Resto de la UE: estándar 7–10 días laborables (14,95 €).',
+          'Resto del mundo: bajo consulta / estándar 7–10+ días (24,95 €).',
+        ],
+      },
+      {
+        title: 'Notas',
+        paragraphs: [
+          'Los plazos son estimaciones en días laborables tras la expedición y pueden variar según transportista, aduanas (fuera de la UE) y stock. El coste exacto se muestra en el checkout antes del pago.',
+        ],
+      },
+    ],
+  },
+  returns: {
+    slug: 'returns',
+    metaTitle: 'Devoluciones — Padel1 Store',
+    metaDescription:
+      'Política de devoluciones y derecho de desistimiento en Padel1 Store.',
+    eyebrow: 'Devoluciones',
+    title: 'Devoluciones',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: 'Derecho de desistimiento',
+        paragraphs: [
+          'Según la ley portuguesa y la directiva UE de consumo, el consumidor tiene, en general, 14 días naturales para desistir de compras a distancia sin indicar motivo, contados desde la recepción del bien (o desde la celebración del contrato para contenidos digitales, cuando proceda).',
+        ],
+      },
+      {
+        title: 'Cómo solicitar una devolución',
+        bullets: [
+          'Escribe a store@padel1.app con el número de pedido y el motivo (opcional).',
+          'Devuelve el producto en estado adecuado, con embalaje y accesorios siempre que sea posible.',
+          'Tras la recepción y verificación, reembolsamos por el mismo medio de pago (Stripe) en los plazos legales.',
+        ],
+      },
+      {
+        title: 'Excepciones',
+        paragraphs: [
+          'Los productos digitales ya descargados o accedidos tras consentimiento expreso de ejecución inmediata pueden quedar excluidos del desistimiento según la ley. Productos sellados de higiene/salud abiertos y bienes personalizados pueden no ser elegibles. Contáctanos si tienes dudas.',
+        ],
+      },
+    ],
+  },
+  warranties: {
+    slug: 'warranties',
+    metaTitle: 'Garantías — Padel1 Store',
+    metaDescription:
+      'Garantía legal de conformidad y soporte posventa en Padel1 Store.',
+    eyebrow: 'Garantías',
+    title: 'Garantías',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: 'Garantía legal',
+        paragraphs: [
+          'Los bienes de consumo disfrutan de la garantía legal de conformidad según la ley portuguesa / UE. Ante falta de conformidad, puedes solicitar reparación, sustitución, rebaja del precio o resolución del contrato, según proceda.',
+        ],
+      },
+      {
+        title: 'Cómo obtener soporte',
+        bullets: [
+          'Escribe a store@padel1.app con fotos/descripción y tu número de pedido.',
+          'Para marcas de terceros, podemos derivarte al servicio posventa del fabricante cuando sea la vía más rápida.',
+        ],
+      },
+      {
+        title: 'Digital',
+        paragraphs: [
+          'El contenido digital debe ser accesible como se describe en la ficha. Si falla la descarga o el acceso, reenviamos el enlace o ofrecemos una alternativa equivalente sin coste adicional.',
+        ],
+      },
+    ],
+  },
+  terms: {
+    slug: 'terms',
+    metaTitle: 'Condiciones generales — Padel1 Store',
+    metaDescription: 'Condiciones generales de venta y uso de Padel1 Store.',
+    eyebrow: 'Legal',
+    title: 'Condiciones generales',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: '1. Ámbito',
+        paragraphs: [
+          'Estas condiciones regulan la compra de productos físicos y digitales en Padel1 Store (store.padel1.app) y el uso de los contenidos asociados.',
+        ],
+      },
+      {
+        title: '2. Pedidos y pago',
+        bullets: [
+          'Los precios se muestran en euros e incluyen IVA cuando proceda, salvo indicación en contrario.',
+          'El pago se procesa de forma segura vía Stripe. El pedido solo se confirma tras la autorización del pago.',
+          'Podemos rechazar o cancelar pedidos ante errores evidentes de precio/stock o sospecha de fraude, con reembolso íntegro si el pago ya se cobró.',
+        ],
+      },
+      {
+        title: '3. Entrega',
+        paragraphs: [
+          'Los plazos y costes de envío están en la página «Envíos y costes» y se confirman en el checkout. Digital: entrega inmediata tras el pago.',
+        ],
+      },
+      {
+        title: '4. Propiedad intelectual',
+        paragraphs: [
+          'Las marcas Padel1, el contenido de la tienda y los materiales digitales están protegidos. Queda prohibida la redistribución no autorizada de archivos digitales.',
+        ],
+      },
+      {
+        title: '5. Ley aplicable',
+        paragraphs: [
+          'Salvo norma imperativa en contrario, se aplica la ley portuguesa. Para litigios de consumo, consulta «Resolución de litigios».',
+        ],
+      },
+      {
+        title: '6. Contacto',
+        paragraphs: [
+          'store@padel1.app · +351 969 365 059 · Rua Leonardo Coimbra 1, 8200-112 Albufeira',
+        ],
+      },
+    ],
+  },
+  privacy: {
+    slug: 'privacy',
+    metaTitle: 'Privacidad — Padel1 Store',
+    metaDescription:
+      'Cómo Padel1 Store trata los datos personales de clientes y visitantes.',
+    eyebrow: 'Privacidad',
+    title: 'Política de privacidad',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: '1. Responsable',
+        paragraphs: [
+          'El tratamiento de datos de la tienda se realiza en el ámbito de Padel1 Store / Padel1. Contacto: store@padel1.app (tienda) e info@padel1.app (general).',
+        ],
+      },
+      {
+        title: '2. Datos que recogemos',
+        bullets: [
+          'Datos de pedido: nombre, email, teléfono, dirección, NIF (opcional), notas.',
+          'Datos de pago: tratados por Stripe (no almacenamos el número completo de la tarjeta).',
+          'Datos técnicos: cookies esenciales, logs de seguridad y, con consentimiento, analítica/marketing.',
+        ],
+      },
+      {
+        title: '3. Finalidades',
+        bullets: [
+          'Procesar y entregar pedidos (ejecución del contrato).',
+          'Soporte al cliente y comunicaciones del pedido.',
+          'Cumplir obligaciones legales (facturación, contabilidad).',
+          'Mejorar la tienda y campañas — solo con consentimiento cuando se exija.',
+        ],
+      },
+      {
+        title: '4. Conservación y derechos',
+        paragraphs: [
+          'Conservamos los datos el tiempo necesario para las finalidades anteriores y los plazos legales. Puedes solicitar acceso, rectificación, supresión, limitación u oposición vía store@padel1.app. También puedes presentar reclamación ante la CNPD (Portugal).',
+        ],
+      },
+      {
+        title: '5. Cookies',
+        paragraphs: [
+          'Consulta la página «Cookies» y el banner de preferencias en el pie de la tienda.',
+        ],
+      },
+    ],
+  },
+  cookies: {
+    slug: 'cookies',
+    metaTitle: 'Cookies — Padel1 Store',
+    metaDescription:
+      'Información sobre cookies y preferencias de consentimiento en Padel1 Store.',
+    eyebrow: 'Cookies',
+    title: 'Cookies',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: 'Qué usamos',
+        paragraphs: [
+          'Usamos cookies y tecnologías similares en tres categorías: (1) Esenciales — necesarias para la tienda (idioma, carrito, seguridad), siempre activas; (2) Analítica — medición agregada, solo con consentimiento; (3) Marketing — campañas, solo con consentimiento.',
+        ],
+      },
+      {
+        title: 'Gestionar preferencias',
+        paragraphs: [
+          'Puedes aceptar, rechazar o personalizar categorías no esenciales en el banner de cookies, o reabrir las preferencias con el enlace «Cookies» del pie de la tienda.',
+        ],
+      },
+      {
+        title: 'Más información',
+        paragraphs: [
+          'Detalles de privacidad: página «Privacidad». Dudas: store@padel1.app.',
+        ],
+      },
+    ],
+  },
+  disputes: {
+    slug: 'disputes',
+    metaTitle: 'Resolución de litigios — Padel1 Store',
+    metaDescription:
+      'Cómo resolver litigios de consumo con Padel1 Store (ADR / ODR).',
+    eyebrow: 'Litigios',
+    title: 'Resolución de litigios',
+    updated: 'Última actualización: diciembre 2026',
+    sections: [
+      {
+        title: 'Primer contacto',
+        paragraphs: [
+          'Si tienes un problema con un pedido, contacta primero store@padel1.app o +351 969 365 059. Buscamos resolver de forma rápida y amistosa.',
+        ],
+      },
+      {
+        title: 'Resolución alternativa de litigios (ADR)',
+        paragraphs: [
+          'Los consumidores pueden acudir a entidades de resolución alternativa de litigios. En Portugal, la lista ADR está en https://www.consumidor.gov.pt. También puedes usar la plataforma europea ODR: https://ec.europa.eu/consumers/odr.',
+        ],
+      },
+      {
+        title: 'Ley y foro',
+        paragraphs: [
+          'Salvo norma imperativa en contrario, se aplica la ley portuguesa. Nada aquí limita los derechos legales imperativos del consumidor.',
+        ],
+      },
+    ],
+  },
+}
+
+const FR: LegalBundle = {
+  seller: {
+    slug: 'seller',
+    metaTitle: 'Entité vendeuse — Padel1 Store',
+    metaDescription:
+      'Identification du vendeur Padel1 Store : contacts, adresse et informations commerciales.',
+    eyebrow: 'Confiance',
+    title: 'Entité vendeuse',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Qui vend',
+        paragraphs: [
+          'Padel1 Store (store.padel1.app) est la boutique officielle d’équipement, de nutrition et de contenus numériques pour les joueurs Padel1, opérée dans le cadre de l’activité commerciale Padel1 / SportsEvents.',
+          'Nom commercial : Padel1 Store · Powered by padel1.app.',
+        ],
+      },
+      {
+        title: 'Contacts',
+        bullets: [
+          'Email boutique : store@padel1.app',
+          'Email général Padel1 : info@padel1.app',
+          'Téléphone / WhatsApp : +351 969 365 059',
+          'Site boutique : https://store.padel1.app',
+          'App / plateforme : https://padel1.app',
+        ],
+      },
+      {
+        title: 'Adresse opérationnelle',
+        paragraphs: [
+          'Rua Leonardo Coimbra 1, 8200-112 Albufeira, Portugal.',
+          'Free Local Pickup disponible lors des tournois Padel1 / Algarve, à convenir après paiement.',
+        ],
+      },
+      {
+        title: 'Identification fiscale',
+        paragraphs: [
+          'Pour la facturation et les demandes d’identification fiscale du vendeur, écrivez à store@padel1.app. Les données fiscales nécessaires à la facture sont confirmées au checkout et sur le reçu Stripe.',
+        ],
+      },
+    ],
+  },
+  shipping: {
+    slug: 'shipping',
+    metaTitle: 'Livraisons et coûts — Padel1 Store',
+    metaDescription:
+      'Options de livraison, délais et coûts de Padel1 Store au Portugal, en Espagne et dans l’UE.',
+    eyebrow: 'Livraison',
+    title: 'Livraisons et coûts',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Produits numériques',
+        paragraphs: [
+          'Guides, ebooks et contenus numériques sont livrés immédiatement après confirmation du paiement (lien / accès par e-mail).',
+        ],
+      },
+      {
+        title: 'Retrait local',
+        paragraphs: [
+          'Free Local Pickup at Padel1 Tournaments / Algarve — sans frais de livraison. Nous organisons le retrait avec vous après paiement.',
+        ],
+      },
+      {
+        title: 'Livraison physique — délais et prix indicatifs',
+        bullets: [
+          'Portugal continental : standard 3–5 jours ouvrés (4,95 €) ; express 1–2 jours (9,95 €) ; gratuit à partir de 100 €.',
+          'Portugal — îles : standard 5–7 jours ouvrés (9,95 €) ; gratuit à partir de 100 €.',
+          'Espagne : standard 4–7 jours ouvrés (7,95 €) ; express 1–2 jours (14,95 €) ; gratuit à partir de 100 €.',
+          'Reste de l’UE : standard 7–10 jours ouvrés (14,95 €).',
+          'Reste du monde : sur demande / standard 7–10+ jours (24,95 €).',
+        ],
+      },
+      {
+        title: 'Notes',
+        paragraphs: [
+          'Les délais sont des estimations en jours ouvrés après expédition et peuvent varier selon le transporteur, les douanes (hors UE) et le stock. Le coût exact est affiché au checkout avant paiement.',
+        ],
+      },
+    ],
+  },
+  returns: {
+    slug: 'returns',
+    metaTitle: 'Retours — Padel1 Store',
+    metaDescription:
+      'Politique de retours et droit de rétractation chez Padel1 Store.',
+    eyebrow: 'Retours',
+    title: 'Retours',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Droit de rétractation',
+        paragraphs: [
+          'Selon le droit portugais et la directive UE consommation, le consommateur dispose en principe de 14 jours calendaires pour se rétracter d’un achat à distance sans motif, à compter de la réception du bien (ou de la conclusion du contrat pour les contenus numériques, le cas échéant).',
+        ],
+      },
+      {
+        title: 'Comment demander un retour',
+        bullets: [
+          'Écrivez à store@padel1.app avec votre numéro de commande et le motif (optionnel).',
+          'Retournez le produit en bon état, avec emballage et accessoires dans la mesure du possible.',
+          'Après réception et contrôle, nous remboursons via le même moyen de paiement (Stripe) dans les délais légaux.',
+        ],
+      },
+      {
+        title: 'Exceptions',
+        paragraphs: [
+          'Les produits numériques déjà téléchargés ou consultés après consentement exprès à l’exécution immédiate peuvent être exclus de la rétractation selon la loi. Les produits d’hygiène/santé scellés ouverts et les biens personnalisés peuvent ne pas être éligibles. Contactez-nous en cas de doute.',
+        ],
+      },
+    ],
+  },
+  warranties: {
+    slug: 'warranties',
+    metaTitle: 'Garanties — Padel1 Store',
+    metaDescription:
+      'Garantie légale de conformité et support après-vente chez Padel1 Store.',
+    eyebrow: 'Garanties',
+    title: 'Garanties',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Garantie légale',
+        paragraphs: [
+          'Les biens de consommation bénéficient de la garantie légale de conformité selon le droit portugais / UE. En cas de non-conformité, vous pouvez demander réparation, remplacement, réduction de prix ou résolution du contrat, selon le cas.',
+        ],
+      },
+      {
+        title: 'Obtenir de l’aide',
+        bullets: [
+          'Écrivez à store@padel1.app avec photos/description et votre numéro de commande.',
+          'Pour les marques tierces, nous pouvons vous orienter vers le SAV du fabricant lorsque c’est plus rapide.',
+        ],
+      },
+      {
+        title: 'Numérique',
+        paragraphs: [
+          'Le contenu numérique doit être accessible comme décrit sur la fiche produit. Si le téléchargement ou l’accès échoue, nous renvoyons le lien ou proposons une alternative équivalente sans frais.',
+        ],
+      },
+    ],
+  },
+  terms: {
+    slug: 'terms',
+    metaTitle: 'Conditions générales — Padel1 Store',
+    metaDescription: 'Conditions générales de vente et d’utilisation de Padel1 Store.',
+    eyebrow: 'Legal',
+    title: 'Conditions générales',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: '1. Objet',
+        paragraphs: [
+          'Ces conditions régissent l’achat de produits physiques et numériques sur Padel1 Store (store.padel1.app) et l’usage des contenus associés.',
+        ],
+      },
+      {
+        title: '2. Commandes et paiement',
+        bullets: [
+          'Les prix sont indiqués en euros et incluent la TVA le cas échéant, sauf mention contraire.',
+          'Le paiement est traité de façon sécurisée via Stripe. La commande n’est confirmée qu’après autorisation du paiement.',
+          'Nous pouvons refuser ou annuler des commandes en cas d’erreur manifeste de prix/stock ou de soupçon de fraude, avec remboursement intégral si le paiement a déjà été encaissé.',
+        ],
+      },
+      {
+        title: '3. Livraison',
+        paragraphs: [
+          'Délais et coûts figurent sur la page « Livraisons et coûts » et sont confirmés au checkout. Numérique : livraison immédiate après paiement.',
+        ],
+      },
+      {
+        title: '4. Propriété intellectuelle',
+        paragraphs: [
+          'Les marques Padel1, le contenu de la boutique et les matériaux numériques sont protégés. La redistribution non autorisée de fichiers numériques est interdite.',
+        ],
+      },
+      {
+        title: '5. Droit applicable',
+        paragraphs: [
+          'Sauf disposition impérative contraire, le droit portugais s’applique. Pour les litiges de consommation, voir « Résolution des litiges ».',
+        ],
+      },
+      {
+        title: '6. Contact',
+        paragraphs: [
+          'store@padel1.app · +351 969 365 059 · Rua Leonardo Coimbra 1, 8200-112 Albufeira',
+        ],
+      },
+    ],
+  },
+  privacy: {
+    slug: 'privacy',
+    metaTitle: 'Confidentialité — Padel1 Store',
+    metaDescription:
+      'Comment Padel1 Store traite les données personnelles des clients et visiteurs.',
+    eyebrow: 'Confidentialité',
+    title: 'Politique de confidentialité',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: '1. Responsable',
+        paragraphs: [
+          'Le traitement des données de la boutique est réalisé dans le cadre de Padel1 Store / Padel1. Contact : store@padel1.app (boutique) et info@padel1.app (général).',
+        ],
+      },
+      {
+        title: '2. Données collectées',
+        bullets: [
+          'Données de commande : nom, e-mail, téléphone, adresse, NIF (optionnel), notes.',
+          'Données de paiement : traitées par Stripe (nous ne stockons pas le numéro complet de carte).',
+          'Données techniques : cookies essentiels, journaux de sécurité et, avec consentement, analytique/marketing.',
+        ],
+      },
+      {
+        title: '3. Finalités',
+        bullets: [
+          'Traiter et livrer les commandes (exécution du contrat).',
+          'Support client et communications liées à la commande.',
+          'Respecter les obligations légales (facturation, comptabilité).',
+          'Améliorer la boutique et les campagnes — uniquement avec consentement lorsque requis.',
+        ],
+      },
+      {
+        title: '4. Conservation et droits',
+        paragraphs: [
+          'Nous conservons les données aussi longtemps que nécessaire aux finalités ci-dessus et aux délais légaux. Vous pouvez demander accès, rectification, effacement, limitation ou opposition via store@padel1.app. Vous pouvez aussi déposer une plainte auprès de la CNPD (Portugal).',
+        ],
+      },
+      {
+        title: '5. Cookies',
+        paragraphs: [
+          'Voir la page « Cookies » et la bannière de préférences dans le pied de page de la boutique.',
+        ],
+      },
+    ],
+  },
+  cookies: {
+    slug: 'cookies',
+    metaTitle: 'Cookies — Padel1 Store',
+    metaDescription:
+      'Informations sur les cookies et préférences de consentement chez Padel1 Store.',
+    eyebrow: 'Cookies',
+    title: 'Cookies',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Ce que nous utilisons',
+        paragraphs: [
+          'Nous utilisons des cookies et technologies similaires en trois catégories : (1) Essentiels — nécessaires à la boutique (langue, panier, sécurité), toujours actifs ; (2) Analytique — mesure agrégée, uniquement avec consentement ; (3) Marketing — campagnes, uniquement avec consentement.',
+        ],
+      },
+      {
+        title: 'Gérer les préférences',
+        paragraphs: [
+          'Vous pouvez accepter, refuser ou personnaliser les catégories non essentielles dans la bannière cookies, ou rouvrir les préférences via le lien « Cookies » du pied de page.',
+        ],
+      },
+      {
+        title: 'Plus d’informations',
+        paragraphs: [
+          'Détails de confidentialité : page « Confidentialité ». Questions : store@padel1.app.',
+        ],
+      },
+    ],
+  },
+  disputes: {
+    slug: 'disputes',
+    metaTitle: 'Résolution des litiges — Padel1 Store',
+    metaDescription:
+      'Comment résoudre les litiges de consommation avec Padel1 Store (ADR / ODR).',
+    eyebrow: 'Litiges',
+    title: 'Résolution des litiges',
+    updated: 'Dernière mise à jour : décembre 2026',
+    sections: [
+      {
+        title: 'Premier contact',
+        paragraphs: [
+          'En cas de problème de commande, contactez d’abord store@padel1.app ou +351 969 365 059. Nous cherchons une résolution rapide et amiable.',
+        ],
+      },
+      {
+        title: 'Résolution alternative des litiges (ADR)',
+        paragraphs: [
+          'Les consommateurs peuvent saisir des organismes de résolution alternative. Au Portugal, la liste ADR est sur https://www.consumidor.gov.pt. Vous pouvez aussi utiliser la plateforme européenne ODR : https://ec.europa.eu/consumers/odr.',
+        ],
+      },
+      {
+        title: 'Droit et for',
+        paragraphs: [
+          'Sauf disposition impérative contraire, le droit portugais s’applique. Rien ici ne limite les droits légaux impératifs du consommateur.',
+        ],
+      },
+    ],
+  },
+}
+
 const BY_LOCALE: Partial<Record<Locale, LegalBundle>> = {
   pt: PT,
   en: EN,
+  es: ES,
+  fr: FR,
 }
 
 export function getStoreLegalPage(

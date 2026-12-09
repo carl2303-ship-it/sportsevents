@@ -642,7 +642,7 @@ export const es: typeof pt = {
     navClubs: 'Clubes',
     navSignIn: 'Iniciar sesión',
     footerBlurb:
-      'Padel1 Store — Official Gear & Nutrition for Padel1 Players.',
+      'Padel1 Store — equipamiento y nutrición oficiales para jugadores Padel1.',
     footerContacts: 'Contactos',
     fulfillmentBanner:
       'Free Local Pickup at Padel1 Tournaments / Algarve — o envío a PT, ES y UE. Digitales: entrega inmediata.',
@@ -730,7 +730,7 @@ export const es: typeof pt = {
     deliveryEu: 'UE / resto del mundo: 7–10 días laborables (standard)',
     deliveryNote:
       'Plazos orientativos tras expedición. Coste exacto en el checkout. Ver Envíos y costes.',
-    checkoutMetaTitle: 'Checkout — Padel1 Store',
+    checkoutMetaTitle: 'Finalizar compra — Padel1 Store',
     checkoutTitle: 'Finalizar compra',
     checkoutLead:
       'Pago seguro con Stripe. Destacado: Free Local Pickup at Padel1 Tournaments / Algarve — o elige envío. Digitales: entrega inmediata.',

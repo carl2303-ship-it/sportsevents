@@ -19,7 +19,6 @@ import {
 import { useDictionary } from '@/i18n/use-locale'
 import {
   PADEL1_INFO_EMAIL,
-  PADEL1_ICON_VERSION,
   PADEL1_LOGO_SRC,
   STORE_SUPPORT_EMAIL,
   padel1CanonicalUrl,
@@ -74,7 +73,6 @@ function StoreWordmark({
 }) {
   const { t } = useDictionary()
   const padel1Href = padel1CanonicalUrl('/')
-  const logoSrc = `${PADEL1_LOGO_SRC}?v=${PADEL1_ICON_VERSION}`
   return (
     <div
       className={`inline-flex items-center gap-3 leading-none ${className}`}
@@ -85,10 +83,10 @@ function StoreWordmark({
         className="inline-flex shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-p1-red/60 rounded-md"
       >
         <Image
-          src={logoSrc}
+          src={PADEL1_LOGO_SRC}
           alt="Padel1"
           width={160}
-          height={82}
+          height={85}
           className="h-9 w-auto sm:h-10"
           priority
         />

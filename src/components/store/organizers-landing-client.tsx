@@ -4,7 +4,6 @@ import Image from 'next/image'
 import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { getOrganizersLandingCopy } from '@/lib/boost-store/organizers-landing-i18n'
 import {
-  PADEL1_ICON_VERSION,
   PADEL1_INFO_EMAIL,
   PADEL1_LOGO_SRC,
 } from '@/lib/boost-store/store-host'
@@ -62,7 +61,6 @@ function ContactCtas({
 export function OrganizersLandingClient() {
   const locale = useLocale()
   const t = getOrganizersLandingCopy(locale)
-  const logoSrc = `${PADEL1_LOGO_SRC}?v=${PADEL1_ICON_VERSION}`
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -77,10 +75,10 @@ export function OrganizersLandingClient() {
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
             <div className="max-w-xl">
               <Image
-                src={logoSrc}
+                src={PADEL1_LOGO_SRC}
                 alt="Padel1"
                 width={220}
-                height={113}
+                height={117}
                 className="animate-fade-up mb-7 h-12 w-auto sm:h-14"
                 priority
               />
@@ -224,10 +222,10 @@ export function OrganizersLandingClient() {
         <section className="bg-[#0a0a0a] px-5 py-16 md:px-10 md:py-20">
           <div className="mx-auto max-w-3xl px-2 text-center md:px-6">
             <Image
-              src={logoSrc}
+              src={PADEL1_LOGO_SRC}
               alt="Padel1"
               width={180}
-              height={93}
+              height={96}
               className="mx-auto mb-6 h-10 w-auto"
             />
             <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold md:text-4xl">

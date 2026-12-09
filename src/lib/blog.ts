@@ -27,7 +27,7 @@ export async function getSiteOrigin(): Promise<string> {
 }
 
 const listSelect =
-  'id, title, slug, excerpt, cover_image, category, meta_title, meta_description, published_at, author_name'
+  'id, title, slug, excerpt, cover_image, category, site, meta_title, meta_description, published_at, author_name'
 
 export async function listPublishedPosts(opts?: {
   category?: BlogCategory | null
@@ -39,6 +39,7 @@ export async function listPublishedPosts(opts?: {
     let query = supabase
       .from('posts')
       .select(listSelect)
+      .eq('site', 'se')
       .not('published_at', 'is', null)
       .lte('published_at', new Date().toISOString())
       .order('published_at', { ascending: false })
@@ -77,6 +78,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       .from('posts')
       .select('*')
       .eq('slug', slug)
+      .eq('site', 'se')
       .not('published_at', 'is', null)
       .lte('published_at', new Date().toISOString())
       .maybeSingle()
@@ -102,6 +104,7 @@ export async function getRelatedPosts(
       .from('posts')
       .select(listSelect)
       .eq('category', post.category)
+      .eq('site', 'se')
       .neq('id', post.id)
       .not('published_at', 'is', null)
       .lte('published_at', new Date().toISOString())
@@ -125,6 +128,7 @@ export async function getAllPublishedSlugs(): Promise<string[]> {
     const { data, error } = await supabase
       .from('posts')
       .select('slug')
+      .eq('site', 'se')
       .not('published_at', 'is', null)
       .lte('published_at', new Date().toISOString())
 

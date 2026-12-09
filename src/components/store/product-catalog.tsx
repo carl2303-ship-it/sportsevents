@@ -3,7 +3,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { AddToCartButton } from '@/components/store/add-to-cart-button'
+import {
+  parseCatalogFilterParams,
+  StoreFiltersLayout,
+  type StoreFilterCopy,
+  type StoreFilterState,
+} from '@/components/store/store-filters'
 import { resolveProductLanding } from '@/lib/boost-store/landing-urls'
 import { formatEuro } from '@/lib/boost-store/products'
 import {
@@ -15,18 +22,7 @@ import {
 import { type Locale } from '@/i18n/config'
 import { useStoreHref } from '@/lib/boost-store/use-store-path'
 
-type CatalogCopy = {
-  filterAll: string
-  filtersTitle: string
-  categoriesTitle: string
-  brandsTitle: string
-  priceTitle: string
-  allProducts: string
-  allBrands: string
-  priceAll: string
-  price0to20: string
-  price20to40: string
-  price40plus: string
+type CatalogCopy = StoreFilterCopy & {
   featured: string
   digital: string
   soldOut: string
@@ -61,9 +57,19 @@ export function ProductCatalog({
   /** From `isStoreHostRequest()` — SSR-correct public paths on store host. */
   ssrStoreHost?: boolean
 }) {
-  const [category, setCategory] = useState('all')
-  const [brand, setBrand] = useState('all')
-  const [priceRange, setPriceRange] = useState('all')
+  const searchParams = useSearchParams()
+  const initial = parseCatalogFilterParams(searchParams)
+  const [filters, setFilters] = useState<StoreFilterState>(initial)
+
+  // Keep in sync when arriving via product-page filter links (soft nav).
+  const urlKey = `${initial.category}|${initial.brand}|${initial.priceRange}`
+  const [syncedKey, setSyncedKey] = useState(urlKey)
+  if (urlKey !== syncedKey) {
+    setSyncedKey(urlKey)
+    setFilters(initial)
+  }
+
+  const { category, brand, priceRange } = filters
 
   const filtered = useMemo(() => {
     let list = products
@@ -92,147 +98,58 @@ export function ProductCatalog({
       ? null
       : categories.find((c) => c.slug === category) || null
 
+  const filterCopy: StoreFilterCopy = {
+    filterAll: copy.filterAll,
+    filtersTitle: copy.filtersTitle,
+    categoriesTitle: copy.categoriesTitle,
+    brandsTitle: copy.brandsTitle,
+    priceTitle: copy.priceTitle,
+    allProducts: copy.allProducts,
+    allBrands: copy.allBrands,
+    priceAll: copy.priceAll,
+    price0to20: copy.price0to20,
+    price20to40: copy.price20to40,
+    price40plus: copy.price40plus,
+  }
+
   return (
-    <div className="space-y-8">
-      {/* Top category chips — like legacy store */}
-      <div className="flex flex-wrap justify-center gap-2">
-        <FilterChip
-          active={category === 'all'}
-          onClick={() => setCategory('all')}
-          label={copy.filterAll}
-        />
-        {categories.map((c) => (
-          <FilterChip
-            key={c.id}
-            active={category === c.slug}
-            onClick={() => setCategory(c.slug)}
-            label={c.shortName || c.name}
-          />
-        ))}
-      </div>
-
-      <div className="flex gap-8">
-        {/* Sidebar filters */}
-        <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-24 space-y-6 rounded-2xl border border-slate-200 bg-white p-6">
-            <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-p1-ink">
-              {copy.filtersTitle}
-            </h3>
-
-            <FilterGroup title={copy.categoriesTitle}>
-              <SidebarBtn
-                active={category === 'all'}
-                onClick={() => setCategory('all')}
-                label={copy.allProducts}
-              />
-              {categories.map((c) => (
-                <SidebarBtn
-                  key={c.id}
-                  active={category === c.slug}
-                  onClick={() => setCategory(c.slug)}
-                  label={c.name}
-                />
-              ))}
-            </FilterGroup>
-
-            <FilterGroup title={copy.brandsTitle} bordered>
-              <SidebarBtn
-                active={brand === 'all'}
-                onClick={() => setBrand('all')}
-                label={copy.allBrands}
-              />
-              {brands.map((b) => (
-                <SidebarBtn
-                  key={b.id}
-                  active={brand === b.slug}
-                  onClick={() => setBrand(b.slug)}
-                  label={b.name}
-                />
-              ))}
-            </FilterGroup>
-
-            <FilterGroup title={copy.priceTitle} bordered>
-              <SidebarBtn
-                active={priceRange === 'all'}
-                onClick={() => setPriceRange('all')}
-                label={copy.priceAll}
-              />
-              <SidebarBtn
-                active={priceRange === '0-20'}
-                onClick={() => setPriceRange('0-20')}
-                label={copy.price0to20}
-              />
-              <SidebarBtn
-                active={priceRange === '20-40'}
-                onClick={() => setPriceRange('20-40')}
-                label={copy.price20to40}
-              />
-              <SidebarBtn
-                active={priceRange === '40+'}
-                onClick={() => setPriceRange('40+')}
-                label={copy.price40plus}
-              />
-            </FilterGroup>
-          </div>
-        </aside>
-
-        <div className="min-w-0 flex-1 space-y-6">
-          <div>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-p1-ink">
-              {activeCategory?.name || copy.categoryTitle}
-            </h2>
-            <p className="mt-1 text-sm text-p1-ink/50">
-              {activeCategory?.description || copy.categoryDescription}
-            </p>
-          </div>
-
-          {/* Mobile brand/price chips */}
-          <div className="flex flex-wrap gap-2 lg:hidden">
-            <select
-              value={brand}
-              onChange={(e) => setBrand(e.target.value)}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-p1-ink"
-            >
-              <option value="all">{copy.allBrands}</option>
-              {brands.map((b) => (
-                <option key={b.id} value={b.slug}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-            <select
-              value={priceRange}
-              onChange={(e) => setPriceRange(e.target.value)}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs text-p1-ink"
-            >
-              <option value="all">{copy.priceAll}</option>
-              <option value="0-20">{copy.price0to20}</option>
-              <option value="20-40">{copy.price20to40}</option>
-              <option value="40+">{copy.price40plus}</option>
-            </select>
-          </div>
-
-          {filtered.length === 0 ? (
-            <p className="py-16 text-center text-sm text-p1-ink/50">
-              {copy.empty}
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((product) => (
-                <CatalogProductCard
-                  key={product.id}
-                  product={product}
-                  locale={locale}
-                  numberLocale={numberLocale}
-                  copy={copy}
-                  ssrStoreHost={ssrStoreHost}
-                />
-              ))}
-            </div>
-          )}
+    <StoreFiltersLayout
+      categories={categories}
+      brands={brands}
+      copy={filterCopy}
+      value={filters}
+      onChange={setFilters}
+    >
+      <div className="space-y-6">
+        <div>
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-p1-ink">
+            {activeCategory?.name || copy.categoryTitle}
+          </h2>
+          <p className="mt-1 text-sm text-p1-ink/50">
+            {activeCategory?.description || copy.categoryDescription}
+          </p>
         </div>
+
+        {filtered.length === 0 ? (
+          <p className="py-16 text-center text-sm text-p1-ink/50">
+            {copy.empty}
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered.map((product) => (
+              <CatalogProductCard
+                key={product.id}
+                product={product}
+                locale={locale}
+                numberLocale={numberLocale}
+                copy={copy}
+                ssrStoreHost={ssrStoreHost}
+              />
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </StoreFiltersLayout>
   )
 }
 
@@ -360,72 +277,5 @@ function CatalogProductCard({
         ) : null}
       </div>
     </article>
-  )
-}
-
-function FilterChip({
-  active,
-  onClick,
-  label,
-}: {
-  active: boolean
-  onClick: () => void
-  label: string
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide transition ${
-        active
-          ? 'bg-p1-red text-white'
-          : 'border border-slate-200 bg-white text-p1-ink/70 hover:border-p1-red/40 hover:text-p1-ink'
-      }`}
-    >
-      {label}
-    </button>
-  )
-}
-
-function FilterGroup({
-  title,
-  bordered,
-  children,
-}: {
-  title: string
-  bordered?: boolean
-  children: React.ReactNode
-}) {
-  return (
-    <div className={bordered ? 'border-t border-slate-200 pt-6' : ''}>
-      <h4 className="mb-3 text-sm font-bold text-p1-ink/90">{title}</h4>
-      <ul className="space-y-1 text-sm">{children}</ul>
-    </div>
-  )
-}
-
-function SidebarBtn({
-  active,
-  onClick,
-  label,
-}: {
-  active: boolean
-  onClick: () => void
-  label: string
-}) {
-  return (
-    <li>
-      <button
-        type="button"
-        onClick={onClick}
-        className={`w-full rounded-lg px-3 py-2 text-left transition ${
-          active
-            ? 'bg-p1-red font-semibold text-white'
-            : 'text-p1-ink/70 hover:bg-p1-bg hover:text-p1-ink'
-        }`}
-      >
-        {label}
-      </button>
-    </li>
   )
 }

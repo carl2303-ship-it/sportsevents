@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useMemo } from 'react'
+import { Suspense, useMemo } from 'react'
 import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { ProductCatalog } from '@/components/store/product-catalog'
 import {
@@ -112,41 +112,47 @@ export function StoreHomeClient({
 
       <main className="px-5 pb-20 md:px-10">
         <section id="catalog" className="mx-auto mt-12 max-w-7xl scroll-mt-24">
-          <ProductCatalog
-            products={products}
-            categories={categories}
-            brands={brands}
-            locale={locale}
-            numberLocale={numberLocaleFor(locale)}
-            ssrStoreHost={ssrStoreHost}
-            copy={{
-              filterAll: s.filterAll,
-              filtersTitle: s.filtersTitle,
-              categoriesTitle: s.categoriesTitle,
-              brandsTitle: s.brandsTitle,
-              priceTitle: s.priceTitle,
-              allProducts: s.allProducts,
-              allBrands: s.allBrands,
-              priceAll: s.priceAll,
-              price0to20: s.price0to20,
-              price20to40: s.price20to40,
-              price40plus: s.price40plus,
-              featured: s.featured,
-              digital: s.digital,
-              soldOut: s.soldOut,
-              inStock: s.inStock,
-              addToCart: s.addToCart,
-              added: s.added,
-              learnMore: s.learnMore,
-              empty: s.empty,
-              onlyLeft: s.onlyLeft,
-              categoryTitle: s.categoryTitle,
-              categoryDescription: s.categoryDescription,
-              quantity: s.quantity,
-              decreaseQty: s.decreaseQty,
-              increaseQty: s.increaseQty,
-            }}
-          />
+          <Suspense
+            fallback={
+              <p className="py-16 text-center text-sm text-p1-ink/50">…</p>
+            }
+          >
+            <ProductCatalog
+              products={products}
+              categories={categories}
+              brands={brands}
+              locale={locale}
+              numberLocale={numberLocaleFor(locale)}
+              ssrStoreHost={ssrStoreHost}
+              copy={{
+                filterAll: s.filterAll,
+                filtersTitle: s.filtersTitle,
+                categoriesTitle: s.categoriesTitle,
+                brandsTitle: s.brandsTitle,
+                priceTitle: s.priceTitle,
+                allProducts: s.allProducts,
+                allBrands: s.allBrands,
+                priceAll: s.priceAll,
+                price0to20: s.price0to20,
+                price20to40: s.price20to40,
+                price40plus: s.price40plus,
+                featured: s.featured,
+                digital: s.digital,
+                soldOut: s.soldOut,
+                inStock: s.inStock,
+                addToCart: s.addToCart,
+                added: s.added,
+                learnMore: s.learnMore,
+                empty: s.empty,
+                onlyLeft: s.onlyLeft,
+                categoryTitle: s.categoryTitle,
+                categoryDescription: s.categoryDescription,
+                quantity: s.quantity,
+                decreaseQty: s.decreaseQty,
+                increaseQty: s.increaseQty,
+              }}
+            />
+          </Suspense>
         </section>
       </main>
       <StoreFooter />

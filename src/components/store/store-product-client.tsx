@@ -7,6 +7,12 @@ import { AddToCartButton } from '@/components/store/add-to-cart-button'
 import { ProductGallery } from '@/components/store/product-gallery'
 import { StoreCartLink } from '@/components/store/store-cart-link'
 import { TourPlansCheckout } from '@/components/store/tour-plans-checkout'
+import {
+  catalogFilterHref,
+  StoreFiltersLayout,
+  type StoreFilterCopy,
+  type StoreFilterState,
+} from '@/components/store/store-filters'
 import { resolveProductLearnMore } from '@/lib/boost-store/landing-urls'
 import { localizeStoreProduct } from '@/lib/boost-store/localize'
 import { formatEuro } from '@/lib/boost-store/products'
@@ -17,6 +23,8 @@ import {
   productFeatures,
   productImageList,
   productSizes,
+  type BoostBrand,
+  type BoostCategory,
   type BoostProduct,
 } from '@/lib/boost-store/types'
 import { numberLocaleFor } from '@/i18n/config'
@@ -32,9 +40,13 @@ function youtubeId(url: string): string | null {
 
 export function StoreProductClient({
   raw,
+  categories,
+  brands,
   ssrStoreHost = false,
 }: {
   raw: BoostProduct
+  categories: BoostCategory[]
+  brands: BoostBrand[]
   /** From `isStoreHostRequest()` — SSR public paths on store.padel1.app. */
   ssrStoreHost?: boolean
 }) {
@@ -68,6 +80,26 @@ export function StoreProductClient({
   const tourCopy = isTour ? getTourLandingCopy(locale) : null
   const showLearnMore = Boolean(learnMoreHref)
 
+  const filterCopy: StoreFilterCopy = {
+    filterAll: s.filterAll,
+    filtersTitle: s.filtersTitle,
+    categoriesTitle: s.categoriesTitle,
+    brandsTitle: s.brandsTitle,
+    priceTitle: s.priceTitle,
+    allProducts: s.allProducts,
+    allBrands: s.allBrands,
+    priceAll: s.priceAll,
+    price0to20: s.price0to20,
+    price20to40: s.price20to40,
+    price40plus: s.price40plus,
+  }
+
+  const filterValue: StoreFilterState = {
+    category: product.category?.slug || 'all',
+    brand: product.brand?.slug || 'all',
+    priceRange: 'all',
+  }
+
   return (
     <div className="min-h-screen bg-p1-bg text-p1-ink">
       <StoreHeader />
@@ -82,186 +114,195 @@ export function StoreProductClient({
           <StoreCartLink locale={locale} label={s.cart} />
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-          <ProductGallery images={images} alt={product.name} />
+        <StoreFiltersLayout
+          categories={categories}
+          brands={brands}
+          copy={filterCopy}
+          value={filterValue}
+          hrefFor={(next) => catalogFilterHref(storeHomeHref, next)}
+        >
+          <div className="space-y-14">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+            <ProductGallery images={images} alt={product.name} />
 
-          <div className="space-y-6">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-p1-red-deep">
-                {product.category?.name || s.eyebrow}
-              </p>
-              <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold text-p1-ink md:text-4xl">
-                {product.name}
-              </h1>
-              {product.brand?.name ? (
-                <p className="mt-2 text-sm text-p1-ink/45">
-                  {product.brand.name}
+            <div className="space-y-6">
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-p1-red-deep">
+                  {product.category?.name || s.eyebrow}
+                </p>
+                <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold text-p1-ink md:text-4xl">
+                  {product.name}
+                </h1>
+                {product.brand?.name ? (
+                  <p className="mt-2 text-sm text-p1-ink/45">
+                    {product.brand.name}
+                  </p>
+                ) : null}
+              </div>
+
+              {!isTour ? (
+                <div className="flex items-baseline gap-3">
+                  {product.compare_at_price &&
+                  Number(product.compare_at_price) > Number(product.price) ? (
+                    <span className="text-lg text-p1-ink/35 line-through">
+                      {formatEuro(
+                        Number(product.compare_at_price),
+                        numberLocale
+                      )}
+                    </span>
+                  ) : null}
+                  <span className="text-3xl font-extrabold text-p1-red">
+                    {formatEuro(Number(product.price), numberLocale)}
+                  </span>
+                </div>
+              ) : tourCopy ? (
+                <p className="text-sm font-semibold text-p1-red">
+                  {tourCopy.heroBadge}
                 </p>
               ) : null}
-            </div>
 
-            {!isTour ? (
-              <div className="flex items-baseline gap-3">
-                {product.compare_at_price &&
-                Number(product.compare_at_price) > Number(product.price) ? (
-                  <span className="text-lg text-p1-ink/35 line-through">
-                    {formatEuro(Number(product.compare_at_price), numberLocale)}
-                  </span>
-                ) : null}
-                <span className="text-3xl font-extrabold text-p1-red">
-                  {formatEuro(Number(product.price), numberLocale)}
-                </span>
-              </div>
-            ) : tourCopy ? (
-              <p className="text-sm font-semibold text-p1-red">{tourCopy.heroBadge}</p>
-            ) : null}
+              {!isTour && !product.is_digital && product.stock === 0 ? (
+                <p className="font-semibold text-red-400">{s.soldOut}</p>
+              ) : !isTour &&
+                !product.is_digital &&
+                product.stock > 0 &&
+                product.stock <= 5 ? (
+                <p className="text-sm font-semibold text-p1-red-deep">
+                  {s.onlyLeft.replace('{n}', String(product.stock))}
+                </p>
+              ) : !isTour && !product.is_digital ? (
+                <p className="text-sm font-semibold text-emerald-400">
+                  {s.inStock}
+                </p>
+              ) : null}
 
-            {!isTour && !product.is_digital && product.stock === 0 ? (
-              <p className="font-semibold text-red-400">{s.soldOut}</p>
-            ) : !isTour &&
-              !product.is_digital &&
-              product.stock > 0 &&
-              product.stock <= 5 ? (
-              <p className="text-sm font-semibold text-p1-red-deep">
-                {s.onlyLeft.replace('{n}', String(product.stock))}
-              </p>
-            ) : !isTour && !product.is_digital ? (
-              <p className="text-sm font-semibold text-emerald-400">
-                {s.inStock}
-              </p>
-            ) : null}
+              {colors.length > 0 ? (
+                <div>
+                  <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
+                    {s.colorsTitle}
+                  </h2>
+                  <ul className="flex flex-wrap gap-3">
+                    {colors.map((c) => (
+                      <li
+                        key={`${c.name}-${c.hex}`}
+                        className="inline-flex items-center gap-2 text-sm text-p1-ink/80"
+                      >
+                        <span
+                          className="h-5 w-5 shrink-0 rounded-full border border-white/25"
+                          style={{ backgroundColor: c.hex || '#000000' }}
+                          title={c.hex}
+                          aria-hidden
+                        />
+                        <span>{c.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
-            {colors.length > 0 ? (
-              <div>
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
-                  {s.colorsTitle}
-                </h2>
-                <ul className="flex flex-wrap gap-3">
-                  {colors.map((c) => (
-                    <li
-                      key={`${c.name}-${c.hex}`}
-                      className="inline-flex items-center gap-2 text-sm text-p1-ink/80"
-                    >
-                      <span
-                        className="h-5 w-5 shrink-0 rounded-full border border-white/25"
-                        style={{ backgroundColor: c.hex || '#000000' }}
-                        title={c.hex}
-                        aria-hidden
-                      />
-                      <span>{c.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+              {sizes.length > 0 ? (
+                <div>
+                  <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
+                    {s.sizesTitle}
+                  </h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {sizes.map((size) => (
+                      <li
+                        key={size}
+                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-p1-ink/80"
+                      >
+                        {size}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
-            {sizes.length > 0 ? (
-              <div>
-                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
-                  {s.sizesTitle}
-                </h2>
-                <ul className="flex flex-wrap gap-2">
-                  {sizes.map((size) => (
-                    <li
-                      key={size}
-                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-p1-ink/80"
-                    >
-                      {size}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+              {features.length > 0 ? (
+                <div>
+                  <h2 className="mb-3 text-lg font-bold text-p1-ink">
+                    {s.featuresTitle}
+                  </h2>
+                  <ul className="space-y-2">
+                    {features.map((f) => (
+                      <li
+                        key={f}
+                        className="flex items-start gap-2 text-sm text-p1-ink/75"
+                      >
+                        <span className="mt-0.5 text-p1-red">✓</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
-            {features.length > 0 ? (
-              <div>
-                <h2 className="mb-3 text-lg font-bold text-p1-ink">
-                  {s.featuresTitle}
-                </h2>
-                <ul className="space-y-2">
-                  {features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-start gap-2 text-sm text-p1-ink/75"
-                    >
-                      <span className="mt-0.5 text-p1-red">✓</span>
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            {descriptionHtml ? (
-              <div
-                className="store-prose text-sm leading-relaxed text-p1-ink/75 md:text-base"
-                dangerouslySetInnerHTML={{ __html: descriptionHtml }}
-              />
-            ) : null}
-
-            {yt ? (
-              <div className="overflow-hidden rounded-2xl border border-slate-200 aspect-video">
-                <iframe
-                  title={product.name}
-                  src={`https://www.youtube.com/embed/${yt}`}
-                  className="h-full w-full"
-                  allowFullScreen
+              {descriptionHtml ? (
+                <div
+                  className="store-prose text-sm leading-relaxed text-p1-ink/75 md:text-base"
+                  dangerouslySetInnerHTML={{ __html: descriptionHtml }}
                 />
-              </div>
-            ) : null}
+              ) : null}
 
-            {isTour && tourCopy ? (
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="#precos"
+              {yt ? (
+                <div className="overflow-hidden rounded-2xl border border-slate-200 aspect-video">
+                  <iframe
+                    title={product.name}
+                    src={`https://www.youtube.com/embed/${yt}`}
+                    className="h-full w-full"
+                    allowFullScreen
+                  />
+                </div>
+              ) : null}
+
+              {isTour && tourCopy ? (
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="#precos"
+                    className="inline-flex rounded-xl bg-p1-red px-6 py-3 text-sm font-bold text-white hover:bg-p1-red-deep"
+                  >
+                    {tourCopy.ctaPlans}
+                  </a>
+                  {showLearnMore && learnMoreHref && learnMore ? (
+                    <Link
+                      href={learnMoreHref}
+                      {...(learnMore.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="inline-flex rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-p1-ink hover:border-p1-red/40"
+                    >
+                      {s.learnMore}
+                    </Link>
+                  ) : null}
+                </div>
+              ) : showLearnMore && learnMoreHref && learnMore ? (
+                <Link
+                  href={learnMoreHref}
+                  {...(learnMore.external
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
                   className="inline-flex rounded-xl bg-p1-red px-6 py-3 text-sm font-bold text-white hover:bg-p1-red-deep"
                 >
-                  {tourCopy.ctaPlans}
-                </a>
-                {showLearnMore && learnMoreHref && learnMore ? (
-                  <Link
-                    href={learnMoreHref}
-                    {...(learnMore.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    className="inline-flex rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-p1-ink hover:border-p1-red/40"
-                  >
-                    {s.learnMore}
-                  </Link>
-                ) : null}
-              </div>
-            ) : showLearnMore && learnMoreHref && learnMore ? (
-              <Link
-                href={learnMoreHref}
-                {...(learnMore.external
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-                className="inline-flex rounded-xl bg-p1-red px-6 py-3 text-sm font-bold text-white hover:bg-p1-red-deep"
-              >
-                {s.learnMore}
-              </Link>
-            ) : product.stock === 0 && !product.is_digital ? null : (
-              <AddToCartButton
-                product={product}
-                label={s.addToCart}
-                addedLabel={s.added}
-                quantityLabel={s.quantity}
-                decreaseLabel={s.decreaseQty}
-                increaseLabel={s.increaseQty}
-              />
-            )}
+                  {s.learnMore}
+                </Link>
+              ) : product.stock === 0 && !product.is_digital ? null : (
+                <AddToCartButton
+                  product={product}
+                  label={s.addToCart}
+                  addedLabel={s.added}
+                  quantityLabel={s.quantity}
+                  decreaseLabel={s.decreaseQty}
+                  increaseLabel={s.increaseQty}
+                />
+              )}
 
-            <p className="text-xs text-p1-ink/40">
-              {s.legalNote}
-            </p>
+              <p className="text-xs text-p1-ink/40">{s.legalNote}</p>
+            </div>
           </div>
-        </div>
 
-        {isTour ? (
-          <div className="mt-14 max-w-7xl">
-            <TourPlansCheckout />
+          {isTour ? <TourPlansCheckout /> : null}
           </div>
-        ) : null}
+        </StoreFiltersLayout>
       </main>
       <StoreFooter />
     </div>

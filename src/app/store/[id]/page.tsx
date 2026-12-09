@@ -1,8 +1,18 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { StoreProductClient } from '@/components/store/store-product-client'
-import { localizeStoreProduct } from '@/lib/boost-store/localize'
-import { getProductById } from '@/lib/boost-store/products'
+import {
+  filterStoreCategories,
+} from '@/lib/boost-store/store-catalog'
+import {
+  localizeStoreCategories,
+  localizeStoreProduct,
+} from '@/lib/boost-store/localize'
+import {
+  getProductById,
+  listActiveBrands,
+  listActiveCategories,
+} from '@/lib/boost-store/products'
 import { isStoreHostRequest } from '@/lib/boost-store/store-host-server'
 import { stripHtml } from '@/lib/boost-store/types'
 import { getLocale } from '@/i18n/get-locale'
@@ -29,10 +39,25 @@ export async function generateMetadata({
 
 export default async function StoreProductPage({ params }: PageProps) {
   const { id } = await params
-  const [raw, ssrStoreHost] = await Promise.all([
+  const locale = await getLocale()
+  const [raw, rawCategories, brands, ssrStoreHost] = await Promise.all([
     getProductById(id),
+    listActiveCategories(),
+    listActiveBrands(),
     isStoreHostRequest(),
   ])
   if (!raw) notFound()
-  return <StoreProductClient raw={raw} ssrStoreHost={ssrStoreHost} />
+
+  const categories = filterStoreCategories(
+    localizeStoreCategories(rawCategories, locale)
+  )
+
+  return (
+    <StoreProductClient
+      raw={raw}
+      categories={categories}
+      brands={brands}
+      ssrStoreHost={ssrStoreHost}
+    />
+  )
 }

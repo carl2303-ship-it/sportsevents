@@ -141,39 +141,35 @@ export function OrganizersLandingClient() {
             </h2>
             <p className="mt-3 max-w-2xl text-p1-ink/65">{t.plansLead}</p>
 
-            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
               {t.plans.map((plan) => (
                 <article
                   key={plan.id}
-                  className={`flex flex-col rounded-2xl border bg-white p-6 ${
-                    plan.highlight
+                  className={`relative flex flex-col rounded-2xl border bg-white p-6 ${
+                    plan.popular
                       ? 'border-p1-red shadow-[0_18px_50px_-30px_rgba(225,29,72,0.55)]'
                       : 'border-slate-200'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-p1-red">
-                        {plan.pack}
-                      </p>
-                      <h3 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-extrabold">
-                        {plan.name}
-                      </h3>
-                    </div>
-                    {plan.addon ? (
-                      <span className="rounded-full bg-p1-bg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-p1-ink/55">
-                        Add-on
-                      </span>
-                    ) : null}
-                  </div>
+                  {plan.popular ? (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-p1-red px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                      {t.popular}
+                    </span>
+                  ) : null}
+                  <h3 className="font-[family-name:var(--font-display)] text-2xl font-extrabold">
+                    {plan.name}
+                  </h3>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-p1-red">
+                    {plan.limit}
+                  </p>
                   <p className="mt-4 flex items-baseline gap-1">
                     <span className="font-[family-name:var(--font-display)] text-3xl font-extrabold text-p1-red">
                       {plan.price}
                     </span>
                     <span className="text-sm text-p1-ink/50">{plan.period}</span>
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-p1-ink/65">
-                    {plan.lead}
+                  <p className="mt-2 text-xs leading-relaxed text-p1-ink/50">
+                    {plan.yearlyNote}
                   </p>
                   <ul className="mt-5 space-y-2.5">
                     {plan.features.map((feature) => (
@@ -192,7 +188,7 @@ export function OrganizersLandingClient() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition ${
-                        plan.highlight
+                        plan.popular
                           ? 'bg-p1-red text-white hover:brightness-110'
                           : 'border border-slate-200 text-p1-ink hover:border-p1-red/50 hover:text-p1-red'
                       }`}

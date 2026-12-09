@@ -1,17 +1,17 @@
 import type { Locale } from '@/i18n/config'
 
-export type OrganizerPlanId = 'lite' | 'bar' | 'full'
+/** Tour SaaS tiers — hardcoded in Hub/Edge (stripe-checkout + provision-saas-license). */
+export type OrganizerPlanId = 'platinum' | 'gold' | 'silver' | 'bronze'
 
 export type OrganizerPlanCopy = {
   id: OrganizerPlanId
   name: string
-  pack: string
   price: string
   period: string
-  lead: string
+  yearlyNote: string
+  limit: string
   features: string[]
-  highlight?: boolean
-  addon?: boolean
+  popular?: boolean
 }
 
 export type OrganizersLandingCopy = {
@@ -30,6 +30,7 @@ export type OrganizersLandingCopy = {
   plansEyebrow: string
   plansTitle: string
   plansLead: string
+  popular: string
   plans: OrganizerPlanCopy[]
   plansNote: string
   ctaTitle: string
@@ -37,239 +38,268 @@ export type OrganizersLandingCopy = {
 }
 
 const pt: OrganizersLandingCopy = {
-  metaTitle: 'Organizadores — Padel1 Tour & Manager Lite | Padel1 Store',
+  metaTitle: 'Organizadores — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
-    'Torneios profissionais com Tour + Manager Lite. Pack Torneios (Lite), add-on Bar e Manager Full. Fala connosco: WhatsApp ou info@padel1.app.',
+    'Planos Tour SaaS para organizadores: Platinum, Gold, Silver e Bronze. Desde 9,90€/mês. WhatsApp ou info@padel1.app.',
   heroEyebrow: 'Para organizadores',
   heroTitle: 'Torneios sem caos. Controlo total no dia.',
   heroLead:
-    'Inscrições online, grupos, live e finalização no Tour — com CRM Lite para jogadores, venues e métricas. Sem precisares de um clube físico.',
+    'Inscrições online, grupos, live e finalização no Tour — em qualquer local, sem precisares de um clube físico.',
   ctaWhatsApp: 'Falar no WhatsApp',
   ctaEmail: 'Escrever para info@padel1.app',
   mockupAlt:
     'Mockup desktop do PADEL ONE Tour — gestão de equipas, fases e live de um torneio',
-  valueEyebrow: 'Porquê Padel1',
+  valueEyebrow: 'Porquê Padel1 Tour',
   valueTitle: 'Feito para quem organiza a sério',
   valueLead:
     'Do link de inscrição ao PDF final — o mesmo ecossistema que os jogadores já usam em padel1.app.',
   values: [
     {
-      title: 'Tour = só torneios',
-      text: 'Criar, editar, inscrever, sortear grupos, jogos, live e finalizar. O ciclo completo do evento num ecrã limpo.',
+      title: 'Ciclo completo do torneio',
+      text: 'Criar, editar, inscrever, sortear grupos, jogos, live e finalizar — tudo num ecrã limpo.',
     },
     {
-      title: 'Manager Lite incluído',
-      text: 'Comprar Torneios activa Manager Lite: roster, níveis, venues, sponsors e métricas — igual para organizador independente ou clube.',
+      title: 'Formatos por plano',
+      text: 'De Americanos a Ligas, Super Teams e formatos personalizados — conforme o tier SaaS.',
     },
     {
       title: 'Jogadores já na app',
-      text: 'Inscrições, níveis e resultados fluem para a app do jogador. Menos WhatsApp manual, mais presença no dia.',
+      text: 'Inscrições, níveis e resultados fluem para a app do jogador. Menos WhatsApp manual.',
     },
   ],
-  plansEyebrow: 'Planos',
-  plansTitle: 'Torneios, Bar e Full',
+  plansEyebrow: 'Tour SaaS',
+  plansTitle: 'Platinum · Gold · Silver · Bronze',
   plansLead:
-    'Tournaments activa sempre Manager Lite. Bar é add-on. Full é o pack Manager completo.',
+    'Escolhe o plano certo para o volume de torneios. Preços alinhados com o Stripe / Hub (sem IVA).',
+  popular: 'Mais popular',
   plans: [
     {
-      id: 'lite',
-      name: 'Manager Lite',
-      pack: 'Pack Torneios',
+      id: 'platinum',
+      name: 'Platinum',
       price: '39,90€',
       period: '/mês',
-      lead: 'Tournaments → Lite. Ideal para organizadores independentes e clubes sem pack full.',
+      yearlyNote: '33,92€/mês · 406,98€ facturado anualmente (−15%)',
+      limit: 'Torneios ilimitados',
       features: [
-        'Tour: ciclo completo do torneio',
-        'Manager Lite: jogadores, venues, métricas',
-        'Inscrições online + pagamentos',
-        'Live, cartaz e pack Instagram',
+        'Tudo do Gold',
+        'Formato Super Teams',
+        'Torneios Escada',
+        'Formatos Personalizados',
+        'Suporte prioritário',
+        'Onboarding personalizado',
       ],
-      highlight: true,
     },
     {
-      id: 'bar',
-      name: 'Bar',
-      pack: 'Add-on',
-      price: '39,90€',
+      id: 'gold',
+      name: 'Gold',
+      price: '29,90€',
       period: '/mês',
-      lead: 'Add-on sobre Lite — pedidos e operação de bar no dia do evento.',
+      yearlyNote: '25,42€/mês · 304,98€ facturado anualmente (−15%)',
+      limit: 'Até 15 torneios/mês',
+      popular: true,
       features: [
-        'Activa o módulo Bar no Manager',
-        'Combina com Torneios (Lite + Bar)',
-        'Operação no clube ou no evento',
+        'Tudo do Silver',
+        'Formato Eliminatórias Diretas',
+        'Ligas',
       ],
-      addon: true,
     },
     {
-      id: 'full',
-      name: 'Manager Full',
-      pack: 'Pack Manager',
-      price: '69,90€',
+      id: 'silver',
+      name: 'Silver',
+      price: '19,90€',
       period: '/mês',
-      lead: 'Shell completo do clube: bookings, academia e tudo o que o Lite não inclui.',
+      yearlyNote: '16,92€/mês · 202,98€ facturado anualmente (−15%)',
+      limit: 'Até 10 torneios/mês',
+      features: ['Tudo do Bronze', 'Formato Grupos + Eliminatórias'],
+    },
+    {
+      id: 'bronze',
+      name: 'Bronze',
+      price: '9,90€',
+      period: '/mês',
+      yearlyNote: '8,42€/mês · 100,98€ facturado anualmente (−15%)',
+      limit: 'Até 4 torneios/mês',
       features: [
-        'Tudo do Lite + shell full',
-        'Bookings e academia',
-        'Staff, open games e mais',
+        'Americano Individual',
+        'Americano por Equipas',
+        'Inscrições online',
+        'Pagamentos Stripe',
+        'Scheduling automático',
+        'Página live',
       ],
     },
   ],
   plansNote:
-    'Preços mensais indicativos. Activação e faturação via equipa Padel1 — sem checkout self-serve nesta página.',
-  ctaTitle: 'Pronto a organizar com Padel1?',
+    'Preços sem IVA. Tiers hardcoded no Hub/Edge (stripe-checkout + provision-saas-license). Activação via equipa Padel1 — WhatsApp ou info@padel1.app.',
+  ctaTitle: 'Pronto a organizar com Padel1 Tour?',
   ctaLead:
-    'Diz-nos o teu volume de torneios e se precisas de Bar. Respondemos por WhatsApp ou email.',
+    'Diz-nos o volume de torneios e o tier (Platinum / Gold / Silver / Bronze). Respondemos por WhatsApp ou email.',
 }
 
 const en: OrganizersLandingCopy = {
-  metaTitle: 'Organizers — Padel1 Tour & Manager Lite | Padel1 Store',
+  metaTitle:
+    'Organizers — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
-    'Run pro padel tournaments with Tour + Manager Lite. Tournaments pack (Lite), Bar add-on and Manager Full. Contact us on WhatsApp or info@padel1.app.',
+    'Tour SaaS plans for organizers: Platinum, Gold, Silver and Bronze. From €9.90/mo. WhatsApp or info@padel1.app.',
   heroEyebrow: 'For organizers',
   heroTitle: 'Tournaments without the chaos. Full control on match day.',
   heroLead:
-    'Online entries, groups, live and wrap-up in Tour — plus Lite CRM for players, venues and metrics. No physical club required.',
+    'Online entries, groups, live and wrap-up in Tour — anywhere, no physical club required.',
   ctaWhatsApp: 'Chat on WhatsApp',
   ctaEmail: 'Email info@padel1.app',
   mockupAlt:
     'Desktop mockup of PADEL ONE Tour — teams, phases and live tournament ops',
-  valueEyebrow: 'Why Padel1',
+  valueEyebrow: 'Why Padel1 Tour',
   valueTitle: 'Built for serious organizers',
   valueLead:
     'From entry link to final PDF — the same ecosystem players already use on padel1.app.',
   values: [
     {
-      title: 'Tour = tournaments only',
-      text: 'Create, edit, register, draw groups, matches, live and finalize. The full event cycle on one clean screen.',
+      title: 'Full tournament lifecycle',
+      text: 'Create, edit, register, draw groups, matches, live and finalize — on one clean screen.',
     },
     {
-      title: 'Manager Lite included',
-      text: 'Buying Tournaments unlocks Manager Lite: roster, levels, venues, sponsors and metrics — same for independents and clubs.',
+      title: 'Formats by plan',
+      text: 'From Americanos to Leagues, Super Teams and custom formats — per SaaS tier.',
     },
     {
       title: 'Players already in the app',
-      text: 'Entries, levels and results flow into the player app. Less manual WhatsApp, more presence on the day.',
+      text: 'Entries, levels and results flow into the player app. Less manual WhatsApp.',
     },
   ],
-  plansEyebrow: 'Plans',
-  plansTitle: 'Tournaments, Bar and Full',
+  plansEyebrow: 'Tour SaaS',
+  plansTitle: 'Platinum · Gold · Silver · Bronze',
   plansLead:
-    'Tournaments always activates Manager Lite. Bar is an add-on. Full is the complete Manager pack.',
+    'Pick the plan that matches your tournament volume. Prices aligned with Stripe / Hub (ex-VAT).',
+  popular: 'Most popular',
   plans: [
     {
-      id: 'lite',
-      name: 'Manager Lite',
-      pack: 'Tournaments pack',
+      id: 'platinum',
+      name: 'Platinum',
       price: '€39.90',
       period: '/mo',
-      lead: 'Tournaments → Lite. For independent organizers and clubs without the full pack.',
+      yearlyNote: '€33.92/mo · €406.98 billed yearly (−15%)',
+      limit: 'Unlimited tournaments',
       features: [
-        'Tour: full tournament lifecycle',
-        'Manager Lite: players, venues, metrics',
-        'Online entries + payments',
-        'Live, poster and IG pack',
+        'Everything in Gold',
+        'Super Teams format',
+        'Ladder tournaments',
+        'Custom formats',
+        'Priority support',
+        'Personalised onboarding',
       ],
-      highlight: true,
     },
     {
-      id: 'bar',
-      name: 'Bar',
-      pack: 'Add-on',
-      price: '€39.90',
+      id: 'gold',
+      name: 'Gold',
+      price: '€29.90',
       period: '/mo',
-      lead: 'Add-on on top of Lite — bar orders and ops on event day.',
+      yearlyNote: '€25.42/mo · €304.98 billed yearly (−15%)',
+      limit: 'Up to 15 tournaments/mo',
+      popular: true,
       features: [
-        'Enables Bar in Manager',
-        'Pairs with Tournaments (Lite + Bar)',
-        'Club or event-day ops',
+        'Everything in Silver',
+        'Direct knockouts format',
+        'Leagues',
       ],
-      addon: true,
     },
     {
-      id: 'full',
-      name: 'Manager Full',
-      pack: 'Manager pack',
-      price: '€69.90',
+      id: 'silver',
+      name: 'Silver',
+      price: '€19.90',
       period: '/mo',
-      lead: 'Full club shell: bookings, academy and everything Lite does not include.',
+      yearlyNote: '€16.92/mo · €202.98 billed yearly (−15%)',
+      limit: 'Up to 10 tournaments/mo',
+      features: ['Everything in Bronze', 'Groups + Knockouts format'],
+    },
+    {
+      id: 'bronze',
+      name: 'Bronze',
+      price: '€9.90',
+      period: '/mo',
+      yearlyNote: '€8.42/mo · €100.98 billed yearly (−15%)',
+      limit: 'Up to 4 tournaments/mo',
       features: [
-        'Everything in Lite + full shell',
-        'Bookings and academy',
-        'Staff, open games and more',
+        'Individual Americano',
+        'Team Americano',
+        'Online entries',
+        'Stripe payments',
+        'Automatic scheduling',
+        'Live page',
       ],
     },
   ],
   plansNote:
-    'Indicative monthly prices. Activation and billing via the Padel1 team — no self-serve checkout on this page.',
-  ctaTitle: 'Ready to organize with Padel1?',
+    'Prices ex-VAT. Tiers hardcoded in Hub/Edge (stripe-checkout + provision-saas-license). Activation via Padel1 team — WhatsApp or info@padel1.app.',
+  ctaTitle: 'Ready to organize with Padel1 Tour?',
   ctaLead:
-    'Tell us your tournament volume and whether you need Bar. We reply on WhatsApp or email.',
+    'Tell us your tournament volume and tier (Platinum / Gold / Silver / Bronze). We reply on WhatsApp or email.',
 }
 
 const es: OrganizersLandingCopy = {
   ...en,
-  metaTitle: 'Organizadores — Padel1 Tour & Manager Lite | Padel1 Store',
+  metaTitle:
+    'Organizadores — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
-    'Torneos profesionales con Tour + Manager Lite. Pack Torneos (Lite), add-on Bar y Manager Full. WhatsApp o info@padel1.app.',
+    'Planes Tour SaaS: Platinum, Gold, Silver y Bronze. Desde 9,90€/mes. WhatsApp o info@padel1.app.',
   heroEyebrow: 'Para organizadores',
   heroTitle: 'Torneos sin caos. Control total el día del evento.',
   heroLead:
-    'Inscripciones online, grupos, live y cierre en Tour — con CRM Lite para jugadores, venues y métricas. Sin necesitar un club físico.',
+    'Inscripciones online, grupos, live y cierre en Tour — en cualquier lugar, sin club físico.',
   ctaWhatsApp: 'Hablar por WhatsApp',
   ctaEmail: 'Escribir a info@padel1.app',
-  valueEyebrow: 'Por qué Padel1',
+  valueEyebrow: 'Por qué Padel1 Tour',
   valueTitle: 'Hecho para quien organiza en serio',
-  plansEyebrow: 'Planes',
-  plansTitle: 'Torneos, Bar y Full',
-  plansLead:
-    'Torneos activa siempre Manager Lite. Bar es add-on. Full es el pack Manager completo.',
-  ctaTitle: '¿Listo para organizar con Padel1?',
+  plansEyebrow: 'Tour SaaS',
+  plansTitle: 'Platinum · Gold · Silver · Bronze',
+  popular: 'Más popular',
+  ctaTitle: '¿Listo para organizar con Padel1 Tour?',
   ctaLead:
-    'Cuéntanos tu volumen de torneos y si necesitas Bar. Respondemos por WhatsApp o email.',
+    'Cuéntanos tu volumen de torneos y el tier. Respondemos por WhatsApp o email.',
 }
 
 const fr: OrganizersLandingCopy = {
   ...en,
-  metaTitle: 'Organisateurs — Padel1 Tour & Manager Lite | Padel1 Store',
+  metaTitle:
+    'Organisateurs — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
-    'Tournois pro avec Tour + Manager Lite. Pack Tournois (Lite), add-on Bar et Manager Full. WhatsApp ou info@padel1.app.',
+    'Offres Tour SaaS : Platinum, Gold, Silver et Bronze. Dès 9,90€/mois. WhatsApp ou info@padel1.app.',
   heroEyebrow: 'Pour organisateurs',
   heroTitle: 'Des tournois sans chaos. Le contrôle le jour J.',
   heroLead:
-    'Inscriptions en ligne, groupes, live et clôture dans Tour — plus CRM Lite pour joueurs, lieux et métriques. Pas besoin de club physique.',
+    'Inscriptions en ligne, groupes, live et clôture dans Tour — partout, sans club physique.',
   ctaWhatsApp: 'Parler sur WhatsApp',
   ctaEmail: 'Écrire à info@padel1.app',
-  valueEyebrow: 'Pourquoi Padel1',
+  valueEyebrow: 'Pourquoi Padel1 Tour',
   valueTitle: 'Conçu pour les organisateurs sérieux',
-  plansEyebrow: 'Offres',
-  plansTitle: 'Tournois, Bar et Full',
-  plansLead:
-    'Tournois active toujours Manager Lite. Bar est un add-on. Full est le pack Manager complet.',
-  ctaTitle: 'Prêt à organiser avec Padel1 ?',
+  plansEyebrow: 'Tour SaaS',
+  plansTitle: 'Platinum · Gold · Silver · Bronze',
+  popular: 'Le plus populaire',
+  ctaTitle: 'Prêt à organiser avec Padel1 Tour ?',
   ctaLead:
-    'Indiquez votre volume de tournois et si vous avez besoin du Bar. Réponse WhatsApp ou email.',
+    'Indiquez votre volume de tournois et le tier. Réponse WhatsApp ou email.',
 }
 
 const de: OrganizersLandingCopy = {
   ...en,
-  metaTitle: 'Organisatoren — Padel1 Tour & Manager Lite | Padel1 Store',
+  metaTitle:
+    'Organisatoren — Tour SaaS Platinum · Gold · Silver · Bronze | Padel1 Store',
   metaDescription:
-    'Profi-Turniere mit Tour + Manager Lite. Turnier-Pack (Lite), Bar-Add-on und Manager Full. WhatsApp oder info@padel1.app.',
+    'Tour-SaaS-Pläne: Platinum, Gold, Silver und Bronze. Ab 9,90€/Monat. WhatsApp oder info@padel1.app.',
   heroEyebrow: 'Für Organisatoren',
   heroTitle: 'Turniere ohne Chaos. Volle Kontrolle am Spieltag.',
   heroLead:
-    'Online-Anmeldungen, Gruppen, Live und Abschluss in Tour — plus Lite-CRM für Spieler, Venues und Metriken. Kein physischer Club nötig.',
+    'Online-Anmeldungen, Gruppen, Live und Abschluss in Tour — überall, ohne physischen Club.',
   ctaWhatsApp: 'Per WhatsApp sprechen',
   ctaEmail: 'An info@padel1.app schreiben',
-  valueEyebrow: 'Warum Padel1',
+  valueEyebrow: 'Warum Padel1 Tour',
   valueTitle: 'Für ernsthafte Organisatoren gebaut',
-  plansEyebrow: 'Pläne',
-  plansTitle: 'Turniere, Bar und Full',
-  plansLead:
-    'Turniere aktiviert immer Manager Lite. Bar ist Add-on. Full ist das komplette Manager-Pack.',
-  ctaTitle: 'Bereit, mit Padel1 zu organisieren?',
+  plansEyebrow: 'Tour SaaS',
+  plansTitle: 'Platinum · Gold · Silver · Bronze',
+  popular: 'Am beliebtesten',
+  ctaTitle: 'Bereit, mit Padel1 Tour zu organisieren?',
   ctaLead:
-    'Sag uns dein Turnier-Volumen und ob du Bar brauchst. Antwort per WhatsApp oder E-Mail.',
+    'Sag uns dein Turnier-Volumen und den Tier. Antwort per WhatsApp oder E-Mail.',
 }
 
 const BY_LOCALE: Record<Locale, OrganizersLandingCopy> = {

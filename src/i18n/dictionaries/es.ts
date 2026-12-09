@@ -142,11 +142,11 @@ export const es: typeof pt = {
         text: 'Retreats de grupo a medida que combinan coaching de pádel por la mañana, partidos por la tarde y hospitalidad 5★.',
       },
     ],
-    proGearEyebrow: 'Curated Pro Kit',
-    proGearTitle: 'Curated Pro Kit & Welcome Pack',
+    proGearEyebrow: 'Camp Pro Kit opcional',
+    proGearTitle: 'Camp Pro Kit & Welcome Pack',
     proGearLead:
-      'Welcome packs personalizados, protectores de fibra de carbono, overgrips y electrolitos — detalles que completan la experiencia luxury camp.',
-    proGearCta: 'Explorar la Tienda Pro →',
+      'Add-on opcional a tu luxury camp: welcome packs personalizados con protectores de fibra de carbono, overgrips y electrolitos — detalles que completan la experiencia en pista.',
+    proGearCta: 'Preguntar por el Camp Pro Kit →',
     proGearItems: [
       {
         title: 'Protectores Custom 3K Carbon Fiber',

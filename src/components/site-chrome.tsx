@@ -24,6 +24,7 @@ import {
   storeCanonicalUrl,
   toPublicStorePath,
 } from '@/lib/boost-store/store-host'
+import { useIsStoreHost } from '@/lib/boost-store/use-store-path'
 
 /** SE marketing pages — absolute so store.padel1.app chrome leaves the store host. */
 function seHref(path: string): string {
@@ -95,6 +96,7 @@ function StoreNavLink({
 export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
   const { locale, t } = useDictionary()
   const pathname = usePathname() || '/'
+  const isStoreHost = useIsStoreHost()
   const [openDestinos, setOpenDestinos] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileDestinosOpen, setMobileDestinosOpen] = useState(false)
@@ -116,10 +118,11 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
     },
   ]
 
-  // Canonical store host (public paths — no `/store`)
+  // Store retail nav only on store.padel1.app — SE marketing stays camps-first.
   const storeHref = storeCanonicalUrl(
     toPublicStorePath(withLocale('/store', locale))
   )
+  const showStoreNav = isStoreHost
   const homeHref = seHref(withLocale('/', locale))
   const campsHref = seHref(`${withLocale('/', locale)}#hubs`)
   const tournamentsHref = seHref(withLocale('/eventos', locale))
@@ -232,13 +235,15 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           >
             {t.nav.tournaments}
           </MobileLink>
-          <MobileLink
-            href={storeHref}
-            onNavigate={() => setMobileOpen(false)}
-            icon={<ShoppingBag className="h-4 w-4" aria-hidden />}
-          >
-            {t.nav.storePro}
-          </MobileLink>
+          {showStoreNav ? (
+            <MobileLink
+              href={storeHref}
+              onNavigate={() => setMobileOpen(false)}
+              icon={<ShoppingBag className="h-4 w-4" aria-hidden />}
+            >
+              {t.nav.storePro}
+            </MobileLink>
+          ) : null}
           <MobileLink
             href={aboutHref}
             onNavigate={() => setMobileOpen(false)}
@@ -339,12 +344,14 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           >
             {t.nav.events}
           </Link>
-          <StoreNavLink
-            href={storeHref}
-            label={t.nav.storePro}
-            cartLabel={t.nav.cart}
-            className="text-app-white/80"
-          />
+          {showStoreNav ? (
+            <StoreNavLink
+              href={storeHref}
+              label={t.nav.storePro}
+              cartLabel={t.nav.cart}
+              className="text-app-white/80"
+            />
+          ) : null}
           <Link
             href={blogHref}
             className="hover:text-app-white transition-colors"
@@ -366,13 +373,15 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
         </nav>
 
         <div className="flex items-center gap-2 md:gap-3 shrink-0">
-          <StoreNavLink
-            href={storeHref}
-            label={t.nav.storePro}
-            cartLabel={t.nav.cart}
-            showLabel={false}
-            className="lg:hidden rounded-full border border-white/15 bg-black/25 p-2 text-app-white/85 hover:border-cyan/40 hover:text-cyan"
-          />
+          {showStoreNav ? (
+            <StoreNavLink
+              href={storeHref}
+              label={t.nav.storePro}
+              cartLabel={t.nav.cart}
+              showLabel={false}
+              className="lg:hidden rounded-full border border-white/15 bg-black/25 p-2 text-app-white/85 hover:border-cyan/40 hover:text-cyan"
+            />
+          ) : null}
           <Suspense
             fallback={
               <div className="h-7 w-16 rounded-full border border-white/15 bg-black/25" />
@@ -470,10 +479,12 @@ function MobileLink({
 
 export function SiteFooter() {
   const { locale, t } = useDictionary()
-  // Canonical store host (public paths — no `/store`)
+  const isStoreHost = useIsStoreHost()
+  // Store retail link only on store.padel1.app — SE marketing stays camps-first.
   const storeHref = storeCanonicalUrl(
     toPublicStorePath(withLocale('/store', locale))
   )
+  const showStoreNav = isStoreHost
   const homeHref = seHref(withLocale('/', locale))
   const contactHref = seHref(withLocale('/contacto', locale))
 
@@ -579,13 +590,15 @@ export function SiteFooter() {
           >
             {t.nav.about}
           </Link>
-          <Link
-            href={storeHref}
-            className="inline-flex items-center gap-1 hover:text-cyan"
-          >
-            <ShoppingBag className="h-3.5 w-3.5" aria-hidden />
-            {t.nav.storePro}
-          </Link>
+          {showStoreNav ? (
+            <Link
+              href={storeHref}
+              className="inline-flex items-center gap-1 hover:text-cyan"
+            >
+              <ShoppingBag className="h-3.5 w-3.5" aria-hidden />
+              {t.nav.storePro}
+            </Link>
+          ) : null}
           <Link
             href={seHref(withLocale('/blog', locale))}
             className="hover:text-cyan"

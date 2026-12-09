@@ -142,11 +142,11 @@ export const en: typeof pt = {
         text: 'Tailored group retreats blending morning padel coaching, afternoon matches, and 5-star hospitality.',
       },
     ],
-    proGearEyebrow: 'Curated Pro Kit',
-    proGearTitle: 'Curated Pro Kit & Welcome Pack',
+    proGearEyebrow: 'Optional Camp Pro Kit',
+    proGearTitle: 'Camp Pro Kit & Welcome Pack',
     proGearLead:
-      'Custom welcome packs, carbon frame protectors, overgrips and electrolytes — subtle details that complete the luxury camp experience.',
-    proGearCta: 'Explore the Pro Store →',
+      'An optional add-on for your luxury camp: custom welcome packs with carbon frame protectors, overgrips and electrolytes — subtle details that complete the on-court experience.',
+    proGearCta: 'Ask about the Camp Pro Kit →',
     proGearItems: [
       {
         title: 'Custom 3K Carbon Fiber Racket Protectors',

@@ -17,7 +17,6 @@ import {
   type Locale,
 } from '@/i18n/config'
 import { useDictionary } from '@/i18n/use-locale'
-import { ConsentPreferencesLink } from '@/components/consent/ConsentPreferencesLink'
 import {
   PADEL1_INFO_EMAIL,
   PADEL1_LOGO_LIGHT_SRC,
@@ -286,7 +285,6 @@ export function StoreHeader() {
                 locale={locale}
               />
             ))}
-            <ConsentPreferencesLink className="text-left hover:text-[#E11D48]" />
           </div>
           <p>{s.poweredBy}</p>
           <a
@@ -465,7 +463,6 @@ export function StoreFooter() {
                 locale={locale}
               />
             ))}
-            <ConsentPreferencesLink className="hover:text-[#E11D48]" />
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-4">

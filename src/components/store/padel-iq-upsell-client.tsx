@@ -13,6 +13,7 @@ import {
   browserStorePath,
   browserStoreUrl,
 } from '@/lib/boost-store/store-host'
+import { useStoreHref } from '@/lib/boost-store/use-store-path'
 import { PADEL_IQ_ASSETS } from '@/lib/boost-store/padel-iq-assets'
 import {
   PADEL_IQ_LANGS,
@@ -93,6 +94,10 @@ export function PadelIqUpsellClient({
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const t = padelIqUpsellTranslations[lang]
+  const thankYouHref = useStoreHref(
+    `/store/funnel/thank-you?slug=${encodeURIComponent(slug)}`,
+    'en'
+  )
 
   useEffect(() => {
     const next = detectLang()
@@ -406,7 +411,7 @@ export function PadelIqUpsellClient({
 
           <div className="text-center">
             <Link
-              href={`/store/funnel/thank-you?slug=${encodeURIComponent(slug)}`}
+              href={thankYouHref}
               className="inline-block text-sm text-gray-500 transition hover:text-gray-700"
             >
               {t.rejectLink}

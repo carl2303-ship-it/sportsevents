@@ -13,6 +13,7 @@ import {
   type BoostProduct,
 } from '@/lib/boost-store/types'
 import { type Locale } from '@/i18n/config'
+import { useStoreHref } from '@/lib/boost-store/use-store-path'
 
 type CatalogCopy = {
   filterAll: string
@@ -211,142 +212,141 @@ export function ProductCatalog({
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {              filtered.map((product) => {
-                const landing = resolveProductLanding(product, locale)
-                const blurb = stripHtml(
-                  product.short_description || product.description || ''
-                )
-
-                return (
-                  <article
-                    key={product.id}
-                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-p1-red/35"
-                  >
-                    <Link
-                      href={landing.href}
-                      {...(landing.external
-                        ? { target: '_blank', rel: 'noopener noreferrer' }
-                        : {})}
-                      className="block"
-                    >
-                      <div className="relative aspect-[4/3] bg-p1-bg">
-                        {product.image_url ? (
-                          <Image
-                            src={product.image_url}
-                            alt={product.name}
-                            fill
-                            className="object-cover opacity-90 transition group-hover:opacity-100"
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                          />
-                        ) : (
-                          <div className="absolute inset-0 bg-gradient-to-br from-p1-red/12 via-p1-bg to-p1-red-deep/8" />
-                        )}
-                        {product.compare_at_price &&
-                        Number(product.compare_at_price) >
-                          Number(product.price) ? (
-                          <span className="absolute right-3 top-3 rounded-full bg-p1-red-deep px-2.5 py-1 text-[10px] font-bold text-white">
-                            -
-                            {Math.round(
-                              (1 -
-                                Number(product.price) /
-                                  Number(product.compare_at_price)) *
-                                100
-                            )}
-                            %
-                          </span>
-                        ) : null}
-                        {product.is_featured ? (
-                          <span className="absolute left-3 top-3 rounded-full bg-p1-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                            {copy.featured}
-                          </span>
-                        ) : null}
-                        {product.is_digital ? (
-                          <span className="absolute bottom-3 left-3 rounded-full bg-p1-red-deep px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                            {copy.digital}
-                          </span>
-                        ) : null}
-                      </div>
-                    </Link>
-                    <div className="space-y-3 p-5">
-                      <p className="text-xs uppercase tracking-wider text-p1-ink/40">
-                        {product.category?.name || '—'}
-                      </p>
-                      <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-p1-ink">
-                        <Link
-                          href={landing.href}
-                          {...(landing.external
-                            ? { target: '_blank', rel: 'noopener noreferrer' }
-                            : {})}
-                        >
-                          {product.name}
-                        </Link>
-                      </h3>
-                      {blurb ? (
-                        <p className="line-clamp-2 text-sm text-p1-ink/55">
-                          {blurb}
-                        </p>
-                      ) : null}
-                      <div className="flex items-end justify-between gap-3 pt-1">
-                        <div>
-                          {product.compare_at_price ? (
-                            <p className="text-xs text-p1-ink/35 line-through">
-                              {formatEuro(
-                                Number(product.compare_at_price),
-                                numberLocale
-                              )}
-                            </p>
-                          ) : null}
-                          <p className="text-xl font-extrabold text-p1-red">
-                            {formatEuro(Number(product.price), numberLocale)}
-                          </p>
-                        </div>
-                        {landing.learnMore ? (
-                          <Link
-                            href={landing.href}
-                            {...(landing.external
-                              ? { target: '_blank', rel: 'noopener noreferrer' }
-                              : {})}
-                            className="inline-flex rounded-xl border border-p1-red/40 px-4 py-2.5 text-sm font-bold text-p1-red hover:bg-p1-red/10"
-                          >
-                            {copy.learnMore}
-                          </Link>
-                        ) : (
-                          <AddToCartButton
-                            product={product}
-                            label={copy.addToCart}
-                            addedLabel={copy.added}
-                          />
-                        )}
-                      </div>
-                      {!product.is_digital && product.stock === 0 ? (
-                        <p className="text-sm font-semibold text-red-400">
-                          {copy.soldOut}
-                        </p>
-                      ) : null}
-                      {!product.is_digital &&
-                      product.stock > 0 &&
-                      product.stock <= 5 ? (
-                        <p className="text-sm text-p1-red-deep">
-                          {copy.onlyLeft.replace(
-                            '{n}',
-                            String(product.stock)
-                          )}
-                        </p>
-                      ) : null}
-                      {!product.is_digital && product.stock > 5 ? (
-                        <p className="text-sm font-semibold text-emerald-400">
-                          {copy.inStock}
-                        </p>
-                      ) : null}
-                    </div>
-                  </article>
-                )
-              })}
+              {filtered.map((product) => (
+                <CatalogProductCard
+                  key={product.id}
+                  product={product}
+                  locale={locale}
+                  numberLocale={numberLocale}
+                  copy={copy}
+                />
+              ))}
             </div>
           )}
         </div>
       </div>
     </div>
+  )
+}
+
+function CatalogProductCard({
+  product,
+  locale,
+  numberLocale,
+  copy,
+}: {
+  product: BoostProduct
+  locale: Locale
+  numberLocale: string
+  copy: CatalogCopy
+}) {
+  const landing = resolveProductLanding(product, locale)
+  // External absolute URLs must not go through storePath (would prefix /store).
+  const storeHref = useStoreHref(
+    landing.external ? '/store' : landing.href,
+    locale
+  )
+  const href = landing.external ? landing.href : storeHref
+  const linkProps = landing.external
+    ? { target: '_blank' as const, rel: 'noopener noreferrer' }
+    : {}
+  const blurb = stripHtml(
+    product.short_description || product.description || ''
+  )
+
+  return (
+    <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-p1-red/35">
+      <Link href={href} {...linkProps} className="block">
+        <div className="relative aspect-[4/3] bg-p1-bg">
+          {product.image_url ? (
+            <Image
+              src={product.image_url}
+              alt={product.name}
+              fill
+              className="object-cover opacity-90 transition group-hover:opacity-100"
+              sizes="(max-width: 768px) 100vw, 33vw"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-br from-p1-red/12 via-p1-bg to-p1-red-deep/8" />
+          )}
+          {product.compare_at_price &&
+          Number(product.compare_at_price) > Number(product.price) ? (
+            <span className="absolute right-3 top-3 rounded-full bg-p1-red-deep px-2.5 py-1 text-[10px] font-bold text-white">
+              -
+              {Math.round(
+                (1 -
+                  Number(product.price) / Number(product.compare_at_price)) *
+                  100
+              )}
+              %
+            </span>
+          ) : null}
+          {product.is_featured ? (
+            <span className="absolute left-3 top-3 rounded-full bg-p1-red px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+              {copy.featured}
+            </span>
+          ) : null}
+          {product.is_digital ? (
+            <span className="absolute bottom-3 left-3 rounded-full bg-p1-red-deep px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+              {copy.digital}
+            </span>
+          ) : null}
+        </div>
+      </Link>
+      <div className="space-y-3 p-5">
+        <p className="text-xs uppercase tracking-wider text-p1-ink/40">
+          {product.category?.name || '—'}
+        </p>
+        <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-p1-ink">
+          <Link href={href} {...linkProps}>
+            {product.name}
+          </Link>
+        </h3>
+        {blurb ? (
+          <p className="line-clamp-2 text-sm text-p1-ink/55">{blurb}</p>
+        ) : null}
+        <div className="flex items-end justify-between gap-3 pt-1">
+          <div>
+            {product.compare_at_price ? (
+              <p className="text-xs text-p1-ink/35 line-through">
+                {formatEuro(Number(product.compare_at_price), numberLocale)}
+              </p>
+            ) : null}
+            <p className="text-xl font-extrabold text-p1-red">
+              {formatEuro(Number(product.price), numberLocale)}
+            </p>
+          </div>
+          {landing.learnMore ? (
+            <Link
+              href={href}
+              {...linkProps}
+              className="inline-flex rounded-xl border border-p1-red/40 px-4 py-2.5 text-sm font-bold text-p1-red hover:bg-p1-red/10"
+            >
+              {copy.learnMore}
+            </Link>
+          ) : (
+            <AddToCartButton
+              product={product}
+              label={copy.addToCart}
+              addedLabel={copy.added}
+            />
+          )}
+        </div>
+        {!product.is_digital && product.stock === 0 ? (
+          <p className="text-sm font-semibold text-red-400">{copy.soldOut}</p>
+        ) : null}
+        {!product.is_digital && product.stock > 0 && product.stock <= 5 ? (
+          <p className="text-sm text-p1-red-deep">
+            {copy.onlyLeft.replace('{n}', String(product.stock))}
+          </p>
+        ) : null}
+        {!product.is_digital && product.stock > 5 ? (
+          <p className="text-sm font-semibold text-emerald-400">
+            {copy.inStock}
+          </p>
+        ) : null}
+      </div>
+    </article>
   )
 }
 

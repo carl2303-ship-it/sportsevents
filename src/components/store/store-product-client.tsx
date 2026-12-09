@@ -36,6 +36,11 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
     () => resolveProductLanding(product, locale),
     [product, locale]
   )
+  const landingStoreHref = useStoreHref(
+    landing.external ? '/store' : landing.href,
+    locale
+  )
+  const landingHref = landing.external ? landing.href : landingStoreHref
   const numberLocale = numberLocaleFor(locale)
   const images = productImageList(product)
   const features = productFeatures(product)
@@ -186,7 +191,7 @@ export function StoreProductClient({ raw }: { raw: BoostProduct }) {
 
             {showLearnMore ? (
               <Link
-                href={landing.href}
+                href={landingHref}
                 {...(landing.external
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}

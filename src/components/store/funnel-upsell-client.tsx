@@ -14,6 +14,7 @@ import {
   browserStorePath,
   browserStoreUrl,
 } from '@/lib/boost-store/store-host'
+import { useStoreHref } from '@/lib/boost-store/use-store-path'
 
 declare global {
   interface Window {
@@ -74,6 +75,10 @@ export function FunnelUpsellClient({
   const [purchase, setPurchase] = useState<Purchase | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const thankYouHref = useStoreHref(
+    `/store/funnel/thank-you?slug=${encodeURIComponent(slug)}`,
+    'en'
+  )
 
   useEffect(() => {
     if (document.querySelector('script[data-stripe-js]')) return
@@ -178,7 +183,7 @@ export function FunnelUpsellClient({
             {busy ? 'A processar…' : 'Sim, quero o upsell'}
           </button>
           <Link
-            href={`/store/funnel/thank-you?slug=${encodeURIComponent(slug)}`}
+            href={thankYouHref}
             className="rounded-xl border border-white/20 px-6 py-3 font-semibold text-app-white/80 hover:bg-white/5"
           >
             Não, obrigado

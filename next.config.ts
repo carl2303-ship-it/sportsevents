@@ -27,6 +27,51 @@ const nextConfig: NextConfig = {
   // + aliases HTML do Boost (ebook-landing / funnel) para landings SE
   async redirects() {
     return [
+      // HUB-150: organizers canonical on padel1.app (default pt when unprefixed)
+      {
+        source: "/store/organizers",
+        destination: "https://padel1.app/pt/organizers",
+        permanent: true,
+      },
+      {
+        source: "/store/organizers/:path*",
+        destination: "https://padel1.app/pt/organizers",
+        permanent: true,
+      },
+      {
+        source: "/:locale(pt|es|fr|de)/store/organizers",
+        destination: "https://padel1.app/:locale/organizers",
+        permanent: true,
+      },
+      {
+        source: "/:locale(pt|es|fr|de)/store/organizers/:path*",
+        destination: "https://padel1.app/:locale/organizers",
+        permanent: true,
+      },
+      {
+        source: "/organizers",
+        has: [{ type: "host", value: "store.padel1.app" }],
+        destination: "https://padel1.app/pt/organizers",
+        permanent: true,
+      },
+      {
+        source: "/organizers/:path*",
+        has: [{ type: "host", value: "store.padel1.app" }],
+        destination: "https://padel1.app/pt/organizers",
+        permanent: true,
+      },
+      {
+        source: "/:locale(pt|es|fr|de|en)/organizers",
+        has: [{ type: "host", value: "store.padel1.app" }],
+        destination: "https://padel1.app/:locale/organizers",
+        permanent: true,
+      },
+      {
+        source: "/:locale(pt|es|fr|de|en)/organizers/:path*",
+        has: [{ type: "host", value: "store.padel1.app" }],
+        destination: "https://padel1.app/:locale/organizers",
+        permanent: true,
+      },
       // EN alias → canonical PT path /eventos
       {
         source: "/events",

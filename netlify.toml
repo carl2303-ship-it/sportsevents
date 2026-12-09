@@ -52,6 +52,74 @@
 #
 # SE host → canonical store (domain-level 301s; safe — different host).
 
+# HUB-150: organizers moved to padel1.app (Player). Host-level 301s only —
+# safe (different host). Proxy + next.config cover path/locale variants too.
+[[redirects]]
+  from = "https://store.padel1.app/organizers"
+  to = "https://padel1.app/pt/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/organizers/*"
+  to = "https://padel1.app/pt/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/pt/organizers"
+  to = "https://padel1.app/pt/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/en/organizers"
+  to = "https://padel1.app/en/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/es/organizers"
+  to = "https://padel1.app/es/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/fr/organizers"
+  to = "https://padel1.app/fr/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://store.padel1.app/de/organizers"
+  to = "https://padel1.app/de/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://sportsevents.app/store/organizers"
+  to = "https://padel1.app/pt/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://sportsevents.app/store/organizers/*"
+  to = "https://padel1.app/pt/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.sportsevents.app/store/organizers"
+  to = "https://padel1.app/pt/organizers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.sportsevents.app/store/organizers/*"
+  to = "https://padel1.app/pt/organizers"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://sportsevents.app/store"
   to = "https://store.padel1.app/"

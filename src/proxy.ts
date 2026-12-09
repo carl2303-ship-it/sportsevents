@@ -12,6 +12,7 @@ import {
 import {
   isSportsEventsHostname,
   isStoreHostname,
+  PADEL1_CANONICAL_ORIGIN,
   STORE_CANONICAL_ORIGIN,
   STORE_HOST_HEADER,
   toInternalStorePath,
@@ -100,6 +101,37 @@ function shouldBypassStoreRewrite(pathname: string): boolean {
 }
 
 /**
+ * Canonical organizers landing lives on padel1.app (Player).
+ * Unprefixed paths default to `pt` (not SE's English default).
+ */
+function localeForOrganizersRedirect(pathname: string): Locale {
+  for (const code of ['pt', 'es', 'fr', 'de', 'en'] as const) {
+    if (pathname === `/${code}` || pathname.startsWith(`/${code}/`)) {
+      return code
+    }
+  }
+  return 'pt'
+}
+
+function isOrganizersPath(strippedPath: string): boolean {
+  return (
+    strippedPath === '/organizers' ||
+    strippedPath === '/store/organizers' ||
+    strippedPath.startsWith('/organizers/') ||
+    strippedPath.startsWith('/store/organizers/')
+  )
+}
+
+function redirectToPadel1Organizers(request: NextRequest): NextResponse {
+  const locale = localeForOrganizersRedirect(request.nextUrl.pathname)
+  const dest = new URL(
+    `${PADEL1_CANONICAL_ORIGIN}/${locale}/organizers`
+  )
+  dest.search = request.nextUrl.search
+  return NextResponse.redirect(dest, 301)
+}
+
+/**
  * store.padel1.app: public URLs without `/store`.
  * - everything (incl. `/store…`) → *internal* rewrite to `/store…` (no
  *   external 301 `/`↔`/store` — that looped with Netlify force redirects)
@@ -107,6 +139,11 @@ function shouldBypassStoreRewrite(pathname: string): boolean {
  */
 function handleStoreHost(request: NextRequest): NextResponse {
   const pathname = request.nextUrl.pathname
+
+  // HUB-150: organizers → padel1.app (before /en strip or /store rewrite)
+  if (isOrganizersPath(stripLocalePrefix(pathname))) {
+    return redirectToPadel1Organizers(request)
+  }
 
   if (pathname === '/en' || pathname.startsWith('/en/')) {
     return redirectStripped(request, pathname)
@@ -171,6 +208,11 @@ function handleSportsEventsStoreRedirect(
 
   if (stripped !== '/store' && !stripped.startsWith('/store/')) {
     return null
+  }
+
+  // HUB-150: SE /store/organizers → padel1.app (skip store.padel1.app hop)
+  if (isOrganizersPath(stripped)) {
+    return redirectToPadel1Organizers(request)
   }
 
   const publicPath = toPublicStorePath(

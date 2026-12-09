@@ -14,7 +14,7 @@ import {
   localizeStoreProducts,
 } from '@/lib/boost-store/localize'
 import {
-  PADEL1_LOGO_LIGHT_SRC,
+  PADEL1_LOGO_DARK_SRC,
 } from '@/lib/boost-store/store-host'
 import type {
   BoostBrand,
@@ -73,7 +73,7 @@ export function StoreHomeClient({
 
         <div className="relative mx-auto flex min-h-[min(92vh,40rem)] max-w-7xl flex-col justify-center px-5 py-16 md:min-h-[min(88vh,44rem)] md:px-10 md:py-20">
           <Image
-            src={PADEL1_LOGO_LIGHT_SRC}
+            src={PADEL1_LOGO_DARK_SRC}
             alt="Padel1"
             width={320}
             height={116}

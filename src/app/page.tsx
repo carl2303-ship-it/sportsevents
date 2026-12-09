@@ -9,22 +9,6 @@ import { useDictionary } from '@/i18n/use-locale'
 
 const HERO_IMAGE = '/home/hero.jpg'
 
-/** Carlos product shots for homepage Camp Pro Kit — static assets, not a retail catalogue. */
-const PRO_GEAR_IMAGES = [
-  {
-    src: '/home/pro-gear/racket-carbon.jpg',
-    alt: 'Custom 3K carbon fiber padel racket protectors',
-  },
-  {
-    src: '/home/pro-gear/4on-overgrip.jpg',
-    alt: '4on Premium Comfort Overgrips, 3-pack',
-  },
-  {
-    src: '/home/pro-gear/nduranz-zero-drink.jpg',
-    alt: 'NDURANZ Zero Drink Citrus electrolytes',
-  },
-] as const
-
 export default function Home() {
   const { locale, t } = useDictionary()
   const h = t.home
@@ -156,65 +140,6 @@ export default function Home() {
               image="/destinos/marbella.jpg"
               learnMore={t.common.learnMore}
             />
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="pro-gear"
-        className="relative border-t border-white/10 px-5 md:px-10 py-20 md:py-28 bg-gradient-to-b from-navy via-[#0a2438] to-navy"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-gold">
-            {h.proGearEyebrow}
-          </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl md:text-5xl font-extrabold tracking-tight max-w-3xl">
-            {h.proGearTitle}
-          </h2>
-          <p className="mt-5 max-w-2xl text-app-white/70 text-base md:text-lg leading-relaxed">
-            {h.proGearLead}
-          </p>
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-            {h.proGearItems.map((item, i) => {
-              const image = PRO_GEAR_IMAGES[i]
-              return (
-                <div
-                  key={item.title}
-                  className="relative animate-fade-up"
-                  style={{ animationDelay: `${i * 80}ms` }}
-                >
-                  {image ? (
-                    <div className="relative mb-5 aspect-square overflow-hidden border border-white/10 bg-[#071525]">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="pl-5 border-l border-gold/40">
-                    <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-sm md:text-base text-app-white/65 leading-relaxed">
-                      {item.text}
-                    </p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-
-          <div className="mt-14">
-            <Link
-              href={withLocale('/contacto', locale)}
-              className="inline-flex items-center justify-center rounded-full border border-gold/50 bg-gold/10 px-6 py-3 text-sm font-bold text-gold hover:bg-gold hover:text-navy transition"
-            >
-              {h.proGearCta}
-            </Link>
           </div>
         </div>
       </section>

@@ -142,25 +142,6 @@ export const fr: typeof pt = {
         text: 'Retreats de groupe sur mesure alliant coaching padel le matin, matchs l’après-midi et hospitalité 5★.',
       },
     ],
-    proGearEyebrow: 'Camp Pro Kit optionnel',
-    proGearTitle: 'Camp Pro Kit & Welcome Pack',
-    proGearLead:
-      'Option pour votre luxury camp : welcome packs personnalisés avec protecteurs en fibre de carbone, overgrips et électrolytes — des détails qui complètent l’expérience sur le court.',
-    proGearCta: 'Demander le Camp Pro Kit →',
-    proGearItems: [
-      {
-        title: 'Protecteurs Custom 3K Carbon Fiber',
-        text: 'Protection premium en fibre de carbone 3K — légère, rigide et pensée pour le rythme du camp.',
-      },
-      {
-        title: 'Overgrips',
-        text: 'Grip sec et constant séance après séance — essentiel en coaching et matchplay quotidiens.',
-      },
-      {
-        title: 'Électrolytes',
-        text: 'Hydratation et récupération pour les longues journées sur le court — inclus dans le welcome pack du camp.',
-      },
-    ],
   },
   packages: {
     sectionEyebrow: 'Formules',

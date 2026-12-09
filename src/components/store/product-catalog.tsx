@@ -250,12 +250,11 @@ function CatalogProductCard({
   ssrStoreHost?: boolean
 }) {
   const landing = resolveProductLanding(product, locale)
-  // External absolute URLs must not go through storePath (would prefix /store).
-  const storeHref = useStoreHref(
-    landing.external ? '/store' : landing.href,
-    locale,
-    { ssrStoreHost }
-  )
+  // Always pass unlocalized `/store/{id}` — useStoreHref localizes + strips on
+  // store host. (resolveProductLanding may already include `/pt` prefix.)
+  const storeHref = useStoreHref(`/store/${product.id}`, locale, {
+    ssrStoreHost,
+  })
   const href = landing.external ? landing.href : storeHref
   const linkProps = landing.external
     ? { target: '_blank' as const, rel: 'noopener noreferrer' }

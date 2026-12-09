@@ -136,22 +136,31 @@ export function toInternalStorePath(pathname: string): string {
 /**
  * Normalize a store path (internal `/store…` or suffix) then localize.
  * On the store host, returns the public path without `/store`.
+ * Accepts already-localized inputs (`/pt/store/…`) from helpers like
+ * `resolveProductLanding` — strip locale before classifying the path.
  */
 export function storePath(
   internalOrSuffix: string,
   opts?: { locale?: Locale; host?: string | null }
 ): string {
   const raw = String(internalOrSuffix || '').trim() || '/'
+  const deLocalized = stripLocalePrefix(raw)
   let stripped: string
-  if (raw === STORE_INTERNAL_BASE || raw.startsWith(`${STORE_INTERNAL_BASE}/`)) {
-    stripped = stripLocalePrefix(raw)
-  } else if (raw.startsWith('/')) {
-    stripped = raw === '/' ? STORE_INTERNAL_BASE : `${STORE_INTERNAL_BASE}${raw}`
+  if (
+    deLocalized === STORE_INTERNAL_BASE ||
+    deLocalized.startsWith(`${STORE_INTERNAL_BASE}/`)
+  ) {
+    stripped = deLocalized
+  } else if (deLocalized.startsWith('/')) {
+    stripped =
+      deLocalized === '/'
+        ? STORE_INTERNAL_BASE
+        : `${STORE_INTERNAL_BASE}${deLocalized}`
   } else {
-    stripped = `${STORE_INTERNAL_BASE}/${raw}`
+    stripped = `${STORE_INTERNAL_BASE}/${deLocalized}`
   }
 
-  const locale = opts?.locale ?? 'en'
+  const locale = opts?.locale ?? localeFromPathname(raw)
   const localized = withLocale(stripped, locale)
 
   if (isStoreHostname(opts?.host)) {

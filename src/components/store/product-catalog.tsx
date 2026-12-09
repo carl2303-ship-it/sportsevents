@@ -266,13 +266,13 @@ function CatalogProductCard({
   return (
     <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-p1-red/35">
       <Link href={href} {...linkProps} className="block">
-        <div className="relative aspect-[4/3] bg-p1-bg">
+        <div className="relative aspect-[4/5] bg-p1-bg">
           {product.image_url ? (
             <Image
               src={product.image_url}
               alt={product.name}
               fill
-              className="object-cover opacity-90 transition group-hover:opacity-100"
+              className="object-cover object-center opacity-90 transition group-hover:opacity-100"
               sizes="(max-width: 768px) 100vw, 33vw"
             />
           ) : (

@@ -16,19 +16,19 @@ export function ProductGallery({
 
   if (!current) {
     return (
-      <div className="relative aspect-square overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-p1-red/15 via-p1-bg to-p1-red-deep/10" />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-p1-red/15 via-p1-bg to-p1-red-deep/10" />
     )
   }
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-square overflow-hidden rounded-3xl border border-slate-200 bg-white">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-slate-200 bg-white">
         <Image
           src={current}
           alt={alt}
           fill
           priority
-          className="object-cover"
+          className="object-cover object-center"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
       </div>
@@ -39,17 +39,17 @@ export function ProductGallery({
               key={`${url}-${index}`}
               type="button"
               onClick={() => setActive(index)}
-              className={`relative aspect-square overflow-hidden rounded-xl border-2 transition ${
+              className={`relative aspect-[4/5] overflow-hidden rounded-xl border-2 transition ${
                 index === active
                   ? 'border-p1-red'
-                  : 'border-slate-200 hover:border-white/30'
+                  : 'border-slate-200 hover:border-p1-red/35'
               }`}
             >
               <Image
                 src={url}
                 alt={`${alt} ${index + 1}`}
                 fill
-                className="object-cover"
+                className="object-cover object-center"
                 sizes="96px"
               />
             </button>

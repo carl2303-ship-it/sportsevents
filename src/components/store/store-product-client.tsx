@@ -7,6 +7,7 @@ import { AddToCartButton } from '@/components/store/add-to-cart-button'
 import { ProductGallery } from '@/components/store/product-gallery'
 import { StoreCartLink } from '@/components/store/store-cart-link'
 import { TourPlansCheckout } from '@/components/store/tour-plans-checkout'
+import { StoreProductExtras } from '@/components/store/store-product-extras'
 import {
   catalogFilterHref,
   StoreFiltersLayout,
@@ -40,11 +41,13 @@ function youtubeId(url: string): string | null {
 
 export function StoreProductClient({
   raw,
+  related = [],
   categories,
   brands,
   ssrStoreHost = false,
 }: {
   raw: BoostProduct
+  related?: BoostProduct[]
   categories: BoostCategory[]
   brands: BoostBrand[]
   /** From `isStoreHostRequest()` — SSR public paths on store.padel1.app. */
@@ -301,6 +304,43 @@ export function StoreProductClient({
           </div>
 
           {isTour ? <TourPlansCheckout /> : null}
+
+          {!isTour ? (
+            <StoreProductExtras
+              product={product}
+              related={related}
+              locale={locale}
+              ssrStoreHost={ssrStoreHost}
+              copy={{
+                reviewsTitle: s.reviewsTitle,
+                reviewsEmpty: s.reviewsEmpty,
+                reviewsSoon: s.reviewsSoon,
+                specsTitle: s.specsTitle,
+                specsBrand: s.specsBrand,
+                specsCategory: s.specsCategory,
+                specsType: s.specsType,
+                specsTypeDigital: s.specsTypeDigital,
+                specsTypePhysical: s.specsTypePhysical,
+                specsColors: s.specsColors,
+                specsSizes: s.specsSizes,
+                specsFeatures: s.specsFeatures,
+                instructionsTitle: s.instructionsTitle,
+                instructionsDigital: s.instructionsDigital,
+                instructionsPhysical: s.instructionsPhysical,
+                instructionsEmpty: s.instructionsEmpty,
+                complementaryTitle: s.complementaryTitle,
+                complementaryEmpty: s.complementaryEmpty,
+                deliveryTitle: s.deliveryTitle,
+                deliveryDigital: s.deliveryDigital,
+                deliveryPickup: s.deliveryPickup,
+                deliveryPt: s.deliveryPt,
+                deliveryEs: s.deliveryEs,
+                deliveryEu: s.deliveryEu,
+                deliveryNote: s.deliveryNote,
+                learnMore: s.learnMore,
+              }}
+            />
+          ) : null}
           </div>
         </StoreFiltersLayout>
       </main>

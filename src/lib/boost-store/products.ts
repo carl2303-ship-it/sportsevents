@@ -1,6 +1,7 @@
 import { createBoostStoreClient } from '@/lib/boost-store/client'
 import {
   compareStoreProducts,
+  isProductSoldOut,
   type BoostBrand,
   type BoostCategory,
   type BoostProduct,
@@ -58,6 +59,35 @@ export async function getProductById(
     return null
   }
   return (data as BoostProduct) || null
+}
+
+/** Same category / brand first; excludes sold-out physical and self. */
+export async function listRelatedProducts(
+  product: BoostProduct,
+  limit = 4
+): Promise<BoostProduct[]> {
+  const all = await listActiveProducts()
+  const others = all.filter(
+    (p) => p.id !== product.id && !isProductSoldOut(p)
+  )
+  const sameCategory = others.filter(
+    (p) =>
+      product.category_id &&
+      (p.category_id === product.category_id ||
+        p.category?.id === product.category_id)
+  )
+  const sameBrand = others.filter(
+    (p) =>
+      product.brand_id &&
+      (p.brand_id === product.brand_id || p.brand?.id === product.brand_id) &&
+      !sameCategory.some((c) => c.id === p.id)
+  )
+  const rest = others.filter(
+    (p) =>
+      !sameCategory.some((c) => c.id === p.id) &&
+      !sameBrand.some((b) => b.id === p.id)
+  )
+  return [...sameCategory, ...sameBrand, ...rest].slice(0, limit)
 }
 
 export async function listActiveCategories(): Promise<BoostCategory[]> {

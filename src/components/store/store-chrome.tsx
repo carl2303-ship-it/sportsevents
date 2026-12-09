@@ -17,6 +17,7 @@ import {
   type Locale,
 } from '@/i18n/config'
 import { useDictionary } from '@/i18n/use-locale'
+import { ConsentPreferencesLink } from '@/components/consent/ConsentPreferencesLink'
 import {
   PADEL1_INFO_EMAIL,
   PADEL1_LOGO_LIGHT_SRC,
@@ -25,6 +26,45 @@ import {
 } from '@/lib/boost-store/store-host'
 import { useStoreHref } from '@/lib/boost-store/use-store-path'
 import { StoreSupportForm } from '@/components/store/store-support-form'
+
+const LEGAL_FOOTER_LINKS: {
+  key:
+    | 'legalSeller'
+    | 'legalShipping'
+    | 'legalReturns'
+    | 'legalWarranties'
+    | 'legalTerms'
+    | 'legalPrivacy'
+    | 'legalCookies'
+    | 'legalDisputes'
+  path: string
+}[] = [
+  { key: 'legalSeller', path: '/store/legal/seller' },
+  { key: 'legalShipping', path: '/store/legal/shipping' },
+  { key: 'legalReturns', path: '/store/legal/returns' },
+  { key: 'legalWarranties', path: '/store/legal/warranties' },
+  { key: 'legalTerms', path: '/store/legal/terms' },
+  { key: 'legalPrivacy', path: '/store/legal/privacy' },
+  { key: 'legalCookies', path: '/store/legal/cookies' },
+  { key: 'legalDisputes', path: '/store/legal/disputes' },
+]
+
+function StoreLegalLink({
+  path,
+  label,
+  locale,
+}: {
+  path: string
+  label: string
+  locale: Locale
+}) {
+  const href = useStoreHref(path, locale)
+  return (
+    <Link href={href} className="hover:text-[#E11D48]">
+      {label}
+    </Link>
+  )
+}
 
 const activeLanguages: Locale[] = ['en', 'pt', 'es', 'fr', 'de']
 const languageLabels: Record<Locale, string> = {
@@ -233,7 +273,21 @@ export function StoreHeader() {
           </Link>
         </nav>
 
-        <div className="space-y-2 border-t border-slate-200 p-4 text-xs text-slate-500">
+        <div className="space-y-3 border-t border-slate-200 p-4 text-xs text-slate-500">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            {s.legalNavTitle}
+          </p>
+          <div className="flex flex-col gap-1.5 text-sm font-semibold text-slate-600">
+            {LEGAL_FOOTER_LINKS.map((item) => (
+              <StoreLegalLink
+                key={item.key}
+                path={item.path}
+                label={s[item.key]}
+                locale={locale}
+              />
+            ))}
+            <ConsentPreferencesLink className="text-left hover:text-[#E11D48]" />
+          </div>
           <p>{s.poweredBy}</p>
           <a
             href={`mailto:${STORE_SUPPORT_EMAIL}`}
@@ -397,15 +451,33 @@ export function StoreFooter() {
         <StoreSupportForm />
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-7xl flex-wrap justify-between gap-4 border-t border-slate-200 pt-6 text-[11px] text-slate-400">
-        <div className="flex flex-wrap gap-4">
-          <FooterLink href={homeHref}>{s.navHome}</FooterLink>
-          <FooterLink href={tournamentsHref}>{s.navTournaments}</FooterLink>
-          <FooterLink href={clubsHref}>{s.navClubs}</FooterLink>
-          <FooterLink href={signInHref}>{s.navSignIn}</FooterLink>
-          <FooterLink href={storeHomeHref}>{s.brandName}</FooterLink>
+      <div className="mx-auto mt-10 max-w-7xl space-y-4 border-t border-slate-200 pt-6 text-[11px] text-slate-400">
+        <div>
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            {s.legalNavTitle}
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-600">
+            {LEGAL_FOOTER_LINKS.map((item) => (
+              <StoreLegalLink
+                key={item.key}
+                path={item.path}
+                label={s[item.key]}
+                locale={locale}
+              />
+            ))}
+            <ConsentPreferencesLink className="hover:text-[#E11D48]" />
+          </div>
         </div>
-        <span>© {new Date().getFullYear()} Padel1.app · store.padel1.app</span>
+        <div className="flex flex-wrap justify-between gap-4">
+          <div className="flex flex-wrap gap-4">
+            <FooterLink href={homeHref}>{s.navHome}</FooterLink>
+            <FooterLink href={tournamentsHref}>{s.navTournaments}</FooterLink>
+            <FooterLink href={clubsHref}>{s.navClubs}</FooterLink>
+            <FooterLink href={signInHref}>{s.navSignIn}</FooterLink>
+            <FooterLink href={storeHomeHref}>{s.brandName}</FooterLink>
+          </div>
+          <span>© {new Date().getFullYear()} Padel1.app · store.padel1.app</span>
+        </div>
       </div>
     </footer>
   )

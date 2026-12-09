@@ -1,17 +1,17 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { StoreProductClient } from '@/components/store/store-product-client'
-import {
-  filterStoreCategories,
-} from '@/lib/boost-store/store-catalog'
+import { filterStoreCategories } from '@/lib/boost-store/store-catalog'
 import {
   localizeStoreCategories,
   localizeStoreProduct,
+  localizeStoreProducts,
 } from '@/lib/boost-store/localize'
 import {
   getProductById,
   listActiveBrands,
   listActiveCategories,
+  listRelatedProducts,
 } from '@/lib/boost-store/products'
 import { isStoreHostRequest } from '@/lib/boost-store/store-host-server'
 import { stripHtml } from '@/lib/boost-store/types'
@@ -48,6 +48,8 @@ export default async function StoreProductPage({ params }: PageProps) {
   ])
   if (!raw) notFound()
 
+  const relatedRaw = await listRelatedProducts(raw, 4)
+  const related = localizeStoreProducts(relatedRaw, locale)
   const categories = filterStoreCategories(
     localizeStoreCategories(rawCategories, locale)
   )
@@ -55,6 +57,7 @@ export default async function StoreProductPage({ params }: PageProps) {
   return (
     <StoreProductClient
       raw={raw}
+      related={related}
       categories={categories}
       brands={brands}
       ssrStoreHost={ssrStoreHost}

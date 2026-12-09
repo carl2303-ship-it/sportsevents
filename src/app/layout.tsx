@@ -21,6 +21,15 @@ import "@fontsource/dm-sans/latin-600.css";
 import "@fontsource/dm-sans/latin-700.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
+/* Padel1 Store / organizers — same stack as padel1.app Player landing. */
+import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource/barlow-condensed/latin-800.css";
+import "@fontsource/manrope/latin-400.css";
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-600.css";
+import "@fontsource/manrope/latin-700.css";
+import "@fontsource/manrope/latin-800.css";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -86,20 +95,13 @@ export async function generateMetadata(): Promise<Metadata> {
         description: s.metaDescription,
         url: STORE_CANONICAL_ORIGIN,
         siteName: "Padel1 Store",
-        images: [
-          {
-            url: `/brand/padel1/og-brand.png?v=${iconV}`,
-            width: 1200,
-            height: 630,
-            alt: "Padel1",
-          },
-        ],
+        images: [{ url: `/brand/padel1/icon-512.png?v=${iconV}` }],
       },
       twitter: {
-        card: "summary_large_image",
+        card: "summary",
         title: s.metaTitle,
         description: s.metaDescription,
-        images: [`/brand/padel1/og-brand.png?v=${iconV}`],
+        images: [`/brand/padel1/icon-512.png?v=${iconV}`],
       },
       other: {
         "mobile-web-app-capable": "yes",

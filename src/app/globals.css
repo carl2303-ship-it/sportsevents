@@ -7,15 +7,25 @@
   --app-white: #f8fafc;
   --background: var(--navy);
   --foreground: var(--app-white);
-  /* Padel1 Store Red & White (store.padel1.app only — SE keeps navy/cyan/gold). */
+  /* Padel1 Store Red & White — same tokens as padel1.app Player landing. */
   --p1-red: #e11d48;
   --p1-red-deep: #dc2626;
   --p1-bg: #f8fafc;
   --p1-ink: #0f172a;
-  /* Match former next/font/google CSS variables (self-hosted via @fontsource). */
+  /* SE marketing fonts (Syne / DM Sans). Store pages override via .p1-store. */
   --font-display: "Syne", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Player landing stack (Barlow Condensed + Manrope). */
+  --font-p1-display: "Barlow Condensed", "Manrope", system-ui, sans-serif;
+  --font-p1-body: "Manrope", system-ui, sans-serif;
+}
+
+/* Store host surfaces — typography parity with padel1.app Player landing. */
+.p1-store {
+  font-family: var(--font-p1-body);
+  --font-display: var(--font-p1-display);
+  --font-body: var(--font-p1-body);
 }
 
 @theme inline {

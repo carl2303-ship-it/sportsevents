@@ -23,17 +23,18 @@ export const STORE_SUPPORT_EMAIL = 'store@padel1.app'
 /** General Padel1 contact (app / powered-by — not the store retail inbox). */
 export const PADEL1_INFO_EMAIL = 'info@padel1.app'
 
-/** Cache-bust for Padel1 favicon / OG under /brand/padel1/ (link tags only). */
-export const PADEL1_ICON_VERSION = '20261209padel1flatten'
+/** Cache-bust for Padel1 favicon assets under /brand/padel1/ (unchanged mark). */
+export const PADEL1_ICON_VERSION = '20261209padel1'
 
 /**
- * Horizontal wordmark (P + 1.) — next/image src must NOT include ?v=
- * (Next 16 localPatterns rejects query strings). Filename bump = cache bust.
+ * Official logos (Carlos media). next/image src must NOT include ?v=
+ * (Next 16 localPatterns rejects query strings).
+ * Light = transparent red P+1. · Dark = Padel1.app wordmark on dark plate.
  */
-export const PADEL1_LOGO_SRC = '/brand/padel1/logo-header.flatten.png'
-
-/** Open Graph / share brand plate (black + new mark). */
-export const PADEL1_OG_BRAND_SRC = '/brand/padel1/og-brand.png'
+export const PADEL1_LOGO_LIGHT_SRC = '/brand/padel1/logo-header.png'
+export const PADEL1_LOGO_DARK_SRC = '/brand/padel1/logo-header-dark.jpg'
+/** @deprecated alias — light lockup for light chrome */
+export const PADEL1_LOGO_SRC = PADEL1_LOGO_LIGHT_SRC
 
 /** Internal App Router base (unchanged until path cleanup). */
 export const STORE_INTERNAL_BASE = '/store'

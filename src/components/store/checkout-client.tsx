@@ -67,6 +67,7 @@ type CheckoutCopy = {
   countryWorld: string
   errorGeneric: string
   promoInvalid: string
+  promoAlreadyUsed: string
 }
 
 function shippingOptionsFor(
@@ -176,6 +177,7 @@ export function CheckoutClient() {
       countryWorld: s.countryWorld,
       errorGeneric: s.errorGeneric,
       promoInvalid: s.promoInvalid,
+      promoAlreadyUsed: s.promoAlreadyUsed,
     }),
     [s]
   )
@@ -317,6 +319,7 @@ export function CheckoutClient() {
         body: JSON.stringify({
           items,
           customerEmail: orderData.customer_email,
+          customerPhone: orderData.customer_phone,
           customerName: orderData.customer_name,
           shippingMethod: { name: shipping.name, cost: shipping.cost },
           orderId: order.id,
@@ -335,7 +338,11 @@ export function CheckoutClient() {
         } catch {
           /* plain text */
         }
-        if (failJson.code === 'promo_invalid' || /promo/i.test(failJson.error || '')) {
+        if (failJson.code === 'promo_already_used') {
+          // Shared QR stays valid for others — only this person is blocked
+          throw new Error(failJson.error || copy.promoAlreadyUsed)
+        }
+        if (failJson.code === 'promo_invalid') {
           clearStoredPromoCode()
           throw new Error(failJson.error || copy.promoInvalid)
         }
@@ -344,8 +351,6 @@ export function CheckoutClient() {
       const result = await response.json()
       if (result.error) throw new Error(result.error)
       if (!result.url) throw new Error(copy.errorGeneric)
-      // Code is single-use on Stripe; clear local copy after redirecting to pay
-      if (promoCode) clearStoredPromoCode()
       window.location.href = result.url
     } catch (err) {
       console.error(err)

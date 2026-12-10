@@ -775,9 +775,10 @@ export const fr: typeof pt = {
     countryWorld: 'Reste du monde',
     errorGeneric: 'Impossible de démarrer le paiement. Réessayez.',
     promoApplied: 'Code promo actif',
-    promoDiscountHint: '20 % de réduction au checkout Stripe',
+    promoDiscountHint: '20 % au checkout · 1 usage par personne (email)',
     promoClear: 'Retirer',
-    promoInvalid: 'Code promo invalide ou déjà utilisé.',
+    promoInvalid: 'Code promo invalide ou inactif.',
+    promoAlreadyUsed: 'Tu as déjà utilisé cette réduction avec cet email ou téléphone.',
   },
   terms: {
     metaTitle: 'Conditions d’utilisation — SportsEvents.app',

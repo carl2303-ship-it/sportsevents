@@ -18,22 +18,24 @@ npx supabase functions deploy stripe-checkout --project-ref tprbpeacicadsbmvxcqk
 
 Do **not** deploy this from the boostpadel repo.
 
-## Store promo codes (`?promo=`)
+## Store promo codes (`?promo=`) — shared QR, 1× per person
 
-Cart checkout (`/create-checkout-session`) accepts optional `promoCode`.
+Cart checkout (`/create-checkout-session`) accepts optional `promoCode` + `customerPhone`.
 
-1. Store captures `https://store.padel1.app/?promo=CODE` → sessionStorage.
-2. Checkout POSTs `promoCode` to this function.
-3. Function looks up an active Stripe **Promotion Code** and sets
-   `discounts: [{ promotion_code }]`.
-4. Without `promoCode`, Checkout enables `allow_promotion_codes` so the
-   customer can type a code manually.
+1. Store captures `https://store.padel1.app/?promo=TORNEIO20` → sessionStorage.
+2. Checkout POSTs `promoCode`, `customerEmail`, `customerPhone`.
+3. Function looks up a **shared** Stripe Promotion Code → `discounts`.
+4. Per-person limit: table `boost.store_promo_redemptions` (email + phone).
+   Not Stripe `max_redemptions=1` on the shared code.
+5. Webhook `checkout.session.completed` marks the row `redeemed`.
+6. Without `promoCode`, Checkout enables `allow_promotion_codes`.
 
-Generate single-use codes (20% coupon + print sheet):
+Generate **one** shared code + print sheet (N copies of the same QR):
 
 ```powershell
 $env:STRIPE_SECRET_KEY = "sk_live_..."   # SportsEvents
-node scripts/generate-tournament-promo-codes.mjs --count 40
+node scripts/generate-tournament-promo-codes.mjs --code TORNEIO20 --copies 12
 ```
 
-See Project docs: `carlos-torneio-promo-qr.md`.
+SQL: `supabase/migrations/20260310180000_store_promo_redemptions.sql`  
+Carlos guide: Project `docs/carlos-torneio-promo-qr.md`.

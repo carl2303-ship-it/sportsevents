@@ -13,7 +13,7 @@ import {
   sendTourCredentialsEmail,
 } from "../_shared/provisionTourOrganizer.ts";
 
-const CHECKOUT_BUILD = "promo-v1-20260310-tournament";
+const CHECKOUT_BUILD = "promo-v2-20260310-shared-qr";
 /** Canonical public store (root host — no `/store` in public paths). */
 const STORE_CANONICAL_ORIGIN = "https://store.padel1.app";
 
@@ -26,9 +26,28 @@ function normalizePromoCode(raw: unknown): string | null {
   return code;
 }
 
+function normalizeEmail(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const email = raw.trim().toLowerCase();
+  if (!email || !email.includes("@") || email.length > 254) return null;
+  return email;
+}
+
+/** Digits-only phone; PT local 9-digit → 351… for stable per-person match. */
+function normalizePhone(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  let digits = raw.replace(/\D/g, "");
+  if (!digits) return null;
+  if (digits.length === 9 && digits.startsWith("9")) {
+    digits = `351${digits}`;
+  }
+  if (digits.length < 9 || digits.length > 15) return null;
+  return digits;
+}
+
 /**
  * Resolve an active Stripe Promotion Code by customer-facing code string.
- * Codes are created as single-use (max_redemptions=1) via the generator script.
+ * Shared tournament codes stay multi-redeem on Stripe; per-person limit is in DB.
  */
 async function resolvePromotionCodeId(
   stripe: Stripe,
@@ -41,7 +60,6 @@ async function resolvePromotionCodeId(
   });
   const promo = listed.data[0];
   if (!promo) return null;
-  // Soft guard: exhausted codes should already be inactive, but double-check
   if (
     typeof promo.max_redemptions === "number" &&
     typeof promo.times_redeemed === "number" &&
@@ -50,6 +68,178 @@ async function resolvePromotionCodeId(
     return null;
   }
   return promo.id;
+}
+
+type PromoGateError = { code: "promo_invalid" | "promo_already_used"; error: string };
+
+/**
+ * 1 uso por pessoa: email (obrigatório) + telefone quando existe redenção prévia.
+ * Reserva/atualiza linha `pending` para o mesmo email poder retentar checkout cancelado.
+ */
+async function gateSharedPromoForPerson(
+  supabase: ReturnType<typeof createClient>,
+  opts: {
+    promoCode: string;
+    email: string | null;
+    phone: string | null;
+    orderId: string | null;
+  }
+): Promise<PromoGateError | null> {
+  const email = normalizeEmail(opts.email);
+  if (!email) {
+    return {
+      code: "promo_invalid",
+      error: "Email obrigatório para usar o código promocional.",
+    };
+  }
+  const phone = normalizePhone(opts.phone);
+
+  const { data: byEmail, error: emailErr } = await supabase
+    .from("store_promo_redemptions")
+    .select("id, status, phone_normalized")
+    .eq("promo_code", opts.promoCode)
+    .eq("email_normalized", email)
+    .maybeSingle();
+
+  if (emailErr) {
+    console.error("promo email lookup:", emailErr);
+    return {
+      code: "promo_invalid",
+      error: "Não foi possível validar o código promocional.",
+    };
+  }
+
+  if (byEmail?.status === "redeemed") {
+    return {
+      code: "promo_already_used",
+      error: "Já usaste este desconto com este email.",
+    };
+  }
+
+  if (phone) {
+    const { data: byPhone, error: phoneErr } = await supabase
+      .from("store_promo_redemptions")
+      .select("id, status, email_normalized")
+      .eq("promo_code", opts.promoCode)
+      .eq("phone_normalized", phone)
+      .eq("status", "redeemed")
+      .maybeSingle();
+
+    if (phoneErr) {
+      console.error("promo phone lookup:", phoneErr);
+      return {
+        code: "promo_invalid",
+        error: "Não foi possível validar o código promocional.",
+      };
+    }
+
+    if (byPhone && byPhone.email_normalized !== email) {
+      return {
+        code: "promo_already_used",
+        error: "Já usaste este desconto com este telefone.",
+      };
+    }
+    if (byPhone) {
+      return {
+        code: "promo_already_used",
+        error: "Já usaste este desconto com este telefone.",
+      };
+    }
+  }
+
+  if (byEmail?.status === "pending") {
+    const { error: updErr } = await supabase
+      .from("store_promo_redemptions")
+      .update({
+        phone_normalized: phone,
+        order_id: opts.orderId,
+        stripe_session_id: null,
+      })
+      .eq("id", byEmail.id);
+    if (updErr) console.error("promo pending update:", updErr);
+    return null;
+  }
+
+  const { error: insErr } = await supabase.from("store_promo_redemptions").insert({
+    promo_code: opts.promoCode,
+    email_normalized: email,
+    phone_normalized: phone,
+    status: "pending",
+    order_id: opts.orderId,
+  });
+
+  if (insErr) {
+    // Unique race — re-check
+    console.error("promo pending insert:", insErr);
+    const { data: again } = await supabase
+      .from("store_promo_redemptions")
+      .select("status")
+      .eq("promo_code", opts.promoCode)
+      .eq("email_normalized", email)
+      .maybeSingle();
+    if (again?.status === "redeemed") {
+      return {
+        code: "promo_already_used",
+        error: "Já usaste este desconto com este email.",
+      };
+    }
+  }
+
+  return null;
+}
+
+async function markPromoRedeemed(
+  supabase: ReturnType<typeof createClient>,
+  opts: {
+    promoCode: string;
+    email: string | null;
+    phone: string | null;
+    orderId: string | null;
+    stripeSessionId: string;
+  }
+): Promise<void> {
+  const email = normalizeEmail(opts.email);
+  if (!email) {
+    console.error("markPromoRedeemed: missing email", opts.stripeSessionId);
+    return;
+  }
+  const phone = normalizePhone(opts.phone);
+  const now = new Date().toISOString();
+
+  const { data: existing } = await supabase
+    .from("store_promo_redemptions")
+    .select("id, status")
+    .eq("promo_code", opts.promoCode)
+    .eq("email_normalized", email)
+    .maybeSingle();
+
+  if (existing?.status === "redeemed") return;
+
+  if (existing) {
+    const { error } = await supabase
+      .from("store_promo_redemptions")
+      .update({
+        status: "redeemed",
+        redeemed_at: now,
+        phone_normalized: phone,
+        order_id: opts.orderId,
+        stripe_session_id: opts.stripeSessionId,
+      })
+      .eq("id", existing.id);
+    if (error) console.error("markPromoRedeemed update:", error);
+    return;
+  }
+
+  const { error } = await supabase.from("store_promo_redemptions").insert({
+    promo_code: opts.promoCode,
+    email_normalized: email,
+    phone_normalized: phone,
+    status: "redeemed",
+    redeemed_at: now,
+    order_id: opts.orderId,
+    stripe_session_id: opts.stripeSessionId,
+  });
+  if (error) console.error("markPromoRedeemed insert:", error);
 }
 
 const corsHeaders = {
@@ -270,6 +460,7 @@ Deno.serve(async (req: Request) => {
         items,
         orderId,
         customerEmail,
+        customerPhone,
         shippingMethod,
         language,
         successUrl,
@@ -317,10 +508,31 @@ Deno.serve(async (req: Request) => {
         if (!promotionCodeId) {
           return new Response(
             JSON.stringify({
-              error: "Código promocional inválido ou já usado.",
+              error: "Código promocional inválido ou inactivo.",
               code: "promo_invalid",
               build: CHECKOUT_BUILD,
             }),
+            {
+              status: 400,
+              headers: {
+                ...corsHeaders,
+                "Content-Type": "application/json",
+                "X-Boost-Checkout-Build": CHECKOUT_BUILD,
+              },
+            }
+          );
+        }
+
+        // Per-person gate (shared QR). Stripe code itself stays multi-use.
+        const gate = await gateSharedPromoForPerson(supabase, {
+          promoCode,
+          email: customerEmail || null,
+          phone: customerPhone || null,
+          orderId: orderId || null,
+        });
+        if (gate) {
+          return new Response(
+            JSON.stringify({ ...gate, build: CHECKOUT_BUILD }),
             {
               status: 400,
               headers: {
@@ -344,6 +556,7 @@ Deno.serve(async (req: Request) => {
           orderId,
           language: language || detectLanguageFromEmail(customerEmail) || "pt",
           promoCode: promoCode || "",
+          customerPhone: normalizePhone(customerPhone) || "",
         },
       };
 
@@ -355,6 +568,18 @@ Deno.serve(async (req: Request) => {
       }
 
       const session = await stripe.checkout.sessions.create(sessionParams);
+
+      if (promoCode && session.id) {
+        const email = normalizeEmail(customerEmail);
+        if (email) {
+          await supabase
+            .from("store_promo_redemptions")
+            .update({ stripe_session_id: session.id })
+            .eq("promo_code", promoCode)
+            .eq("email_normalized", email)
+            .eq("status", "pending");
+        }
+      }
 
       console.log("Checkout session created:", session.id, promoCode ? `(promo ${promoCode})` : "");
 
@@ -636,6 +861,21 @@ async function handleStripeWebhookEvent(
     const orderId = session.metadata?.orderId;
     const productType = session.metadata?.productType;
     const language = session.metadata?.language || "pt";
+    const sessionPromo = normalizePromoCode(session.metadata?.promoCode || "");
+
+    if (sessionPromo) {
+      const paidEmail =
+        session.customer_details?.email ||
+        session.customer_email ||
+        null;
+      await markPromoRedeemed(supabase, {
+        promoCode: sessionPromo,
+        email: paidEmail,
+        phone: session.metadata?.customerPhone || null,
+        orderId: orderId || null,
+        stripeSessionId: session.id,
+      });
+    }
 
     if (isEbookFunnelProductType(productType)) {
       console.log(`Processing ${productType} purchase:`, session.id);

@@ -3,8 +3,12 @@
  * Cria/reutiliza 1 Cupão Stripe 20% + 1 Promotion Code PARTILHADO (ex. TORNEIO20)
  * e gera folha de impressão com N cópias do MESMO QR.
  *
+ * Loja pública canónica (QR / URL / print): https://store.padel1.app
+ * NÃO uses boostpadel.store (descontinuado).
+ *
  * Enforcement «1 uso por pessoa» NÃO é max_redemptions=1 no Stripe —
- * vive em boost.store_promo_redemptions (email/telefone) na Edge.
+ * vive na tabela Postgres SE `boost.store_promo_redemptions`
+ * (`boost` = schema SQL no projecto SportsEvents, NÃO um domínio).
  *
  * Uso (PowerShell):
  *
@@ -17,11 +21,13 @@
  *   --coupon-id ID     Reutilizar cupão Stripe existente
  *   --percent N        % do cupão se criar novo (default 20)
  *   --label TEXT       Nome do cupão / folha
- *   --base-url URL     Destino do QR (default https://store.padel1.app)
+ *   --base-url URL     Destino do QR (default https://store.padel1.app; só este host)
  *   --max-redemptions N  Limite global Stripe no código (default 500; não é 1× pessoa)
  *   --dry-run
  *   --out DIR
  */
+
+const CANONICAL_STORE_ORIGIN = 'https://store.padel1.app'
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
@@ -42,7 +48,7 @@ function parseArgs(argv) {
     couponId: null,
     percent: 20,
     label: 'Torneio 20%',
-    baseUrl: 'https://store.padel1.app',
+    baseUrl: CANONICAL_STORE_ORIGIN,
     maxRedemptions: 500,
     dryRun: false,
     outDir: null,
@@ -73,6 +79,22 @@ function parseArgs(argv) {
     console.error('Código inválido. Usa A-Z 0-9 _ - (ex. TORNEIO20).')
     process.exit(1)
   }
+  // Public store host only — never boostpadel.store / Netlify legacy
+  let host = ''
+  try {
+    host = new URL(out.baseUrl).hostname.toLowerCase()
+  } catch {
+    console.error(`--base-url inválido: ${out.baseUrl}`)
+    process.exit(1)
+  }
+  if (host !== 'store.padel1.app') {
+    console.error(
+      `QR/URL da loja pública tem de ser ${CANONICAL_STORE_ORIGIN} (recebi host «${host}»).`
+    )
+    console.error('boostpadel.store está descontinuado. Schema Postgres boost.* ≠ domínio.')
+    process.exit(1)
+  }
+  out.baseUrl = CANONICAL_STORE_ORIGIN
   return out
 }
 
@@ -207,13 +229,14 @@ function printSheetHtml({ code, url, qrDataUrl, copies, percent, label, generate
     <p>1 QR partilhado · ${copies} cópias · ${generatedAt}</p>
   </header>
   <p class="noprint" style="font-size:13px;margin:0 0 12px;">
-    Todos os QRs são iguais → <code>${url}</code>.
+    Todos os QRs são iguais → <code>${url}</code> (loja pública
+    <strong>store.padel1.app</strong> — não boostpadel.store).
     Abre no browser → <strong>Ctrl+P</strong>. Limite 1× por pessoa = email/telefone no checkout (não no Stripe).
   </p>
   <div class="grid">${cards}</div>
   <div class="howto">
-    <strong>No torneio:</strong> toda a gente escaneia o mesmo QR → loja com
-    <code>?promo=${code}</code> → checkout com email → Stripe −${percent}%.
+    <strong>No torneio:</strong> toda a gente escaneia o mesmo QR →
+    <code>https://store.padel1.app/?promo=${code}</code> → checkout com email → Stripe −${percent}%.
     Segunda compra com o mesmo email/telefone = bloqueada.
   </div>
 </body>
@@ -263,7 +286,9 @@ async function main() {
     coupon_id: coupon.id,
     percent: opts.percent,
     max_redemptions_stripe: opts.maxRedemptions,
-    per_person: 'boost.store_promo_redemptions (email + phone)',
+    per_person:
+      'Postgres SE schema.table boost.store_promo_redemptions (email + phone) — not a URL',
+    public_store: CANONICAL_STORE_ORIGIN,
   }
 
   const csvPath = join(outDir, 'promo.csv')
@@ -295,7 +320,10 @@ async function main() {
   console.log(`CSV:   ${csvPath}`)
   console.log(`JSON:  ${jsonPath}`)
   console.log(`Print: ${htmlPath}`)
-  console.log('Lembra: SQL boost.store_promo_redemptions + redeploy Edge antes do torneio.')
+  console.log(
+    'Lembra: SQL tabela boost.store_promo_redemptions (schema Postgres SE) + redeploy Edge.'
+  )
+  console.log(`QR público só em ${CANONICAL_STORE_ORIGIN} — nunca boostpadel.store.`)
 }
 
 main().catch((err) => {

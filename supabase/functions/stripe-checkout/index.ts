@@ -14,7 +14,10 @@ import {
 } from "../_shared/provisionTourOrganizer.ts";
 
 const CHECKOUT_BUILD = "promo-v2-20260310-shared-qr";
-/** Canonical public store (root host — no `/store` in public paths). */
+/**
+ * Canonical public store host only (QR / Checkout success-cancel fallback).
+ * Not boostpadel.store. Postgres schema `boost` ≠ this origin.
+ */
 const STORE_CANONICAL_ORIGIN = "https://store.padel1.app";
 
 /** Normalize customer-facing promo code (matches store generator: A-Z0-9_-). */

@@ -20,6 +20,9 @@ Do **not** deploy this from the boostpadel repo.
 
 ## Store promo codes (`?promo=`) — shared QR, 1× per person
 
+**Public store host (QR / print / success URLs): only `https://store.padel1.app`.**  
+`boostpadel.store` is discontinued. Postgres schema `boost.*` is not a domain.
+
 Cart checkout (`/create-checkout-session`) accepts optional `promoCode` + `customerPhone`.
 
 1. Store captures `https://store.padel1.app/?promo=TORNEIO20` → sessionStorage.

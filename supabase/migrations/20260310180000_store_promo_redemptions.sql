@@ -1,6 +1,9 @@
 -- HUB-167: 1 QR / 1 código partilhado (ex. TORNEIO20) + 1 uso por pessoa
 -- Enforcement por email (e telefone) — NÃO por max_redemptions=1 no Stripe.
 --
+-- `boost` = schema Postgres no projecto SE (não é domínio).
+-- Loja pública / QR: https://store.padel1.app  (NÃO boostpadel.store)
+--
 -- Correr no SQL Editor do projecto SportsEvents (tprbpeacicadsbmvxcqk).
 -- Idempotente.
 

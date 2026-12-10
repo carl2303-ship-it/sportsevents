@@ -13,9 +13,44 @@ import {
   sendTourCredentialsEmail,
 } from "../_shared/provisionTourOrganizer.ts";
 
-const CHECKOUT_BUILD = "funnel-v2-20261110-webhook";
+const CHECKOUT_BUILD = "promo-v1-20260310-tournament";
 /** Canonical public store (root host — no `/store` in public paths). */
 const STORE_CANONICAL_ORIGIN = "https://store.padel1.app";
+
+/** Normalize customer-facing promo code (matches store generator: A-Z0-9_-). */
+function normalizePromoCode(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const code = raw.trim().toUpperCase();
+  if (!code || code.length > 64) return null;
+  if (!/^[A-Z0-9_-]+$/.test(code)) return null;
+  return code;
+}
+
+/**
+ * Resolve an active Stripe Promotion Code by customer-facing code string.
+ * Codes are created as single-use (max_redemptions=1) via the generator script.
+ */
+async function resolvePromotionCodeId(
+  stripe: Stripe,
+  code: string
+): Promise<string | null> {
+  const listed = await stripe.promotionCodes.list({
+    code,
+    active: true,
+    limit: 1,
+  });
+  const promo = listed.data[0];
+  if (!promo) return null;
+  // Soft guard: exhausted codes should already be inactive, but double-check
+  if (
+    typeof promo.max_redemptions === "number" &&
+    typeof promo.times_redeemed === "number" &&
+    promo.times_redeemed >= promo.max_redemptions
+  ) {
+    return null;
+  }
+  return promo.id;
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -239,6 +274,7 @@ Deno.serve(async (req: Request) => {
         language,
         successUrl,
         cancelUrl,
+        promoCode: promoCodeRaw,
       } = await req.json();
       console.log("Creating checkout session for order:", orderId);
 
@@ -274,7 +310,30 @@ Deno.serve(async (req: Request) => {
       );
       const defaultCancel = storePublicUrl(siteUrl, "checkout?canceled=true");
 
-      const session = await stripe.checkout.sessions.create({
+      const promoCode = normalizePromoCode(promoCodeRaw);
+      let promotionCodeId: string | null = null;
+      if (promoCode) {
+        promotionCodeId = await resolvePromotionCodeId(stripe, promoCode);
+        if (!promotionCodeId) {
+          return new Response(
+            JSON.stringify({
+              error: "Código promocional inválido ou já usado.",
+              code: "promo_invalid",
+              build: CHECKOUT_BUILD,
+            }),
+            {
+              status: 400,
+              headers: {
+                ...corsHeaders,
+                "Content-Type": "application/json",
+                "X-Boost-Checkout-Build": CHECKOUT_BUILD,
+              },
+            }
+          );
+        }
+      }
+
+      const sessionParams: Stripe.Checkout.SessionCreateParams = {
         line_items,
         mode: "payment",
         success_url: successUrl || defaultSuccess,
@@ -283,18 +342,29 @@ Deno.serve(async (req: Request) => {
         automatic_tax: { enabled: false },
         metadata: {
           orderId,
-          language: language || detectLanguageFromEmail(customerEmail) || 'pt',
+          language: language || detectLanguageFromEmail(customerEmail) || "pt",
+          promoCode: promoCode || "",
         },
-      });
+      };
 
-      console.log("Checkout session created:", session.id);
+      // Applied promo OR customer can still type a code — never both API fields.
+      if (promotionCodeId) {
+        sessionParams.discounts = [{ promotion_code: promotionCodeId }];
+      } else {
+        sessionParams.allow_promotion_codes = true;
+      }
+
+      const session = await stripe.checkout.sessions.create(sessionParams);
+
+      console.log("Checkout session created:", session.id, promoCode ? `(promo ${promoCode})` : "");
 
       return new Response(
-        JSON.stringify({ url: session.url }),
+        JSON.stringify({ url: session.url, build: CHECKOUT_BUILD }),
         {
           headers: {
             ...corsHeaders,
             "Content-Type": "application/json",
+            "X-Boost-Checkout-Build": CHECKOUT_BUILD,
           },
         }
       );

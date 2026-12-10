@@ -774,6 +774,10 @@ export const en: typeof pt = {
     countryEu: 'Rest of EU',
     countryWorld: 'Rest of world',
     errorGeneric: 'Could not start payment. Please try again.',
+    promoApplied: 'Promo code active',
+    promoDiscountHint: '20% off at Stripe checkout',
+    promoClear: 'Remove',
+    promoInvalid: 'Promo code is invalid or already used.',
   },
   terms: {
     metaTitle: 'Terms of Service — SportsEvents.app',

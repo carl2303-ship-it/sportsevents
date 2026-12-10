@@ -756,6 +756,10 @@ export const pt = {
     countryEu: 'Restante UE',
     countryWorld: 'Resto do mundo',
     errorGeneric: 'Não foi possível iniciar o pagamento. Tenta novamente.',
+    promoApplied: 'Código promocional activo',
+    promoDiscountHint: '20% de desconto no checkout Stripe',
+    promoClear: 'Remover',
+    promoInvalid: 'Código promocional inválido ou já usado.',
   },
   terms: {
     metaTitle: 'Termos de Serviço — SportsEvents.app',

@@ -1,4 +1,5 @@
 import { StoreCartProvider } from '@/components/store/cart-context'
+import { StorePromoCapture } from '@/components/store/promo-capture'
 import { StoreHostProvider } from '@/lib/boost-store/store-host-context'
 import { isStoreHostRequest } from '@/lib/boost-store/store-host-server'
 
@@ -11,7 +12,10 @@ export default async function LojaLayout({
   return (
     <div className="p1-store min-h-screen bg-white text-[#0F172A]">
       <StoreHostProvider ssrStoreHost={ssrStoreHost}>
-        <StoreCartProvider>{children}</StoreCartProvider>
+        <StoreCartProvider>
+          <StorePromoCapture />
+          {children}
+        </StoreCartProvider>
       </StoreHostProvider>
     </div>
   )

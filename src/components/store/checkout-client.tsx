@@ -8,6 +8,10 @@ import {
   BOOST_EDGE_ANON_KEY,
   boostEdgeCheckoutUrl,
 } from '@/lib/boost-store/config'
+import {
+  clearStoredPromoCode,
+  readStoredPromoCode,
+} from '@/lib/boost-store/promo'
 import { formatEuro } from '@/lib/boost-store/products'
 import { absoluteStoreHref } from '@/lib/boost-store/store-host'
 import { useStoreHref } from '@/lib/boost-store/use-store-path'
@@ -62,6 +66,7 @@ type CheckoutCopy = {
   countryEu: string
   countryWorld: string
   errorGeneric: string
+  promoInvalid: string
 }
 
 function shippingOptionsFor(
@@ -170,6 +175,7 @@ export function CheckoutClient() {
       countryEu: s.countryEu,
       countryWorld: s.countryWorld,
       errorGeneric: s.errorGeneric,
+      promoInvalid: s.promoInvalid,
     }),
     [s]
   )
@@ -299,6 +305,8 @@ export function CheckoutClient() {
       }
       const order = createJson.order
 
+      const promoCode = readStoredPromoCode()
+
       const response = await fetch(boostEdgeCheckoutUrl('/create-checkout-session'), {
         method: 'POST',
         headers: {
@@ -313,17 +321,31 @@ export function CheckoutClient() {
           shippingMethod: { name: shipping.name, cost: shipping.cost },
           orderId: order.id,
           language: locale,
+          promoCode: promoCode || undefined,
           successUrl: `${absoluteStoreHref('/store/checkout', { locale })}?success=true&order_id=${order.id}`,
           cancelUrl: `${absoluteStoreHref('/store/checkout', { locale })}?canceled=true`,
         }),
       })
 
       if (!response.ok) {
-        throw new Error(await response.text())
+        const failText = await response.text()
+        let failJson: { error?: string; code?: string } = {}
+        try {
+          failJson = JSON.parse(failText) as { error?: string; code?: string }
+        } catch {
+          /* plain text */
+        }
+        if (failJson.code === 'promo_invalid' || /promo/i.test(failJson.error || '')) {
+          clearStoredPromoCode()
+          throw new Error(failJson.error || copy.promoInvalid)
+        }
+        throw new Error(failJson.error || failText || copy.errorGeneric)
       }
       const result = await response.json()
       if (result.error) throw new Error(result.error)
       if (!result.url) throw new Error(copy.errorGeneric)
+      // Code is single-use on Stripe; clear local copy after redirecting to pay
+      if (promoCode) clearStoredPromoCode()
       window.location.href = result.url
     } catch (err) {
       console.error(err)

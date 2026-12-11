@@ -450,7 +450,20 @@ export function CheckoutClient() {
               className="space-y-2 border-b border-slate-100 pb-4"
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="font-medium text-p1-ink">{item.name}</p>
+                <div className="min-w-0">
+                  <p className="font-medium text-p1-ink">{item.name}</p>
+                  {item.sku || item.color || item.size ? (
+                    <p className="mt-0.5 text-xs text-p1-ink/45">
+                      {[
+                        item.sku ? `SKU ${item.sku}` : null,
+                        item.color,
+                        item.size,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </p>
+                  ) : null}
+                </div>
                 <span className="shrink-0 font-semibold text-p1-red">
                   {formatEuro(item.price * item.quantity, numberLocale)}
                 </span>

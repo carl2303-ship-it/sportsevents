@@ -79,13 +79,75 @@ export function compareStoreProducts(a: BoostProduct, b: BoostProduct): number {
 }
 
 export type StoreCartItem = {
+  /** Cart line key — product id, or productId::color::size when variants apply. */
   id: string
+  /** Base product uuid (defaults to `id` when no variants). */
+  productId?: string
   name: string
   price: number
   image?: string
   type: 'physical' | 'digital'
   quantity: number
   category?: string
+  color?: string
+  size?: string
+  /** Synthetic SKU from product + selected color/size (no per-variant SKU column in DB). */
+  sku?: string
+}
+
+/** True when hub/admin filled colors and/or sizes on the product. */
+export function productHasVariants(product: BoostProduct): boolean {
+  return productColors(product).length > 0 || productSizes(product).length > 0
+}
+
+function variantSlug(value: string): string {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 24)
+}
+
+/**
+ * Cart line id so the same product with different color/size stays separate.
+ * Format: `{productId}` or `{productId}::{colorSlug}::{sizeSlug}`.
+ */
+export function cartLineIdForVariant(
+  productId: string,
+  color?: string | null,
+  size?: string | null
+): string {
+  const c = color ? variantSlug(color) : ''
+  const s = size ? variantSlug(size) : ''
+  if (!c && !s) return productId
+  return `${productId}::${c || '_'}::${s || '_'}`
+}
+
+/**
+ * Display SKU for cart/checkout. DB has no `sku` / variants table —
+ * stock & price stay on `boost.products`; color/size are jsonb option lists.
+ */
+export function productVariantSku(
+  productId: string,
+  color?: string | null,
+  size?: string | null
+): string {
+  const base = productId.replace(/-/g, '').slice(0, 8).toUpperCase()
+  const parts = [base]
+  if (color) parts.push(variantSlug(color).toUpperCase().slice(0, 12) || 'C')
+  if (size) parts.push(variantSlug(size).toUpperCase().slice(0, 8) || 'S')
+  return parts.join('-')
+}
+
+export function cartItemDisplayName(
+  productName: string,
+  color?: string | null,
+  size?: string | null
+): string {
+  const bits = [color, size].map((v) => String(v || '').trim()).filter(Boolean)
+  return bits.length ? `${productName} — ${bits.join(' / ')}` : productName
 }
 
 export function productImageList(product: BoostProduct): string[] {

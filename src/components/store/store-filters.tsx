@@ -95,8 +95,8 @@ function applyPatch(
 }
 
 /**
- * Shared catalog filters: category chips + brand/price sidebar (and mobile selects).
- * Catalog uses `onChange`; product pages use `hrefFor` to jump back to `#catalog`.
+ * Shared catalog filters: category chips (horizontal) + brand/price sidebar
+ * (vertical, left). Catalog uses `onChange`; PDP uses `hrefFor` → `#catalog`.
  */
 export function StoreFilters({
   categories,
@@ -155,10 +155,15 @@ export function StoreFilters({
   }
 
   const chips = (
-    <div className="flex flex-wrap justify-center gap-2">
-      {control({ category: 'all' }, copy.filterAll, category === 'all', 'chip')}
+    <div
+      className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+      aria-label={copy.categoriesTitle}
+    >
+      <span className="shrink-0">
+        {control({ category: 'all' }, copy.filterAll, category === 'all', 'chip')}
+      </span>
       {categories.map((c) => (
-        <span key={c.id}>
+        <span key={c.id} className="shrink-0">
           {control(
             { category: c.slug },
             c.shortName || c.name,
@@ -248,6 +253,8 @@ export function StoreFilters({
     </div>
   )
 
+  // Categories live only in the horizontal chip strip above the grid.
+  // Sidebar (desktop) + mobile selects: brands + price.
   const sidebar = (
     <aside className="hidden w-64 shrink-0 lg:block">
       <div className="sticky top-24 space-y-6 rounded-2xl border border-slate-200 bg-white p-6">
@@ -255,28 +262,7 @@ export function StoreFilters({
           {copy.filtersTitle}
         </h3>
 
-        <FilterGroup title={copy.categoriesTitle}>
-          <li>
-            {control(
-              { category: 'all' },
-              copy.allProducts,
-              category === 'all',
-              'sidebar'
-            )}
-          </li>
-          {categories.map((c) => (
-            <li key={c.id}>
-              {control(
-                { category: c.slug },
-                c.name,
-                category === c.slug,
-                'sidebar'
-              )}
-            </li>
-          ))}
-        </FilterGroup>
-
-        <FilterGroup title={copy.brandsTitle} bordered>
+        <FilterGroup title={copy.brandsTitle}>
           <li>
             {control(
               { brand: 'all' },

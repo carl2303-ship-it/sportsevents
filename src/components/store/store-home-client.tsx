@@ -150,6 +150,7 @@ export function StoreHomeClient({
                 quantity: s.quantity,
                 decreaseQty: s.decreaseQty,
                 increaseQty: s.increaseQty,
+                chooseOptions: s.chooseOptions,
               }}
             />
           </Suspense>

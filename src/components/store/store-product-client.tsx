@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { StoreFooter, StoreHeader } from '@/components/store/store-chrome'
 import { AddToCartButton } from '@/components/store/add-to-cart-button'
 import { ProductGallery } from '@/components/store/product-gallery'
@@ -24,6 +24,7 @@ import {
   productFeatures,
   productImageList,
   productSizes,
+  productVariantSku,
   type BoostBrand,
   type BoostCategory,
   type BoostProduct,
@@ -127,6 +128,23 @@ export function StoreProductClient({
   const features = productFeatures(product)
   const colors = productColors(product)
   const sizes = productSizes(product)
+  // Auto-pick when hub only stored one option; otherwise require a click.
+  const [selectedColor, setSelectedColor] = useState<string | null>(null)
+  const [selectedSize, setSelectedSize] = useState<string | null>(null)
+  useEffect(() => {
+    const nextColors = productColors(product)
+    const nextSizes = productSizes(product)
+    setSelectedColor(nextColors.length === 1 ? nextColors[0].name : null)
+    setSelectedSize(nextSizes.length === 1 ? nextSizes[0] : null)
+  }, [product])
+  const needsColor = colors.length > 0 && !selectedColor
+  const needsSize = sizes.length > 0 && !selectedSize
+  const variantIncomplete = needsColor || needsSize
+  const activeSku = productVariantSku(
+    product.id,
+    selectedColor,
+    selectedSize
+  )
   const descriptionHtml = sanitizeStoreProseHtml(
     product.description || product.short_description || ''
   )
@@ -236,22 +254,37 @@ export function StoreProductClient({
                   <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
                     {s.colorsTitle}
                   </h2>
-                  <ul className="flex flex-wrap gap-3">
-                    {colors.map((c) => (
-                      <li
-                        key={`${c.name}-${c.hex}`}
-                        className="inline-flex items-center gap-2 text-sm text-p1-ink/80"
-                      >
-                        <span
-                          className="h-5 w-5 shrink-0 rounded-full border border-white/25"
-                          style={{ backgroundColor: c.hex || '#000000' }}
-                          title={c.hex}
-                          aria-hidden
-                        />
-                        <span>{c.name}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div
+                    className="flex flex-wrap gap-2"
+                    role="radiogroup"
+                    aria-label={s.colorsTitle}
+                  >
+                    {colors.map((c) => {
+                      const active = selectedColor === c.name
+                      return (
+                        <button
+                          key={`${c.name}-${c.hex}`}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => setSelectedColor(c.name)}
+                          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition ${
+                            active
+                              ? 'border-p1-red bg-p1-red/10 font-semibold text-p1-ink ring-2 ring-p1-red/30'
+                              : 'border-slate-200 bg-white text-p1-ink/80 hover:border-p1-red/40'
+                          }`}
+                        >
+                          <span
+                            className="h-5 w-5 shrink-0 rounded-full border border-slate-300"
+                            style={{ backgroundColor: c.hex || '#000000' }}
+                            title={c.hex}
+                            aria-hidden
+                          />
+                          <span>{c.name}</span>
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
               ) : null}
 
@@ -260,17 +293,41 @@ export function StoreProductClient({
                   <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-p1-ink/55">
                     {s.sizesTitle}
                   </h2>
-                  <ul className="flex flex-wrap gap-2">
-                    {sizes.map((size) => (
-                      <li
-                        key={size}
-                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-p1-ink/80"
-                      >
-                        {size}
-                      </li>
-                    ))}
-                  </ul>
+                  <div
+                    className="flex flex-wrap gap-2"
+                    role="radiogroup"
+                    aria-label={s.sizesTitle}
+                  >
+                    {sizes.map((size) => {
+                      const active = selectedSize === size
+                      return (
+                        <button
+                          key={size}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => setSelectedSize(size)}
+                          className={`rounded-lg border px-3 py-1.5 text-sm transition ${
+                            active
+                              ? 'border-p1-red bg-p1-red font-semibold text-white'
+                              : 'border-slate-200 bg-white text-p1-ink/80 hover:border-p1-red/40'
+                          }`}
+                        >
+                          {size}
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
+              ) : null}
+
+              {!isTour && (colors.length > 0 || sizes.length > 0) ? (
+                <p className="text-xs text-p1-ink/45">
+                  {s.skuLabel}:{' '}
+                  <span className="font-mono text-p1-ink/70">{activeSku}</span>
+                  {' · '}
+                  {formatEuro(Number(product.price), numberLocale)}
+                </p>
               ) : null}
 
               {features.length > 0 ? (
@@ -348,6 +405,18 @@ export function StoreProductClient({
                   quantityLabel={s.quantity}
                   decreaseLabel={s.decreaseQty}
                   increaseLabel={s.increaseQty}
+                  color={selectedColor}
+                  size={selectedSize}
+                  disabled={variantIncomplete}
+                  requireVariantHint={
+                    needsColor && needsSize
+                      ? s.selectColorAndSize
+                      : needsColor
+                        ? s.selectColor
+                        : needsSize
+                          ? s.selectSize
+                          : undefined
+                  }
                 />
               )}
 

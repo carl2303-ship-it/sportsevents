@@ -15,6 +15,7 @@ import {
 import { resolveProductLanding } from '@/lib/boost-store/landing-urls'
 import { formatEuro } from '@/lib/boost-store/products'
 import {
+  productHasVariants,
   stripHtml,
   type BoostBrand,
   type BoostCategory,
@@ -38,6 +39,7 @@ type CatalogCopy = StoreFilterCopy & {
   quantity: string
   decreaseQty: string
   increaseQty: string
+  chooseOptions: string
 }
 
 export function ProductCatalog({
@@ -261,6 +263,14 @@ function CatalogProductCard({
               className="inline-flex rounded-xl border border-p1-red/40 px-4 py-2.5 text-sm font-bold text-p1-red hover:bg-p1-red/10"
             >
               {copy.learnMore}
+            </Link>
+          ) : productHasVariants(product) ? (
+            <Link
+              href={href}
+              {...linkProps}
+              className="inline-flex rounded-xl border border-p1-red/40 px-4 py-2.5 text-sm font-bold text-p1-red hover:bg-p1-red/10"
+            >
+              {copy.chooseOptions}
             </Link>
           ) : (
             <AddToCartButton

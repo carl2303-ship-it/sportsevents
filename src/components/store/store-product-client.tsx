@@ -256,7 +256,7 @@ export function StoreProductClient({
                   </h2>
                   <div
                     className="flex flex-wrap gap-2"
-                    role="radiogroup"
+                    role="group"
                     aria-label={s.colorsTitle}
                   >
                     {colors.map((c) => {
@@ -265,8 +265,7 @@ export function StoreProductClient({
                         <button
                           key={`${c.name}-${c.hex}`}
                           type="button"
-                          role="radio"
-                          aria-checked={active}
+                          aria-pressed={active}
                           onClick={() => setSelectedColor(c.name)}
                           className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition ${
                             active
@@ -295,7 +294,7 @@ export function StoreProductClient({
                   </h2>
                   <div
                     className="flex flex-wrap gap-2"
-                    role="radiogroup"
+                    role="group"
                     aria-label={s.sizesTitle}
                   >
                     {sizes.map((size) => {
@@ -304,8 +303,7 @@ export function StoreProductClient({
                         <button
                           key={size}
                           type="button"
-                          role="radio"
-                          aria-checked={active}
+                          aria-pressed={active}
                           onClick={() => setSelectedSize(size)}
                           className={`rounded-lg border px-3 py-1.5 text-sm transition ${
                             active
@@ -330,43 +328,7 @@ export function StoreProductClient({
                 </p>
               ) : null}
 
-              {features.length > 0 ? (
-                <div>
-                  <h2 className="mb-3 text-lg font-bold text-p1-ink">
-                    {s.featuresTitle}
-                  </h2>
-                  <ul className="space-y-2">
-                    {features.map((f) => (
-                      <li
-                        key={f}
-                        className="flex items-start gap-2 text-sm text-p1-ink/75"
-                      >
-                        <span className="mt-0.5 text-p1-red">✓</span>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              {descriptionHtml ? (
-                <div
-                  className="store-prose text-sm leading-relaxed text-p1-ink/75 md:text-base"
-                  dangerouslySetInnerHTML={{ __html: descriptionHtml }}
-                />
-              ) : null}
-
-              {yt ? (
-                <div className="overflow-hidden rounded-2xl border border-slate-200 aspect-video">
-                  <iframe
-                    title={product.name}
-                    src={`https://www.youtube.com/embed/${yt}`}
-                    className="h-full w-full"
-                    allowFullScreen
-                  />
-                </div>
-              ) : null}
-
+              {/* Purchase controls above long Quill copy so variants + cart stay in view. */}
               {isTour && tourCopy ? (
                 <div className="flex flex-wrap gap-3">
                   <a
@@ -421,6 +383,43 @@ export function StoreProductClient({
               )}
 
               <p className="text-xs text-p1-ink/40">{s.legalNote}</p>
+
+              {features.length > 0 ? (
+                <div>
+                  <h2 className="mb-3 text-lg font-bold text-p1-ink">
+                    {s.featuresTitle}
+                  </h2>
+                  <ul className="space-y-2">
+                    {features.map((f) => (
+                      <li
+                        key={f}
+                        className="flex items-start gap-2 text-sm text-p1-ink/75"
+                      >
+                        <span className="mt-0.5 text-p1-red">✓</span>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {descriptionHtml ? (
+                <div
+                  className="store-prose text-sm leading-relaxed text-p1-ink/75 md:text-base"
+                  dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+                />
+              ) : null}
+
+              {yt ? (
+                <div className="overflow-hidden rounded-2xl border border-slate-200 aspect-video">
+                  <iframe
+                    title={product.name}
+                    src={`https://www.youtube.com/embed/${yt}`}
+                    className="h-full w-full"
+                    allowFullScreen
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
 

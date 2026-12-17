@@ -26,7 +26,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const size = sizes[variant]
   const fullSrc =
-    tone === 'onLight' ? '/brand/logo-on-light.png' : '/brand/logo-on-dark.png'
+    tone === 'onLight' ? '/brand/logo-se-light.png' : '/brand/logo-se-dark.png'
   const src = variant === 'full' ? fullSrc : '/brand/icon.png'
   const alt =
     variant === 'full' ? 'SportsEvents.app' : 'SportsEvents.app icon'

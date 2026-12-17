@@ -170,7 +170,7 @@ export function blogPostingJsonLd(opts: {
       name: 'SportsEvents.app',
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl(origin, '/brand/logo-on-light.png'),
+        url: absoluteUrl(origin, '/brand/logo-se-light.png'),
       },
     },
     mainEntityOfPage: {

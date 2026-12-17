@@ -151,7 +151,7 @@ export function blogPostingJsonLd(opts: {
   const { post, origin, url } = opts
   const image = post.cover_image
     ? absoluteUrl(origin, post.cover_image)
-    : absoluteUrl(origin, '/brand/logo.png')
+    : absoluteUrl(origin, '/brand/og-logo.png')
 
   return {
     '@context': 'https://schema.org',
@@ -170,7 +170,7 @@ export function blogPostingJsonLd(opts: {
       name: 'SportsEvents.app',
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl(origin, '/brand/logo.png'),
+        url: absoluteUrl(origin, '/brand/logo-on-light.png'),
       },
     },
     mainEntityOfPage: {

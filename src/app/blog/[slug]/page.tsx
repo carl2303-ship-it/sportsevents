@@ -47,7 +47,7 @@ export async function generateMetadata({
   const description = post.meta_description || post.excerpt
   const image = post.cover_image
     ? absoluteUrl(origin, post.cover_image)
-    : absoluteUrl(origin, '/brand/logo.png')
+    : absoluteUrl(origin, '/brand/og-logo.png')
 
   return {
     title,

@@ -132,42 +132,42 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     icons: {
       // Cache-bust: Netlify Durable can keep prior favicon/icon bytes for a long time.
-      // v=20261105carlos — SE mark from Carlos media/brand/se-app-icon.jpg (HUB-62).
+      // v=20261217newlogo — SE mark from the new official logo (Carlos, 2026-12-17).
       icon: [
         {
-          url: "/favicon.ico?v=20261105carlos",
+          url: "/favicon.ico?v=20261217newlogo",
           type: "image/x-icon",
           sizes: "any",
         },
         {
-          url: "/brand/icon-192.png?v=20261105carlos",
+          url: "/brand/icon-192.png?v=20261217newlogo",
           type: "image/png",
           sizes: "192x192",
         },
         {
-          url: "/brand/icon-512.png?v=20261105carlos",
+          url: "/brand/icon-512.png?v=20261217newlogo",
           type: "image/png",
           sizes: "512x512",
         },
         {
-          url: "/brand/icon.png?v=20261105carlos",
+          url: "/brand/icon.png?v=20261217newlogo",
           type: "image/png",
           sizes: "512x512",
         },
       ],
       apple: [
         {
-          url: "/brand/apple-touch-icon.png?v=20261105carlos",
+          url: "/brand/apple-touch-icon.png?v=20261217newlogo",
           type: "image/png",
           sizes: "180x180",
         },
       ],
-      shortcut: "/brand/icon-192.png?v=20261105carlos",
+      shortcut: "/brand/icon-192.png?v=20261217newlogo",
     },
     openGraph: {
       title: t.siteTitle,
       description: t.siteDescription,
-      images: [{ url: "/brand/logo.png" }],
+      images: [{ url: "/brand/og-logo.png", width: 1200, height: 630 }],
     },
     other: {
       "mobile-web-app-capable": "yes",

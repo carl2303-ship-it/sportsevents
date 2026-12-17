@@ -56,19 +56,19 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     categories: ['sports', 'travel', 'business'],
     icons: [
       {
-        src: '/brand/icon-192.png?v=20261105carlos',
+        src: '/brand/icon-192.png?v=20261217newlogo',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/brand/icon-512.png?v=20261105carlos',
+        src: '/brand/icon-512.png?v=20261217newlogo',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/brand/icon-512.png?v=20261105carlos',
+        src: '/brand/icon-512.png?v=20261217newlogo',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable',

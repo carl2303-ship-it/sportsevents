@@ -160,7 +160,7 @@ export async function POST(request: Request) {
     const social = await publishSocialBundle({
       caption: socialCaption,
       facebookCaption,
-      imageUrl: cover || `${origin}/brand/logo.png`,
+      imageUrl: cover || `${origin}/brand/og-logo.png`,
       blogUrl,
     })
 

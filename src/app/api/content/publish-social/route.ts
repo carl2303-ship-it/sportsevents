@@ -74,10 +74,10 @@ export async function POST(request: Request) {
   const blogUrl = `${origin}/blog/${post.slug}`
   const shareUrl = publicShareUrl(blogUrl)
   let imageUrl =
-    post.cover_image || `${origin}/brand/logo.png`
+    post.cover_image || `${origin}/brand/og-logo.png`
   imageUrl = publicShareUrl(imageUrl)
   if (!/^https:\/\//i.test(imageUrl)) {
-    imageUrl = `https://sportsevents.app/brand/logo.png`
+    imageUrl = `https://sportsevents.app/brand/og-logo.png`
   }
 
   const captionBase = {
